@@ -5,640 +5,149 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Navette — parcours minimal</title>
+<title>Navette — Vos livraisons, simplement</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root {
-  color-scheme: light;
-  --encre: #14181B; --papier: #FBFAF7; --carte: #FFFFFF;
-  --ocre: #8F6212; --ocre-profond: #6E4B0D; --ocre-fond: #F6EBD6;
-  --n-50: #F5F3EF; --n-100: #EAE7E1; --n-200: #D9D5CD; --n-400: #9C968B; --n-600: #625D54; --n-700: #4A463F;
-  --succes: #2F6B4F; --succes-fond: #E3F0E8; --attente: #8A6516; --attente-fond: #F7EDD8;
-  --danger: #A33124; --danger-fond: #F7E1DE; --info: #35499B; --info-fond: #E4E8F6;
-  --fond-page: #EAE7E1;
-  --display: 'Archivo', system-ui, sans-serif; --texte: 'Hanken Grotesk', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --r: 10px; --r-lg: 14px; --cible: 48px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --encre: #F3F1EC; --papier: #0E1216; --carte: #161B20; --ocre: #E0AC5A; --ocre-profond: #F0C285; --ocre-fond: #2A2214;
-    --n-50: #1B2026; --n-100: #232930; --n-200: #333A42; --n-400: #7C766B; --n-600: #B5AFA4; --n-700: #D2CCC1;
-    --succes: #7CC4A0; --succes-fond: #15291F; --attente: #E0AC5A; --attente-fond: #2A2214;
-    --danger: #F08A7C; --danger-fond: #2E1714; --info: #9DAEF0; --info-fond: #1A2140; --fond-page: #07090B;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --encre: #F3F1EC; --papier: #0E1216; --carte: #161B20; --ocre: #E0AC5A; --ocre-profond: #F0C285; --ocre-fond: #2A2214;
-  --n-50: #1B2026; --n-100: #232930; --n-200: #333A42; --n-400: #7C766B; --n-600: #B5AFA4; --n-700: #D2CCC1;
-  --succes: #7CC4A0; --succes-fond: #15291F; --attente: #E0AC5A; --attente-fond: #2A2214;
-  --danger: #F08A7C; --danger-fond: #2E1714; --info: #9DAEF0; --info-fond: #1A2140; --fond-page: #07090B;
-}
-* { box-sizing: border-box; }
-html { font-size: 17px; }
-body { margin: 0; background: var(--fond-page); color: var(--encre); font-family: var(--texte); line-height: 1.5; }
-button, input, select, textarea { font: inherit; color: inherit; }
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+:root{color-scheme:light;--ink:#18201f;--paper:#f6f5f0;--surface:#fff;--line:#deded6;--muted:#656b63;--accent:#226a51;--accent-strong:#174a39;--accent-soft:#e3efe9;--gold:#9b6714;--gold-soft:#f5ead2;--red:#a33b31;--red-soft:#f7e7e4;--blue:#35567a;--blue-soft:#e9eff6;--shadow:0 12px 32px #18201f12;--display:'Archivo',sans-serif;--body:'Hanken Grotesk',sans-serif;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #226a5155;outline-offset:2px}a{color:inherit}.top{background:#15211e;color:#f8f6ef;padding:16px clamp(16px,4vw,56px);display:flex;align-items:center;gap:24px;flex-wrap:wrap}.brand{font:700 1.35rem var(--display);letter-spacing:-.04em}.brand-mark{display:inline-grid;place-items:center;background:#c9a252;color:#16211e;border-radius:9px;width:32px;height:32px;margin-right:8px;font-size:1rem}.top small{display:block;color:#c7d0ca;font-size:.85rem}.top-spacer{flex:1}.demo-label{border:1px solid #52625a;color:#dce8e1;padding:6px 10px;border-radius:999px;font-size:.78rem}.wrap{max-width:1300px;margin:auto;padding:22px clamp(14px,3vw,40px) 56px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:8px 0 22px}.intro h1{font:700 clamp(1.8rem,3vw,2.6rem)/1.1 var(--display);letter-spacing:-.05em;margin:0 0 8px}.intro p{margin:0;color:var(--muted);max-width:68ch}.rolebar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow)}.rolebar-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}.rolebar-head strong{font:700 1rem var(--display)}.rolebar-head span{font-size:.82rem;color:var(--muted)}.roles{display:flex;gap:8px;overflow:auto;padding:2px 2px 6px}.role{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;white-space:nowrap;font-weight:600;min-height:42px}.role[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:16px 0 20px;overflow:auto}.tab{background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px 9px;font-weight:600;color:var(--muted);white-space:nowrap}.tab[aria-current=page]{color:var(--accent-strong);border-color:var(--accent)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:19px 22px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:16px;justify-content:space-between}.panel-head h2{font:700 1.3rem var(--display);letter-spacing:-.03em;margin:0 0 3px}.panel-head p{color:var(--muted);margin:0;font-size:.92rem}.panel-body{padding:20px 22px}.panel-foot{padding:14px 22px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.side{display:flex;flex-direction:column;gap:14px}.side .panel{box-shadow:none}.side-body{padding:16px}.section-title{font:700 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 0 10px}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:9px 14px;font-weight:700}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:var(--accent-strong)}.btn.soft{background:var(--accent-soft);border-color:#c4d9ce;color:var(--accent-strong)}.btn.danger{background:var(--red-soft);border-color:#edcfca;color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.link-btn{background:none;border:0;padding:8px 0;color:var(--accent-strong);font-weight:700;text-decoration:underline;text-underline-offset:3px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.scenario{padding:16px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:13px;min-height:148px}.scenario:hover{border-color:var(--accent);box-shadow:0 4px 16px #18201f10}.scenario b{font:700 1.02rem var(--display);display:block;margin:0 0 7px}.scenario span{display:block;color:var(--muted);font-size:.9rem}.scenario .tag{color:var(--accent-strong);font-size:.76rem;font-weight:700;margin-top:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:700}.field input,.field select,.field textarea{width:100%;min-height:44px;border:1px solid #cfd1c9;border-radius:9px;background:#fff;padding:9px 11px;font-weight:400}.field textarea{min-height:72px;resize:vertical}.field small{color:var(--muted);font-weight:400}.form-section{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}.form-section h3{font:700 1rem var(--display);margin:0 0 12px}.checkline{display:flex;align-items:flex-start;gap:9px;font-weight:600;font-size:.9rem}.checkline input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:1px 0}.notice{border-radius:10px;padding:12px 14px;background:var(--blue-soft);color:#294761;font-size:.9rem}.notice.warn{background:var(--gold-soft);color:#69480f}.notice.ok{background:var(--accent-soft);color:var(--accent-strong)}.notice.error{background:var(--red-soft);color:#772e28}.steps{display:flex;gap:0;overflow:auto;margin-bottom:16px;padding-bottom:3px}.step{flex:1;min-width:112px;position:relative;padding:0 10px 0 0;color:#8a8e86;font-size:.78rem}.step:before{content:'';display:block;height:5px;border-radius:4px;background:#e0e1d9;margin-bottom:8px}.step.done:before{background:var(--accent)}.step.current{color:var(--ink);font-weight:700}.step.current:before{background:#c99a45}.step b{display:block;font-size:.82rem}.summary{background:#fafaf7;border:1px solid var(--line);border-radius:11px;padding:14px}.summary h3{font:700 1rem var(--display);margin:0 0 8px}.row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed #e4e4dd;font-size:.9rem}.row:last-child{border-bottom:0}.row span:first-child{color:var(--muted)}.row strong{text-align:right}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.code-box{border:1px dashed #a9b9ae;background:#f6fbf7;border-radius:12px;text-align:center;padding:14px}.code-box strong{display:block;font:600 2rem var(--mono);letter-spacing:.18em;color:var(--accent-strong)}.code-box small{color:var(--muted)}.timeline{display:flex;flex-direction:column;gap:0}.event{display:grid;grid-template-columns:24px 1fr;gap:10px;position:relative;padding-bottom:14px}.event:last-child{padding-bottom:0}.event:before{content:'';width:12px;height:12px;border:2px solid #cfd3ca;background:white;border-radius:50%;margin:4px 0 0 3px;z-index:1}.event:after{content:'';position:absolute;left:9px;top:19px;bottom:0;width:2px;background:#e6e8e0}.event:last-child:after{display:none}.event.done:before{background:var(--accent);border-color:var(--accent)}.event.active:before{background:#d1a24e;border-color:#d1a24e}.event b{display:block;font-size:.9rem}.event small{color:var(--muted)}.badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:.74rem;font-weight:700;background:#eceee8;color:#4f574f}.badge.green{background:var(--accent-soft);color:var(--accent-strong)}.badge.gold{background:var(--gold-soft);color:#69480f}.badge.red{background:var(--red-soft);color:#782e27}.persona-card{display:flex;gap:12px;align-items:center}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-strong);font:700 1rem var(--display);flex:none}.persona-card b{display:block}.persona-card small{color:var(--muted)}.money-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{background:#fafaf7;border:1px solid var(--line);border-radius:11px;padding:13px}.metric small{display:block;color:var(--muted);font-size:.78rem}.metric strong{font:600 1.2rem var(--mono);display:block;margin-top:5px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:.9rem}.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}.table th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.qr{width:92px;height:92px;border:8px solid white;outline:1px solid var(--line);background:repeating-conic-gradient(#18201f 0 25%,white 0 50%) 0/18px 18px;position:relative}.qr:before,.qr:after{content:'';position:absolute;width:24px;height:24px;background:white;border:6px solid #18201f;box-shadow:inset 0 0 0 4px white;top:0;left:0}.qr:after{left:auto;right:0}.profile-grid{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.muted{color:var(--muted)}.spacer{height:14px}.empty{padding:26px 16px;text-align:center;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.scenario{min-height:0}.grid3{grid-template-columns:1fr 1fr}.panel-head,.panel-body{padding-left:16px;padding-right:16px}.panel-foot{padding-left:16px;padding-right:16px}}
+@media(max-width:580px){.intro{display:block}.side{display:flex}.grid2,.grid3,.money-grid{grid-template-columns:1fr}.wrap{padding-top:14px}.top{gap:12px}.rolebar{padding:11px}.role{padding:8px 10px}.panel{border-radius:12px}.panel-head{display:block}.panel-head .badge{margin-top:8px}}
 
-/* Bandeau de maquette */
-.bandeau { max-width: 860px; margin: 0 auto; padding: 20px 16px 8px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.bandeau h1 { font-family: var(--display); font-size: 1.25rem; letter-spacing: -0.02em; margin: 0; flex: 1; min-width: 220px; }
-.bandeau p { margin: 0; font-size: 0.8125rem; color: var(--n-600); width: 100%; }
-.lien { background: none; border: 0; color: var(--ocre); font-weight: 600; cursor: pointer; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; }
-
-.onglets { display: none; max-width: 420px; margin: 8px auto 0; padding: 0 16px; gap: 8px; }
-.onglets button { flex: 1; min-height: var(--cible); border: 1px solid var(--n-200); background: var(--carte); border-radius: var(--r); font-weight: 600; cursor: pointer; position: relative; }
-.onglets button[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-color: var(--encre); }
-.pastille { position: absolute; top: 8px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--danger); }
-
-.scene { display: grid; grid-template-columns: repeat(2, minmax(0, 390px)); gap: 32px; justify-content: center; padding: 12px 16px 48px; }
-.colonne > .etiquette { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--n-600); margin: 0 0 8px 4px; font-weight: 600; }
-.tel { background: var(--papier); border-radius: 28px; border: 1px solid var(--n-200); height: 760px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 12px 40px rgb(0 0 0 / 0.12); }
-@media (max-width: 860px) {
-  .onglets { display: flex; }
-  .scene { grid-template-columns: minmax(0, 420px); padding-top: 12px; }
-  .colonne[hidden-mobile] { display: none; }
-  .colonne > .etiquette { display: none; }
-  .tel { height: calc(100dvh - 150px); min-height: 560px; border-radius: 20px; }
-}
-
-/* Contenu des écrans */
-.entete { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--n-100); }
-.entete h2 { font-family: var(--display); font-size: 1.125rem; letter-spacing: -0.02em; margin: 0; flex: 1; }
-.retour { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--n-50); cursor: pointer; font-size: 1.1rem; }
-.etape { font-size: 0.8125rem; color: var(--n-600); }
-.corps { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-.pied { padding: 12px 16px 16px; border-top: 1px solid var(--n-100); display: flex; flex-direction: column; gap: 8px; }
-.nav { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--n-100); }
-.nav button { background: none; border: 0; min-height: 56px; font-size: 0.8125rem; font-weight: 600; color: var(--n-600); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; }
-.nav button[aria-current="true"] { color: var(--ocre); }
-.nav .ico { font-size: 1.15rem; line-height: 1; }
-.nav .pastille { top: 8px; right: calc(50% - 18px); }
-
-.btn { min-height: var(--cible); border-radius: var(--r); border: 1px solid var(--n-200); background: var(--carte); font-weight: 600; cursor: pointer; padding: 10px 16px; }
-.btn.prim { background: var(--ocre); border-color: var(--ocre); color: #fff; }
-:root[data-theme="dark"] .btn.prim { color: #14181B; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.prim { color: #14181B; } }
-.btn.prim:active { background: var(--ocre-profond); }
-.btn.grand { min-height: 56px; font-size: 1.0625rem; }
-.btn.danger { color: var(--danger); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.rangee { display: flex; gap: 8px; }
-.rangee > * { flex: 1; }
-
-.carte { background: var(--carte); border: 1px solid var(--n-100); border-radius: var(--r-lg); padding: 14px; }
-.carte h3 { margin: 0 0 6px; font-size: 1rem; }
-.sous { font-size: 0.875rem; color: var(--n-600); }
-.titre-section { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--n-600); font-weight: 600; margin: 4px 0 -4px; }
-
-.tuile { display: flex; gap: 14px; align-items: center; text-align: left; width: 100%; background: var(--carte); border: 1px solid var(--n-200); border-radius: var(--r-lg); padding: 16px; cursor: pointer; min-height: 88px; }
-.tuile .ico { width: 48px; height: 48px; border-radius: 12px; background: var(--ocre-fond); display: grid; place-items: center; font-size: 1.4rem; flex: none; }
-.tuile b { display: block; font-size: 1.0625rem; }
-
-label.champ { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; font-weight: 600; }
-input[type=text], input[type=tel], input[type=number], select, textarea { min-height: var(--cible); border: 1px solid var(--n-200); border-radius: var(--r); background: var(--carte); padding: 10px 12px; font-weight: 400; width: 100%; }
-textarea { min-height: 72px; resize: vertical; }
-input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--ocre); outline-offset: 2px; }
-
-.lieu { border-left: 3px solid var(--ocre); padding-left: 12px; display: flex; flex-direction: column; gap: 10px; }
-.lieu.arrivee { border-left-color: var(--encre); }
-.lieu-titre { font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.outils { display: flex; gap: 8px; }
-.outils .btn { flex: 1; font-size: 0.9375rem; padding: 8px; }
-.outils .btn.fait { background: var(--succes-fond); border-color: var(--succes); color: var(--succes); }
-.carte-plan { height: 96px; border-radius: var(--r); border: 1px solid var(--n-200); position: relative; overflow: hidden;
-  background: linear-gradient(90deg, transparent 47%, var(--n-200) 47% 53%, transparent 53%), linear-gradient(0deg, transparent 40%, var(--n-200) 40% 46%, transparent 46%), linear-gradient(20deg, transparent 70%, var(--n-100) 70% 74%, transparent 74%), var(--n-50); }
-.carte-plan::after { content: "📍"; position: absolute; left: 56%; top: 18%; font-size: 1.6rem; }
-.carte-plan span { position: absolute; bottom: 6px; left: 8px; font-size: 0.75rem; background: var(--carte); padding: 2px 6px; border-radius: 6px; }
-.vocal { display: flex; align-items: center; gap: 10px; background: var(--n-50); border-radius: 999px; padding: 6px 12px 6px 6px; font-size: 0.875rem; }
-.vocal b { width: 32px; height: 32px; border-radius: 50%; background: var(--ocre); color: #fff; display: grid; place-items: center; font-size: 0.8rem; }
-.vocal i { flex: 1; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--n-400) 0 3px, transparent 3px 6px); }
-
-.choix { display: flex; gap: 8px; }
-.choix button { flex: 1; min-height: var(--cible); border: 1px solid var(--n-200); background: var(--carte); border-radius: var(--r); cursor: pointer; font-weight: 600; }
-.choix button[aria-pressed="true"] { border: 2px solid var(--ocre); background: var(--ocre-fond); color: var(--ocre-profond); }
-:root[data-theme="dark"] .choix button[aria-pressed="true"] { color: var(--ocre); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .choix button[aria-pressed="true"] { color: var(--ocre); } }
-.puces { display: flex; gap: 8px; flex-wrap: wrap; }
-.puces button { min-height: 40px; border-radius: 999px; border: 1px solid var(--n-200); background: var(--carte); padding: 0 14px; cursor: pointer; font-weight: 600; font-size: 0.875rem; }
-.puces button[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-color: var(--encre); }
-
-.livreur { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; background: var(--carte); border: 1px solid var(--n-200); border-radius: var(--r-lg); padding: 12px; cursor: pointer; }
-.livreur[aria-pressed="true"] { border: 2px solid var(--ocre); }
-.livreur[disabled] { opacity: 0.5; cursor: not-allowed; }
-.avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--n-100); display: grid; place-items: center; font-weight: 700; font-family: var(--display); }
-.livreur .nom { font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.livreur .prix { font-family: var(--mono); font-weight: 500; text-align: right; }
-.livreur .prix small { display: block; font-family: var(--texte); font-size: 0.75rem; color: var(--n-600); }
-
-.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-.badge.ok { background: var(--succes-fond); color: var(--succes); }
-.badge.att { background: var(--attente-fond); color: var(--attente); }
-.badge.ko { background: var(--danger-fond); color: var(--danger); }
-.badge.fav { background: var(--ocre-fond); color: var(--ocre); }
-.badge.info { background: var(--info-fond); color: var(--info); }
-.badge.neutre { background: var(--n-100); color: var(--n-700); }
-
-.ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--n-100); font-size: 0.9375rem; }
-.ligne:last-child { border-bottom: 0; }
-.ligne span:first-child { color: var(--n-600); }
-
-.frise { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.frise li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding-bottom: 16px; position: relative; }
-.frise li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--n-200); background: var(--papier); margin: 4px 0 0 4px; z-index: 1; }
-.frise li::after { content: ""; position: absolute; left: 11px; top: 20px; bottom: 0; width: 2px; background: var(--n-100); }
-.frise li:last-child::after { display: none; }
-.frise li.fait::before { background: var(--succes); border-color: var(--succes); }
-.frise li.encours::before { background: var(--ocre); border-color: var(--ocre); box-shadow: 0 0 0 4px var(--ocre-fond); }
-.frise li.avenir { color: var(--n-400); }
-.frise b { display: block; }
-.frise small { color: var(--n-600); }
-
-.code { font-family: var(--mono); font-size: 2.25rem; letter-spacing: 0.3em; text-align: center; padding: 8px 0; }
-.alerte { border-radius: var(--r); padding: 12px; font-size: 0.9375rem; }
-.alerte.info { background: var(--info-fond); color: var(--info); }
-.alerte.att { background: var(--attente-fond); color: var(--attente); }
-.alerte.ok { background: var(--succes-fond); color: var(--succes); }
-.alerte.ko { background: var(--danger-fond); color: var(--danger); }
-.vide { text-align: center; color: var(--n-600); padding: 32px 16px; }
-.vide .ico { font-size: 2rem; display: block; margin-bottom: 8px; }
-.etoiles { display: flex; gap: 4px; justify-content: center; }
-.etoiles button { background: none; border: 0; font-size: 2rem; cursor: pointer; color: var(--n-200); min-width: var(--cible); min-height: var(--cible); }
-.etoiles button.on { color: var(--ocre); }
-
-.dispo { display: flex; align-items: center; gap: 10px; }
-.interrupteur { width: 52px; height: 32px; border-radius: 999px; border: 0; background: var(--n-200); position: relative; cursor: pointer; flex: none; }
-.interrupteur::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 160ms ease-out; }
-.interrupteur[aria-checked="true"] { background: var(--succes); }
-.interrupteur[aria-checked="true"]::after { transform: translateX(20px); }
-.grille-zone { display: grid; grid-template-columns: 1fr 112px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--n-100); }
-.grille-zone input { text-align: right; font-family: var(--mono); }
-.contact { display: flex; gap: 8px; align-items: center; }
-.contact .btn { min-width: var(--cible); padding: 8px 12px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.product-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:8px 0 24px;border-bottom:1px solid var(--line)}.product-nav .tabs{flex:1;margin:0}.account-menu{position:relative;padding-bottom:2px}.account-trigger{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 11px 6px 6px;font-weight:700;white-space:nowrap}.account-avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);font-weight:700}.account-dropdown{position:absolute;z-index:10;right:0;top:calc(100% + 8px);width:230px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 34px #18201f20}.dropdown-title{display:block;padding:8px 10px 6px;color:var(--muted);font-size:.76rem;font-weight:700}.account-option{display:block;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;text-align:left;font-weight:600}.account-option:hover,.account-option[aria-current=true]{background:var(--accent-soft);color:var(--accent-strong)}.top-context{color:#dce8e1;font-size:.9rem}.welcome{position:relative;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:34px;align-items:center;padding:clamp(26px,5vw,62px);border-radius:20px;background:linear-gradient(125deg,#162822 0%,#1d4b3c 70%,#29664f 100%);color:#fff;overflow:hidden}.welcome:after{content:'';position:absolute;width:280px;height:280px;border:1px solid #ffffff20;border-radius:50%;right:17%;bottom:-195px;box-shadow:0 0 0 34px #ffffff09,0 0 0 70px #ffffff06}.welcome-copy,.welcome-card{position:relative;z-index:1}.welcome-copy{max-width:670px}.eyebrow{display:inline-block;color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}.welcome .eyebrow{color:#d4b66f}.welcome h1{max-width:660px;margin:12px 0 14px;font:700 clamp(2rem,4.2vw,3.45rem)/1.04 var(--display);letter-spacing:-.055em}.welcome p{max-width:55ch;color:#d7e2dc;font-size:1.04rem}.welcome .btn{margin-top:12px}.welcome .btn:not(.primary){background:#ffffff12;color:#fff;border-color:#ffffff40}.welcome-card{justify-self:end;max-width:270px;padding:20px;border:1px solid #ffffff30;border-radius:15px;background:#ffffff12;backdrop-filter:blur(10px)}.welcome-card strong{display:block;font:700 1.02rem var(--display);margin:10px 0 5px}.welcome-card p{font-size:.88rem;margin:0}.welcome-icon,.scenario-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#d3b264;color:#18201f;font-size:1.2rem;font-weight:700}.home-section{padding-top:34px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}.section-heading h2{margin:5px 0 0;font:700 1.5rem var(--display);letter-spacing:-.03em}.scenario{min-height:205px;padding:19px}.scenario-icon{width:34px;height:34px;margin-bottom:15px;background:var(--accent-soft);color:var(--accent-strong)}.scenario b{font-size:1.08rem}.scenario .tag{margin-top:14px}.legal{padding:30px 0 8px;text-align:center;color:#858981;font-size:.72rem}.brand{text-decoration:none;color:inherit}.top{min-height:68px}.wrap{padding-top:10px}
+@media(max-width:720px){.product-nav{align-items:flex-start;flex-direction:column-reverse;gap:8px;padding-bottom:8px}.product-nav .tabs{width:100%}.account-menu{align-self:flex-end}.welcome{grid-template-columns:1fr;gap:24px}.welcome-card{justify-self:stretch;max-width:none}.welcome:after{right:-120px}.top-context{display:none}}
 </style>
 </head>
 <body>
-
-<header class="bandeau">
-  <h1>Navette · parcours multi-rôles</h1>
-  <button class="lien" data-act="reset">Recommencer</button>
-  <p>Maquette cliquable, données fictives. Quatre rôles autour d'une même mission : client, commerçant, agence et livreur.</p>
-</header>
-
-<div class="onglets" role="group" aria-label="Côté">
-  <button data-act="vue" data-v="client" aria-pressed="true">Client</button>
-  <button data-act="vue" data-v="commercant" aria-pressed="false">Commerçant</button>
-  <button data-act="vue" data-v="agence" aria-pressed="false">Agence</button>
-  <button data-act="vue" data-v="livreur" aria-pressed="false">Livreur<span class="pastille" id="pastille-l" hidden></span></button>
-</div>
-
-<main class="scene">
-  <section class="colonne" id="col-client"><p class="etiquette" id="etiq-client">Client · Awa, boutique à Gbégamey</p><div class="tel" id="client"></div></section>
-  <section class="colonne" id="col-livreur" hidden-mobile><p class="etiquette" id="etiq-livreur">Livreur</p><div class="tel" id="livreur"></div></section>
-</main>
-
+<header class="top"><a class="brand" href="#" data-act="home"><span class="brand-mark">N</span>Navette</a><div class="top-spacer"></div><span class="top-context">Vos livraisons, simplement</span></header>
+<main class="wrap"><div id="app"></div><footer class="legal">Environnement de démonstration · données conservées dans cette session · aucune opération réelle.</footer></main>
 <script>
-const QUARTIERS = { 'Gbégamey': 'cotonou', 'Akpakpa': 'cotonou', 'Cadjehoun': 'cotonou', 'Fidjrossè': 'cotonou', 'Ganhi': 'cotonou', 'Dantokpa': 'cotonou', 'Agla': 'cotonou', 'Zogbo': 'cotonou', 'Calavi': 'calavi', 'Godomey': 'calavi', 'Porto-Novo': 'porto' };
-const ZONES = [
-  { cle: 'meme', nom: 'Même quartier' },
-  { cle: 'cotonou', nom: 'Cotonou ↔ Cotonou' },
-  { cle: 'calavi', nom: 'Cotonou ↔ Calavi / Godomey' },
-  { cle: 'porto', nom: 'Cotonou ↔ Porto-Novo' },
-];
-const LIVREURS = [
-  { id: 'kossi', nom: 'Kossi', init: 'K', note: 4.8, courses: 312, km: 1.2, agence: 'Grâce EXPRESS', equipe: ['Moi', 'Sèna', 'Rachidi'], grille: { meme: 500, cotonou: 1000, calavi: 1500, porto: 3000 }, negocie: true, momo: '97 12 34 56', operateur: 'MTN' },
-  { id: 'afi', nom: 'Afi', init: 'A', note: 4.9, courses: 128, km: 0.6, agence: null, equipe: null, grille: { meme: 500, cotonou: 1200, calavi: 1500, porto: 3500 }, negocie: false, momo: '95 44 21 08', operateur: 'Moov' },
-  { id: 'ismael', nom: 'Ismaël', init: 'I', note: 4.5, courses: 54, km: 2.8, agence: null, equipe: null, grille: { meme: 300, cotonou: 800, calavi: 1300, porto: 2500 }, negocie: true, momo: '96 30 77 15', operateur: 'MTN' },
-  { id: 'mathieu', nom: 'Mathieu', init: 'M', note: 4.6, courses: 201, km: 3.4, agence: 'Grâce EXPRESS', equipe: ['Moi', 'Chabi'], grille: { meme: 500, cotonou: 1000, calavi: 2000, porto: 3000 }, negocie: true, momo: '94 18 62 40', operateur: 'Moov' },
-];
-const PARCEL_TYPES = ['Repas', 'Gâteau / pâtisserie', 'Vêtements', 'Document', 'Colis ordinaire', 'Autre'];
-const MAISON = { quartier: 'Gbégamey', repere: 'En face de la pharmacie Gbégamey, portail bleu, boutique « Awa Couture »', tel: '97 00 00 00', pin: true, vocal: false };
-const HISTORIQUE = [
-  { h: '08:40', trajet: 'Dantokpa → Fidjrossè', prix: 1000, mode: 'Espèces', qui: 'Kossi' },
-  { h: '09:55', trajet: 'Gbégamey → Calavi', prix: 1500, mode: 'MoMo', qui: 'Sèna' },
-  { h: '11:10', trajet: 'Akpakpa → Akpakpa', prix: 500, mode: 'Espèces', qui: 'Rachidi' },
-  { h: '12:30', trajet: 'Ganhi → Agla', prix: 1000, mode: 'À régler', qui: 'Sèna' },
-];
-const MODE = { especes: 'Espèces', momo: 'Mobile Money', plus_tard: 'pas encore payé' };
-
-const vierge = () => ({ quartier: '', repere: '', tel: '', pin: false, vocal: false });
-let S;
-function reset() {
-  S = {
-    vue: 'client', c: 'accueil', l: 'demandes',
-    type: null, depart: vierge(), arrivee: vierge(), colisType: '', colis: '', cod: false, codMontant: '',
-    filtre: 'proche', livreurId: null, propose: '', paiement: 'especes',
-    mission: null, indispo: [], favori: 'kossi', dispo: true, note: 0, lPaie: null, cPaie: null, refSms: '',
-    contreSaisie: '', codeSaisi: '', encaisseMode: null, equipier: 'Moi', photoColis: false,
-  };
-  render();
+(function(){
+var labels={requester:'Demandeur',merchant:'Commerçant',recipient:'Destinataire',courier:'Livreur indépendant',lead:'Chef d’équipe',collaborator:'Collaborateur'};
+var descriptions={requester:'Demande sans compte, confirme les conditions et partage le code au destinataire.',merchant:'Confie les livraisons de sa boutique et suit les sommes de marchandise à remettre.',recipient:'Reçoit le colis et confirme la remise avec le code communiqué par le demandeur.',courier:'Gère ses missions en solo, déclare ses encaissements et suit ses sommes dues.',lead:'Crée l’équipe, assigne les missions et voit le registre global de ses collaborateurs.',collaborator:'Voit uniquement les missions qui lui sont confiées et leurs montants.'};
+var phaseNames=['Demande','Affectation','Confirmation','Acceptation','Collecte','Remise','Déclarations','Registre'];
+var tab='journey', role='requester', showProfiles=false, app=restore();
+function restore(){try{var saved=JSON.parse(sessionStorage.getItem('navette-local-session-v1')||'null');if(saved&&saved.app){var fresh=blank();return Object.assign(fresh,saved.app);} }catch(e){}return blank();}
+function persist(){try{sessionStorage.setItem('navette-local-session-v1',JSON.stringify({app:app,role:role,tab:tab}));}catch(e){}}
+try{var savedSession=JSON.parse(sessionStorage.getItem('navette-local-session-v1')||'null');if(savedSession){role=savedSession.role||role;tab=savedSession.tab||tab;}}catch(e){}
+function blank(){return {phase:'setup',preset:'',type:'direct',creator:'requester',team:false,teamName:'Grâce EXPRESS',teamCreated:false,collabName:'Sèna',cod:false,mission:null,assigned:'Sèna',code:'',codeShared:false,codeEntry:'',confirmed:false,recipientOk:false,partialAccepted:false,partialCollected:null,returnRequired:false,returnRecorded:false,cancelReason:'',feeReceived:'',goodsReceived:'',feeMode:'cash',goodsMode:'cash',feeRef:'',goodsRef:'',remittances:[],history:[],failure:'',cancelled:false,invite:false,joined:false,subscription:false,subPlan:'solo',accounts:{courier:blankAccount(),lead:blankAccount(),collaborator:blankAccount()},activity:[],toast:''};}
+function blankAccount(){return {stage:'signup',phone:'',otpSent:false,verified:false,pin:'',loggedIn:false,otherTeam:false};}
+function archiveCurrent(){var m=app.mission;if(!m||m.archived)return true;if(m.returnRequired&&!m.returnRecorded)return false;if(!['complete','failed','returned','cancelled'].includes(m.status))return false;m.archived=true;app.history=app.history||[];app.history.push(Object.assign({},m,{remittances:app.remittances.slice()}));return true;}
+function accountForRole(){if(!app.accounts)app.accounts={courier:blankAccount(),lead:blankAccount(),collaborator:blankAccount()};if(!app.accounts[role])app.accounts[role]=blankAccount();return app.accounts[role];}
+function esc(v){return String(v==null?'':v).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}
+function cash(n){return Number(n||0).toLocaleString('fr-FR')+' F CFA';}
+function log(text){app.activity.unshift({text:text,time:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})});}
+function requesterRole(){return app.type==='merchant'?'merchant':'requester';}
+function executorRole(){return app.team?'collaborator':'courier';}
+function actorCanExecute(){return (role==='courier'&&!app.team)||(role==='collaborator'&&app.team&&app.mission&&app.mission.assigned===app.collabName)||(app.team&&role==='lead'&&['assignment','courier_acceptance'].includes(app.phase));}
+function flowIndex(){var m={draft:0,assignment:1,requester_confirmation:2,courier_acceptance:3,pickup:4,handoff:5,payment:6,complete:7,failed:4,cancelled:1};return m[app.phase]||0;}
+function shell(content){var current=role==='requester'?'Espace demandeur':role==='recipient'?'Espace destinataire':role==='merchant'?'Espace commerçant':role==='courier'?'Livreur indépendant':role==='lead'?'Chef d’équipe':'Collaborateur';return '<div class="product-nav"><nav class="tabs">'+[['journey','Missions'],['profile','Profil public'],['team','Équipe'],['ledger','Registre'],['subscription','Abonnement']].map(function(x){return '<button class="tab" data-act="tab" data-v="'+x[0]+'" aria-current="'+(tab===x[0]?'page':'false')+'">'+x[1]+'</button>';}).join('')+'</nav><div class="account-menu"><button class="account-trigger" data-act="toggle-profiles" aria-expanded="'+showProfiles+'"><span class="account-avatar">'+(current.charAt(0))+'</span><span>'+current+'</span><span aria-hidden="true">⌄</span></button>'+(showProfiles?'<div class="account-dropdown"><button class="account-option" data-act="tab" data-v="account">Compte livreur</button><span class="dropdown-title">Changer de compte</span>'+Object.keys(labels).map(function(k){return '<button class="account-option" data-act="role" data-v="'+k+'" '+(role===k?'aria-current="true"':'')+'>'+labels[k]+'</button>';}).join('')+'</div>':'')+'</div></div>'+content;}
+function panel(title,sub,body,foot){return '<section class="panel"><div class="panel-head"><div><h2>'+title+'</h2><p>'+sub+'</p></div></div><div class="panel-body">'+body+'</div>'+(foot?'<div class="panel-foot">'+foot+'</div>':'')+'</section>';}
+function sidePanel(){var p=app.mission;var allowed=(role==='courier'&&!app.team)||(role==='lead'&&app.team)||role===requesterRole()||(role==='collaborator'&&app.team&&p&&p.assigned===app.collabName);var recipient=role==='recipient';var summary=p&&allowed?'<div class="row"><span>Mission</span><strong>'+esc(p.typeName)+'</strong></div><div class="row"><span>Départ</span><strong>'+esc(p.pickupArea)+'</strong></div><div class="row"><span>Arrivée</span><strong>'+esc(p.dropArea)+'</strong></div><div class="row"><span>Colis</span><strong>'+esc(p.parcel)+' × '+esc(p.quantity)+'</strong></div>'+(((role==='courier'&&!app.team)||(role==='lead'&&app.team)||(role==='collaborator'&&app.team)||role===requesterRole())?'<div class="row"><span>Frais de course</span><strong class="mono">'+cash(p.fee)+'</strong></div>'+(p.cod?'<div class="row"><span>Marchandise à encaisser</span><strong class="mono">'+cash(p.goods)+'</strong></div>':''):''):(p&&recipient?'<div class="row"><span>Colis</span><strong>'+esc(p.parcel)+'</strong></div><p class="muted">Les détails financiers ne sont pas affichés au destinataire.</p>':'<p class="muted">'+(p?'Aucune mission dans cet espace.':'Aucune mission récente.')+'</p>');
+var eventHtml=app.activity.length?'<div class="timeline">'+app.activity.slice(0,5).map(function(e,i){return '<div class="event '+(i===0?'active':'done')+'"><div><b>'+esc(e.text)+'</b><small>'+e.time+'</small></div></div>';}).join('')+'</div>':'<p class="muted">Les actions apparaîtront ici.</p>';
+return '<aside class="side"><section class="panel"><div class="panel-head"><div><h2>Résumé de la mission</h2><p>État actualisé · informations selon votre espace</p></div></div><div class="side-body">'+summary+(p?'<div class="spacer"></div><span class="badge '+(app.phase==='complete'?'green':app.phase==='failed'||app.phase==='cancelled'?'red':'gold')+'">'+phaseLabel()+'</span>':'')+'</div></section><section class="panel"><div class="panel-head"><div><h2>Activité</h2><p>Dernières mises à jour</p></div></div><div class="side-body">'+eventHtml+'</div></section></aside>';}
+function phaseLabel(){return {setup:'Prête à démarrer',draft:'Brouillon',assignment:'À affecter',requester_confirmation:'À confirmer',courier_acceptance:'À accepter',pickup:'À collecter',handoff:'À remettre',payment:'À déclarer',complete:'Terminée',failed:'Échec enregistré',cancelled:'Annulée'}[app.phase]||'En cours';}
+function steps(){var current=flowIndex();return '<div class="steps">'+phaseNames.map(function(n,i){return '<div class="step '+(i<current?'done':i===current?'current':'')+'"><b>'+n+'</b></div>';}).join('')+'</div>';}
+function startScreen(){var body='<div class="welcome"><div class="welcome-copy"><span class="eyebrow">Livraison au Bénin</span><h1>Une course bien organisée, du départ à la remise.</h1><p>Demandez un livreur, convenez des conditions et gardez une trace claire de la livraison.</p><div class="btn-row"><button class="btn primary" data-act="preset" data-v="direct">Demander une livraison</button><button class="btn" data-act="tab" data-v="profile">Trouver mon livreur</button></div></div><div class="welcome-card"><span class="welcome-icon">↗</span><strong>Une livraison à organiser ?</strong><p>Indiquez les lieux, le colis et les conditions. Le livreur les confirme avant de commencer.</p></div></div><section class="home-section"><div class="section-heading"><div><span class="eyebrow">Selon votre activité</span><h2>Que souhaitez-vous faire ?</h2></div></div><div class="cards"><button class="scenario" data-act="preset" data-v="merchant"><span class="scenario-icon">01</span><b>Faire livrer une commande</b><span>Organisez la livraison d’un client et suivez les montants à remettre.</span><span class="tag">Pour les commerçants</span></button><button class="scenario" data-act="preset" data-v="courier"><span class="scenario-icon">02</span><b>Créer une course pour un client</b><span>Préparez les conditions avec votre client avant d’accepter la mission.</span><span class="tag">Pour les livreurs</span></button><button class="scenario" data-act="tab" data-v="account"><span class="scenario-icon">03</span><b>Accéder à mon espace livreur</b><span>Consultez vos missions, votre équipe et votre registre.</span><span class="tag">Connexion par téléphone et PIN</span></button></div></section>';return '<div class="home">'+body+'</div>'; }
+function draftScreen(){var actor=app.creator==='courier'?(app.team?'lead':'courier'):app.creator==='merchant'?'merchant':'requester';var right=role===actor;var body='';if(!right){body='<div class="notice">Cette demande est en préparation par '+labels[actor]+'. Change de rôle pour saisir ses informations.</div><div class="spacer"></div><button class="btn primary" data-act="role" data-v="'+actor+'">Continuer comme '+labels[actor]+'</button>';}else{
+body='<div class="notice">'+(app.creator==='courier'?'Le demandeur recevra ensuite un lien de confirmation. La mission ne pourra être acceptée qu’après son accord.':'Aucun compte client n’est nécessaire. Les conditions seront présentées avant l’acceptation de la mission.')+'</div><div class="form-section"><h3>Les personnes et les lieux</h3><div class="grid2"><label class="field">Nom du demandeur<input data-field="requesterName" value="'+esc(app.draft.requesterName)+'"></label><label class="field">Téléphone du demandeur<input data-field="requesterPhone" inputmode="tel" value="'+esc(app.draft.requesterPhone)+'"></label><label class="field">Commune ou quartier de collecte<input data-field="pickupArea" value="'+esc(app.draft.pickupArea)+'"></label><label class="field">Repère de collecte<input data-field="pickupLandmark" value="'+esc(app.draft.pickupLandmark)+'"></label><label class="field">Personne qui remet le colis<input data-field="pickupContact" value="'+esc(app.draft.pickupContact)+'"></label><label class="field">Téléphone sur place<input data-field="pickupPhone" inputmode="tel" value="'+esc(app.draft.pickupPhone)+'"></label><label class="field">Commune ou quartier de remise<input data-field="dropArea" value="'+esc(app.draft.dropArea)+'"></label><label class="field">Repère de remise<input data-field="dropLandmark" value="'+esc(app.draft.dropLandmark)+'"></label>'+(app.type==='reverse'?'<div class="notice">La remise se fait au demandeur ; ses coordonnées sont reprises ci-dessus.</div>':'<label class="field">Personne qui reçoit<input data-field="recipientName" value="'+esc(app.draft.recipientName)+'"></label><label class="field">Téléphone sur place<input data-field="recipientPhone" inputmode="tel" value="'+esc(app.draft.recipientPhone)+'"></label>')+'</div></div><div class="form-section"><h3>Le colis et le moment de la mission</h3><div class="grid2"><label class="field">Description du colis<input data-field="parcel" value="'+esc(app.draft.parcel)+'" placeholder="Ex. : gâteau à la crème, boîte fermée"></label><label class="field">Nombre de colis<input data-field="quantity" type="number" min="1" value="'+esc(app.draft.quantity)+'"></label><label class="field">Créneau<select data-field="timeType"><option value="asap" '+(app.draft.timeType==='asap'?'selected':'')+'>Dès que possible</option><option value="scheduled" '+(app.draft.timeType==='scheduled'?'selected':'')+'>À un moment convenu</option></select></label><label class="field">Jour / heure souhaités<input data-field="timeDetail" value="'+esc(app.draft.timeDetail)+'" placeholder="Ex. : aujourd’hui avant 16 h"></label></div><details class="form-section"><summary>Précisions utiles selon le colis</summary><div class="grid2"><label class="field">Taille approximative<select data-field="size"><option value="">Non précisée</option><option '+(app.draft.size==='Petit'?'selected':'')+'>Petit</option><option '+(app.draft.size==='Moyen'?'selected':'')+'>Moyen</option><option '+(app.draft.size==='Volumineux'?'selected':'')+'>Volumineux</option></select></label><label class="field">Consignes de manutention<input data-field="handling" value="'+esc(app.draft.handling)+'" placeholder="Fragile, garder droit…"></label><label class="field">Photo facultative<input data-field="photo" type="file" accept="image/*"></label></div></details></div><div class="form-section"><h3>Conditions convenues avant acceptation</h3><div class="grid3"><label class="field">Frais de livraison (F CFA)<input data-field="fee" type="number" min="0" value="'+esc(app.draft.fee)+'"></label><label class="field">Qui paie la course ?<select data-field="payer"><option value="requester" '+(app.draft.payer==='requester'?'selected':'')+'>Le demandeur</option><option value="recipient" '+(app.draft.payer==='recipient'?'selected':'')+'>Le destinataire</option><option value="merchant" '+(app.draft.payer==='merchant'?'selected':'')+'>Le commerçant</option></select></label><label class="field">Échéance des frais<select data-field="feeDue"><option>À la livraison</option><option>Avant la livraison</option><option>À une autre date convenue</option></select></label></div>'+(app.type==='merchant'?'<div class="form-section"><label class="checkline"><input data-field="cod" type="checkbox" '+(app.cod?'checked':'')+'> Le livreur encaisse le prix de la marchandise auprès du destinataire</label><div class="grid2"><label class="field">Montant de marchandise (F CFA)<input data-field="goods" type="number" min="0" value="'+esc(app.draft.goods)+'"></label><label class="field">Échéance de remise au commerçant<input data-field="goodsDue" value="'+esc(app.draft.goodsDue)+'" placeholder="Ex. : à la fin de la journée"></label></div></div>':'')+'<div class="spacer"></div><label class="field">Conditions convenues si la remise échoue<select data-field="returnTerms"><option>Retour au point de collecte, frais à convenir si nécessaire</option><option>Retour au point de collecte sans frais</option><option>Retour avec frais convenus</option></select></label></div>';
+body+='<div class="notice warn" style="margin-top:16px">Vérifie les contacts sur place et sépare les frais de livraison de toute somme de marchandise. Les montants collectés pour le commerçant ne sont pas le chiffre d’affaires du livreur.</div>';
 }
-
-const fmt = n => Number(n).toLocaleString('fr-FR').replace(/\s/g, ' ') + ' F';
-const L = id => LIVREURS.find(l => l.id === id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function zone(a, b) {
-  if (!a || !b) return null;
-  if (a === b) return 'meme';
-  const za = QUARTIERS[a], zb = QUARTIERS[b];
-  if (za === 'porto' || zb === 'porto') return 'porto';
-  if (za === 'calavi' || zb === 'calavi') return 'calavi';
-  return 'cotonou';
+return '<div class="layout">'+panel('Créer une mission','Renseignez les personnes, le colis et les conditions convenues.',body,right?'<button class="btn danger" data-act="cancel-draft">Annuler le brouillon</button><button class="btn primary" data-act="submit-draft">'+(app.creator==='courier'?'Préparer le lien de confirmation':'Envoyer la demande et confirmer les conditions')+'</button>':'')+sidePanel()+'</div>';}
+function missionSummary(m,showCode){if(!m)return '<p>Aucune mission.</p>';var financial=(role==='courier'&&!app.team)||(role==='lead'&&app.team)||role===requesterRole()||(role==='collaborator'&&app.team&&m.assigned===app.collabName);var ownContact=role==='recipient'?m.recipientName+' · '+m.recipientPhone:m.requesterName+' · '+m.requesterPhone;return '<div class="summary"><h3>'+esc(m.typeName)+'</h3><div class="row"><span>Contact</span><strong>'+esc(ownContact)+'</strong></div><div class="row"><span>Collecte</span><strong>'+esc(m.pickupArea)+' · '+esc(m.pickupContact)+'</strong></div><div class="row"><span>Remise</span><strong>'+esc(m.dropArea)+' · '+esc(m.recipientName)+'</strong></div><div class="row"><span>Colis</span><strong>'+esc(m.parcel)+' × '+esc(m.quantity)+(m.size?' · '+esc(m.size):'')+'</strong></div>'+(financial?'<div class="row"><span>Frais de livraison</span><strong>'+cash(m.fee)+' · '+(m.payer==='recipient'?'payés par le destinataire':m.payer==='merchant'?'pris en charge par le commerçant':'payés par le demandeur')+' · '+esc(m.feeDue)+'</strong></div>'+(m.cod?'<div class="row"><span>Marchandise à encaisser</span><strong>'+cash(m.goods)+' · à remettre au commerçant '+esc(m.goodsDue)+'</strong></div>':''):'')+(m.assigned&&financial?'<div class="row"><span>Livreur assigné</span><strong>'+esc(m.assigned)+'</strong></div>':'')+'</div>'+(showCode&&app.code?'<div class="spacer"></div><div class="code-box"><small>Code à transmettre au destinataire par votre canal habituel</small><strong>'+esc(app.code)+'</strong><small>Le livreur ne voit pas ce code.</small></div>':'');}
+function phaseScreen(){var m=app.mission,body='',foot='';if(app.phase==='setup')return startScreen();if(app.phase==='draft')return draftScreen();
+if(app.phase==='assignment'){if(role==='lead'){body='<div class="notice">La demande vise une équipe. Le chef choisit la personne qui effectuera la course. Le client verra ce nom avant de confirmer les conditions.</div><div class="spacer"></div>'+missionSummary(m,false)+'<div class="spacer"></div><label class="field">Collaborateur à affecter<select id="assign-name"><option '+(app.collabName==='Sèna'?'selected':'')+'>Sèna</option><option '+(app.collabName==='Rachidi'?'selected':'')+'>Rachidi</option></select></label>';foot='<button class="btn primary" data-act="assign">Affecter et transmettre au demandeur</button>';}else{body='<div class="notice">La mission attend son affectation par le chef d’équipe. Le demandeur ne doit pas encore confirmer.</div>'+missionSummary(m,false);}}
+else if(app.phase==='requester_confirmation'){if(role===requesterRole()){body='<div class="notice">Relis les conditions et la personne assignée. En confirmant, tu autorises le livreur à accepter la mission.</div>'+missionSummary(m,false)+'<div class="spacer"></div><label class="checkline"><input type="checkbox" id="confirm-terms" '+(app.confirmed?'checked':'')+'> Je confirme les conditions de cette mission et le nom du livreur assigné.</label>';foot='<button class="btn primary" data-act="confirm-terms">Confirmer les conditions</button>';}else if(app.creator==='courier'&&(role==='courier'||role==='lead')){body='<div class="notice">Partage ce lien au demandeur. Il pourra vérifier les conditions sans créer de compte.</div>'+missionSummary(m,false)+'<div class="spacer"></div><div class="summary"><strong class="mono">navette.bj/mission/'+esc(m.id)+'</strong><p class="muted">Accessible jusqu’à la fin de la mission</p><button class="btn" data-act="open-requester-link">Simuler l’ouverture du lien par le demandeur</button></div>';}else{body='<div class="notice warn">Le demandeur doit d’abord vérifier les conditions. Le livreur ne peut pas accepter cette mission avant cette confirmation.</div>'+missionSummary(m,false);}}
+else if(app.phase==='courier_acceptance'){var can=actorCanExecute();body=(can?'<div class="notice">Les conditions ont été confirmées. La mission peut maintenant être acceptée.</div>':'<div class="notice">La demande attend son acceptation par le livreur. Le demandeur peut déjà revoir les conditions.</div>')+missionSummary(m,false);if(can)foot='<button class="btn primary" data-act="accept">Accepter la mission</button>';}
+else if(app.phase==='pickup'){var executing=actorCanExecute()&&role===executorRole();body=(executing?'<div class="notice ok">Mission acceptée. Le code de remise est disponible au demandeur ; demande-lui de le transmettre au destinataire.</div>':'<div class="notice">Mission acceptée par '+esc(m.assigned||'le livreur')+'. Le colis doit être récupéré avant la remise.</div>')+missionSummary(m,role===requesterRole())+(executing?'<div class="spacer"></div><label class="field">Si la collecte échoue, indique la raison<select id="failure-reason"><option>Colis indisponible</option><option>Personne absente</option><option>Adresse introuvable</option><option>Accès impossible</option></select></label>':'');if(executing)foot='<button class="btn primary" data-act="pickup">Colis récupéré</button><button class="btn danger" data-act="fail-before">Échec avant la collecte</button>';}
+else if(app.phase==='handoff'){var rec=role==='recipient',execHandoff=actorCanExecute()&&role===executorRole();body=rec?'<div class="notice">À la remise, saisis le code que le demandeur t’a communiqué. Tu n’as pas besoin d’un compte Navette ni d’un smartphone à la remise.</div>'+missionSummary(m,false)+'<div class="spacer"></div><label class="field">Code de réception<input id="recipient-code" inputmode="numeric" maxlength="4" value="'+esc(app.codeEntry)+'" placeholder="4 chiffres"></label>'+(app.toast?'<p class="notice error">'+esc(app.toast)+'</p>':''):role===requesterRole()?'<div class="notice">Transmets le code au destinataire par WhatsApp, à l’oral ou sur papier. Il reste accessible ici pendant la mission.</div>'+missionSummary(m,true)+(app.codeShared?'<p class="notice ok">Le demandeur a indiqué avoir partagé le code.</p>':''):execHandoff?'<div class="notice">Le colis est en route vers le destinataire. Le livreur ne voit pas le code.</div>'+missionSummary(m,false)+'<div class="spacer"></div><label class="field">Si la remise échoue, indique la raison<select id="failure-reason"><option>Destinataire absent</option><option>Refus du colis</option><option>Adresse introuvable</option><option>Code oublié ou demandeur injoignable</option></select></label>'+(m.cod?'<details class="form-section"><summary>Le client paie moins que le montant convenu</summary><p>Le colis ne sera pas remis tant que le commerçant n’a pas accepté les conditions modifiées.</p><label class="field">Montant proposé par le client<input id="partial-goods" type="number" min="0" max="'+Math.max(0,m.goods-1)+'" value="'+Math.max(0,m.goods-1)+'"></label><div class="spacer"></div><button class="btn" data-act="ask-partial">Demander l’accord du commerçant</button></details>':''):'<div class="notice">Le livreur attend le code du destinataire. Si celui-ci l’a oublié, contacte le demandeur.</div>'+missionSummary(m,false);if(rec)foot='<button class="btn primary" data-act="verify-code">Confirmer la réception</button>';if(role===requesterRole()&&!app.codeShared)foot='<button class="btn primary" data-act="share-code">J’ai transmis le code au destinataire</button>';if(execHandoff)foot='<button class="btn danger" data-act="fail-after">Impossible de remettre le colis</button><button class="btn" data-act="return">Organiser un retour</button>';}
+else if(app.phase==='merchant_partial_approval'){if(role==='merchant'){body='<div class="notice warn">Le livreur signale un montant inférieur au prix convenu. Le colis reste avec lui jusqu’à ta décision.</div>'+missionSummary(m,false)+'<div class="summary"><div class="row"><span>Montant proposé</span><strong>'+cash(app.partialCollected)+'</strong></div><div class="row"><span>Reste dû par le client au commerçant</span><strong>'+cash(Math.max(0,m.goods-app.partialCollected))+'</strong></div></div><div class="spacer"></div><label class="checkline"><input type="checkbox" id="accept-partial"> J’accepte cette remise partielle et les conditions mises à jour.</label>';foot='<button class="btn primary" data-act="approve-partial">Accepter les conditions modifiées</button><button class="btn danger" data-act="decline-partial">Refuser et organiser le retour</button>';}else{body='<div class="notice">En attente de la décision du commerçant. Le colis n’est pas remis.</div>'+missionSummary(m,false);}}
+else if(app.phase==='payment'){var pay=actorCanExecute();body=(pay?'<div class="notice">La réception est confirmée par le code. Déclare maintenant les sommes réellement reçues. Un montant nul est accepté si le client doit payer plus tard.</div>':'<div class="notice ok">Réception confirmée. Le livreur va déclarer les paiements reçus ; un solde impayé restera visible au registre.</div>')+missionSummary(m,false);if(pay){body+='<div class="form-section"><h3>Frais de livraison</h3><div class="grid3"><label class="field">Montant reçu<input id="fee-received" type="number" min="0" max="'+esc(m.fee)+'" value="'+esc(app.feeReceived===''?m.fee:app.feeReceived)+'"></label><label class="field">Mode<select id="fee-mode"><option value="cash">Espèces</option><option value="momo">Mobile Money</option></select></label><label class="field">Référence Mobile Money (facultatif)<input id="fee-ref" value="'+esc(app.feeRef)+'"></label></div></div>';if(m.cod)body+='<div class="form-section"><h3>Argent de la marchandise</h3><div class="grid3"><label class="field">Montant reçu du client<input id="goods-received" type="number" min="0" value="'+esc(app.goodsReceived===''?(m.partialCollected==null?m.goods:m.partialCollected):app.goodsReceived)+'"></label><label class="field">Mode<select id="goods-mode"><option value="cash">Espèces</option><option value="momo">Mobile Money</option></select></label><label class="field">Référence Mobile Money (facultatif)<input id="goods-ref" value="'+esc(app.goodsRef)+'"></label></div><p class="muted">Ces fonds appartiennent au commerçant. Ils ne sont jamais comptés dans le chiffre d’affaires du livreur.</p></div>';foot='<button class="btn primary" data-act="close-mission">Enregistrer la déclaration et terminer</button>';}}
+else if(app.phase==='complete'){body='<div class="notice ok">Mission terminée. Le chiffre d’affaires de livraison est enregistré à la date de fin, même si les frais restent à payer.</div>'+missionSummary(m,false)+'<div class="money-grid"><div class="metric"><small>CA livraison gagné</small><strong>'+cash(m.fee)+'</strong></div><div class="metric"><small>Frais encaissés</small><strong>'+cash(m.feePaid)+'</strong></div><div class="metric"><small>Frais encore dus</small><strong>'+cash(m.feeOwed)+'</strong></div></div>'+(m.cod?'<div class="spacer"></div><div class="summary"><div class="row"><span>Argent de marchandise encaissé</span><strong>'+cash(m.goodsPaid)+'</strong></div><div class="row"><span>À remettre au commerçant</span><strong>'+cash(goodsDebt())+'</strong></div>'+(m.buyerOwesMerchant?'<div class="row"><span>Reste dû par le client au commerçant</span><strong>'+cash(m.buyerOwesMerchant)+'</strong></div>':'')+(m.goodsExcess?'<div class="row"><span>Excédent à rendre au client</span><strong>'+cash(m.goodsExcess)+'</strong></div>':'')+'</div>':'')+'<div class="spacer"></div><div class="btn-row"><button class="btn" data-act="tab" data-v="ledger">Ouvrir le registre</button><button class="btn primary" data-act="new-mission">Simuler une autre mission</button></div>';}
+else if(app.phase==='failed'){body='<div class="notice warn">La remise n’a pas abouti. Cette mission n’est pas enregistrée comme livrée.</div><div class="summary"><div class="row"><span>Issue</span><strong>'+esc(app.failure)+'</strong></div><div class="row"><span>Statut</span><strong>Échec de remise · à traiter</strong></div></div><p>'+(app.returnRequired&&!app.returnRecorded?'Le colis reste sous la responsabilité du livreur. Le retour doit être convenu avant de clôturer son traitement.':'Le motif et, si nécessaire, le retour sont enregistrés. Le livreur peut reprendre une mission.')+'</p>';foot=app.returnRequired&&!app.returnRecorded?'<button class="btn primary" data-act="return">Convenir du retour du colis</button>':'<button class="btn primary" data-act="new-mission">Enregistrer une autre mission</button>';}
+else if(app.phase==='return'){body='<div class="notice warn">Le colis reste sous la responsabilité du livreur jusqu’à son retour au point convenu.</div>'+missionSummary(m,false)+'<div class="form-section"><label class="field">Frais de retour convenus (F CFA)<input id="return-fee" type="number" min="0" value="0"></label><p class="muted">Le demandeur et le livreur doivent convenir des frais avant le retour.</p><label class="checkline"><input id="return-confirm" type="checkbox"> Je confirme cette destination et ces conditions de retour.</label></div>';foot=role===requesterRole()?'<button class="btn primary" data-act="confirm-return">Confirmer le retour convenu</button>':'<button class="btn" data-act="open-requester-link">Faire confirmer par le demandeur</button>';}
+else if(app.phase==='cancelled'){body='<div class="notice warn">Mission annulée avant la collecte. Le colis n’a pas été confié au livreur.</div><div class="summary"><div class="row"><span>Motif</span><strong>'+esc(app.cancelReason||'Non précisé')+'</strong></div></div><button class="btn primary" data-act="new-mission">Nouvelle mission</button>';}
+var canCancel=['assignment','requester_confirmation','courier_acceptance'].includes(app.phase)&&(role===requesterRole()||(role==='lead'&&app.team)||(role==='courier'&&!app.team));
+if(canCancel)body+='<details class="form-section"><summary>Annuler avant la collecte</summary><label class="field">Motif<select id="cancel-reason"><option>Changement de programme</option><option>Conditions non acceptées</option><option>Demande en double</option><option>Autre raison</option></select></label><div class="spacer"></div><button class="btn danger" data-act="cancel-mission">Confirmer l’annulation</button></details>';
+return '<div class="layout">'+panel('Mission en cours',labels[role]+' · '+descriptions[role],steps()+body,foot)+sidePanel()+'</div>';}
+function phaseView(){if(app.phase==='setup')return startScreen();if(['courier','lead','collaborator'].includes(role)&&!accountForRole().loggedIn)return '<div class="layout">'+panel('Connexion requise',labels[role]+' · les actions privées nécessitent un compte livreur.', '<div class="notice">Connecte-toi avec ton PIN ou crée ton compte dans l’onglet Compte livreur. Les SMS ne servent qu’à vérifier le numéro ou récupérer le compte.</div><div class="spacer"></div><button class="btn primary" data-act="tab" data-v="account">Ouvrir le compte livreur</button>','')+sidePanel()+'</div>';if(role==='collaborator'&&!app.joined)return '<div class="layout">'+panel('Invitation d’équipe requise','Un collaborateur ne peut accéder qu’aux missions de son équipe.', '<div class="notice warn">Accepte une invitation valide dans l’onglet Équipe avant de consulter des missions assignées.</div><div class="spacer"></div><button class="btn" data-act="tab" data-v="team">Ouvrir les invitations</button>','')+sidePanel()+'</div>';return phaseScreen();}
+function profileView(){var owner=app.team?app.teamName:'Kossi';return '<div class="layout">'+panel('Profil public','La page partagée par un livreur ou une équipe. Le client demande une mission sans compte.', '<div class="profile-grid"><div><div class="persona-card"><div class="avatar">'+owner[0]+'</div><div><b>'+owner+'</b><small>Profil professionnel · Bénin</small></div></div><p class="muted">Zone desservie : Cotonou, Calavi, Godomey et Porto-Novo</p><div class="summary"><h3>Tarifs indicatifs</h3><div class="row"><span>Même quartier</span><strong>500 F CFA</strong></div><div class="row"><span>Cotonou ↔ Calavi</span><strong>1 500 F CFA</strong></div><div class="row"><span>Cotonou ↔ Porto-Novo</span><strong>3 000 F CFA</strong></div></div><div class="spacer"></div><button class="btn primary" data-act="public-request">Demander une mission</button></div><div><div class="qr" aria-label="Code QR du profil professionnel"></div><small class="muted">À partager avec vos clients</small></div></div><div class="form-section"><h3>Lien du profil</h3><p class="mono">navette.bj/'+(app.team?'grace-express':'kossi')+'</p><p class="muted">Le nom professionnel, la zone et les prix indicatifs sont publics. Les numéros personnels, les missions et le registre restent privés.</p></div>', '<span class="muted">Les coordonnées personnelles et le registre restent privés.</span>')+sidePanel()+'</div>';}
+function teamView(){var body='';if(role==='lead'&&!app.team){body='<div class="notice">Un livreur peut travailler seul ou créer son équipe. Le compte reste personnel.</div><div class="form-section"><h3>Créer une équipe</h3><label class="field">Nom professionnel de l’équipe<input id="team-name" value="Grâce EXPRESS"></label><div class="spacer"></div><button class="btn primary" data-act="create-team">Créer mon équipe</button></div>';}
+else if(role==='lead'){body='<div class="notice">Le chef voit toutes les missions et tous les soldes de l’équipe.</div><div class="spacer"></div><div class="table-wrap"><table class="table"><thead><tr><th>Membre</th><th>Rôle</th><th>Accès</th><th>État</th></tr></thead><tbody><tr><td>Kossi</td><td>Chef d’équipe</td><td>Toutes les missions</td><td><span class="badge green">Actif</span></td></tr><tr><td>Sèna</td><td>Collaborateur</td><td>Missions assignées</td><td><span class="badge '+(app.joined?'green':'gold')+'">'+(app.joined?'A rejoint':'Invitation à accepter')+'</span></td></tr><tr><td>Rachidi</td><td>Collaborateur</td><td>Missions assignées</td><td><span class="badge green">Actif</span></td></tr></tbody></table></div><div class="form-section"><h3>Inviter un collaborateur</h3><p>Le chef partage un lien. Le collaborateur se connecte ou crée son compte, puis accepte l’invitation.</p><button class="btn primary" data-act="invite">'+(app.invite?'Lien d’invitation prêt':'Créer un lien d’invitation')+'</button>'+(app.invite?'<div class="spacer"></div><div class="summary"><span class="mono">navette.bj/invitation/equipe-7k2</span><div class="spacer"></div><button class="btn" data-act="role" data-v="collaborator">Ouvrir comme collaborateur</button><button class="btn danger" data-act="revoke-invite">Révoquer le lien</button></div>':'')+'</div>'+(app.invite&&!app.joined&&role==='lead'?'<div class="notice warn">Invitation à usage unique. Elle devient invalide après acceptation ou révocation.</div>':'');}
+else if(role==='collaborator'){body=app.joined?'<div class="notice ok">Tu as rejoint Grâce EXPRESS. Ton compte reste le tien si tu quittes l’équipe.</div><label class="field">Collaborateur<select id="collaborator-person"><option '+(app.collabName==='Sèna'?'selected':'')+'>Sèna</option><option '+(app.collabName==='Rachidi'?'selected':'')+'>Rachidi</option></select></label><div class="form-section"><h3>Ce que tu vois</h3><div class="summary"><div class="row"><span>Ta mission assignée</span><strong>'+(app.mission&&app.mission.assigned===app.collabName?esc(app.mission.id):'Aucune autre mission')+'</strong></div><div class="row"><span>Montants à déclarer ou remettre</span><strong>'+(app.mission&&app.mission.assigned===app.collabName?cash(Number(app.mission.feeOwed===undefined?app.mission.fee:app.mission.feeOwed)+Number(goodsDebt())):'—')+'</strong></div></div><p class="muted">Les missions et soldes de Kossi ou Rachidi ne sont pas visibles depuis ce rôle.</p></div>':'<div class="notice warn">Une invitation d’équipe est nécessaire avant de voir des missions assignées.</div>'+(app.invite?'<button class="btn primary" data-act="join-team">Accepter l’invitation de Grâce EXPRESS</button>':'');}
+else{body='<div class="notice">Cette vue est réservée au chef et aux collaborateurs de l’équipe.</div><p class="muted">Le client peut voir le nom du collaborateur assigné à sa mission, pas le registre de l’équipe.</p>';}
+if(app.toast)body+='<div class="spacer"></div><div class="notice error">'+esc(app.toast)+'</div>';return '<div class="layout">'+panel('Équipe','Accès et invitations · rôle actif : '+labels[role],body,'')+sidePanel()+'</div>';}
+function goodsDebt(){if(!app.mission||!app.mission.cod)return 0;var paid=Math.min(Number(app.mission.goodsPaid||0),Number(app.mission.goods||0)),sent=app.remittances.reduce(function(a,x){return a+Number(x.amount);},0);return Math.max(0,paid-sent);}
+function ledgerView(){
+var courier=role==='courier'&&!app.team,lead=role==='lead'&&app.team,collab=role==='collaborator'&&app.team;
+if(!courier&&!lead&&!collab)return '<div class="layout">'+panel('Registre','Données financières privées au livreur ou à son équipe.','<div class="empty">'+labels[role]+' n’a pas accès au registre du livreur.</div>','')+sidePanel()+'</div>';
+var m=app.mission,history=(app.history||[]).slice();
+if(m&&m.phaseDone&&!m.archived)history.push(Object.assign({},m,{remittances:app.remittances.slice()}));
+if(collab)history=history.filter(function(x){return x.assigned===app.collabName;});
+var feeEarn=history.reduce(function(a,x){return a+Number(x.fee||0);},0),feeIn=history.reduce(function(a,x){return a+Number(x.feePaid||0);},0),feeDue=history.reduce(function(a,x){return a+Number(x.feeOwed||0);},0);
+var goodsHeld=history.reduce(function(a,x){var rem=(x.remittances||[]).reduce(function(b,r){return b+Number(r.amount||0);},0);return a+Math.max(0,Math.min(Number(x.goodsPaid||0),Number(x.goods||0))-rem);},0);
+var controls='<div class="grid2"><label class="field">Période<select id="period"><option>Aujourd’hui</option><option>Cette semaine</option><option>Ce mois</option><option>Ce trimestre</option></select></label><div class="notice">Le CA est acquis à la fin de la mission. Les montants impayés et les fonds de marchandise restent séparés. Les missions sont classées par date de fin.</div></div>';
+var metrics='<div class="money-grid"><div class="metric"><small>CA livraison gagné</small><strong>'+cash(feeEarn)+'</strong></div><div class="metric"><small>Frais encaissés</small><strong>'+cash(feeIn)+'</strong></div><div class="metric"><small>Frais encore dus</small><strong>'+cash(feeDue)+'</strong></div><div class="metric"><small>Fonds marchandise à remettre</small><strong>'+cash(goodsHeld)+'</strong></div></div>';
+var rows=history.length?'<div class="table-wrap"><table class="table"><thead><tr><th>Mission</th><th>Montant</th><th>État</th><th>Échéance / partie</th></tr></thead><tbody>'+history.map(function(x){var rems=x.remittances||[],sent=rems.reduce(function(a,r){return a+Number(r.amount||0);},0),payer=x.payer==='recipient'?x.recipientName:x.payer==='merchant'?'le commerçant':x.requesterName;var line='<tr><td>Frais de livraison · '+esc(x.id)+'</td><td>'+cash(x.fee)+'</td><td>CA acquis · '+cash(x.feePaid)+' encaissés</td><td>'+esc(x.feeDue)+' · '+esc(payer)+'</td></tr>';if(x.cod){line+='<tr><td>Fonds de marchandise · '+esc(x.id)+'</td><td>'+cash(Math.min(Number(x.goodsPaid||0),Number(x.goods||0)))+'</td><td>À remettre : '+cash(Math.max(0,Math.min(Number(x.goodsPaid||0),Number(x.goods||0))-sent))+'</td><td>'+esc(x.goodsDue)+' · commerçant</td></tr>';if(x.buyerOwesMerchant)line+='<tr><td>Reste dû par le client au commerçant</td><td>'+cash(x.buyerOwesMerchant)+'</td><td>Hors solde détenu par le livreur</td><td>'+esc(x.requesterName)+'</td></tr>';if(x.goodsExcess)line+='<tr><td>Excédent à rendre au client</td><td>'+cash(x.goodsExcess)+'</td><td>À restituer · hors CA</td><td>'+esc(x.recipientName)+'</td></tr>';line+=rems.map(function(r){return '<tr><td>Remise déclarée · '+esc(x.id)+'</td><td>'+cash(r.amount)+'</td><td>Déclarée par le livreur</td><td>'+r.mode+' · '+esc(r.ref||'sans référence')+'</td></tr>';}).join('');}return line;}).join('')+'</tbody></table></div>':'<div class="empty">Le registre se remplira après la première mission terminée.</div>';
+var authorizedCurrent=m&&(courier||lead||(collab&&m.assigned===app.collabName)),rem='';
+if(authorizedCurrent&&m.cod&&goodsDebt()>0){rem='<div class="form-section"><h3>Enregistrer une remise au commerçant</h3><p>Remise partielle possible. Le solde visible correspond aux fonds de marchandise effectivement encaissés et encore détenus.</p><div class="grid3"><label class="field">Montant remis (F CFA)<input id="remit-amount" type="number" min="1" max="'+goodsDebt()+'" value="'+goodsDebt()+'"></label><label class="field">Mode<select id="remit-mode"><option value="cash">Espèces</option><option value="momo">Mobile Money</option></select></label><label class="field">Référence facultative<input id="remit-ref"></label></div><div class="spacer"></div><button class="btn primary" data-act="remit">Enregistrer la remise déclarée</button></div>';}
+var rel='';if(authorizedCurrent&&m.feeOwed>0){rel='<div class="form-section"><h3>Relancer la personne qui doit les frais</h3><p>'+cash(m.feeOwed)+' restent dus par '+(m.payer==='recipient'?esc(m.recipientName):m.payer==='merchant'?'le commerçant':esc(m.requesterName))+'. La relance reste sous ton contrôle.</p><button class="btn" data-act="prepare-reminder">Préparer un message à partager</button>'+(app.toast?'<p class="notice">'+esc(app.toast)+'</p>':'')+'</div>';}
+return '<div class="layout">'+panel(collab?'Mon registre assigné':'Registre de l’activité',labels[role]+' · '+(lead?'vue globale de l’équipe':collab?'missions assignées à '+app.collabName:'tes missions'),controls+'<div class="spacer"></div>'+metrics+'<div class="form-section"><h3>Détail des missions et des sommes</h3>'+rows+'</div>'+rem+rel,'')+sidePanel()+'</div>';
 }
-const prixGrille = l => l.grille[zone(S.depart.quartier, S.arrivee.quartier)];
-const typeLabel = () => S.type === 'recuperer' ? 'Récupérer un colis pour moi' : 'Envoyer un colis';
-
-/* ---------- Client ---------- */
-function entete(titre, retour, etape) {
-  return `<div class="entete">${retour ? `<button class="retour" data-act="c" data-v="${retour}" aria-label="Retour">←</button>` : ''}<h2>${titre}</h2>${etape ? `<span class="etape">${etape}</span>` : ''}</div>`;
-}
-function blocLieu(cle, titre, aide) {
-  const p = S[cle];
-  return `<div class="lieu ${cle}">
-    <div class="lieu-titre">${cle === 'depart' ? '●' : '■'} ${titre}</div>
-    <label class="champ">Quartier
-      <select data-bind="${cle}.quartier"><option value="">Choisir…</option>${Object.keys(QUARTIERS).map(q => `<option ${p.quartier === q ? 'selected' : ''}>${q}</option>`).join('')}</select></label>
-    <label class="champ">Repère <textarea data-bind="${cle}.repere" placeholder="${aide}">${esc(p.repere)}</textarea></label>
-    <div class="outils">
-      <button class="btn ${p.pin ? 'fait' : ''}" data-act="pin" data-v="${cle}">📍 ${p.pin ? 'Épingle placée' : 'Placer l’épingle'}</button>
-      <button class="btn ${p.vocal ? 'fait' : ''}" data-act="vocal" data-v="${cle}">🎤 ${p.vocal ? 'Note 0:08' : 'Note vocale'}</button>
-    </div>
-    ${p.pin ? `<div class="carte-plan"><span>${esc(p.quartier || 'Position')} · position partagée</span></div>` : ''}
-    ${p.vocal ? `<div class="vocal"><b>▶</b><i></i><span class="num">0:08</span></div>` : ''}
-    <label class="champ">Téléphone de la personne sur place <input type="tel" inputmode="tel" data-bind="${cle}.tel" value="${esc(p.tel)}" placeholder="97 12 34 56"></label>
-  </div>`;
-}
-const lieuOk = p => p.quartier && (p.repere.trim() || p.pin || p.vocal) && p.tel.trim();
-
-function cAccueil() {
-  const fav = L(S.favori);
-  const m = S.mission;
-  return `${entete('Bonjour Awa')}
-  <div class="corps">
-    ${m && m.statut !== 'livree' ? `<button class="tuile" data-act="c" data-v="suivi"><span class="ico">🛵</span><span><b>Mission en cours</b><span class="sous">${statutTexte(m)}</span></span></button>` : ''}
-    <p class="titre-section">Nouvelle mission</p>
-    <button class="tuile" data-act="type" data-v="recuperer"><span class="ico">📥</span><span><b>Récupérer un colis pour moi</b><span class="sous">Le livreur va le chercher et me l’apporte</span></span></button>
-    <button class="tuile" data-act="type" data-v="envoyer"><span class="ico">📤</span><span><b>Envoyer un colis</b><span class="sous">Le livreur vient le prendre chez moi et le livre</span></span></button>
-    <p class="titre-section">Mon livreur</p>
-    <div class="carte"><div class="livreur" style="border:0;padding:0;cursor:default"><span class="avatar">${fav.init}</span><span><span class="nom">${fav.nom} <span class="badge fav">★ Favori</span></span><span class="sous">${fav.note} · ${fav.courses} courses${fav.equipe ? ` · équipe de ${fav.equipe.length}` : ''}</span></span>${S.dispo && !S.indispo.includes(fav.id) ? '<span class="badge ok">Disponible</span>' : '<span class="badge ko">Occupé</span>'}</div></div>
-  </div>`;
-}
-function cCommercant() {
-  const m = S.mission;
-  return `${entete('Grâce Couture')}
-  <div class="corps">
-    ${m ? `<button class="tuile" data-act="c" data-v="suivi"><span class="ico">📦</span><span><b>Mission ${m.statut === 'livree' ? 'terminée' : 'en cours'}</b><span class="sous">${m.colisType} · ${m.colis} · ${statutTexte(m)}</span></span></button>` : ''}
-    <p class="titre-section">Confier une livraison</p>
-    <button class="tuile" data-act="merchant-new"><span class="ico">📦</span><span><b>Créer une mission</b><span class="sous">Décrire le colis, choisir un prestataire</span></span></button>
-    <p class="titre-section">Mes prestataires favoris</p>
-    <div class="carte"><div class="livreur" style="border:0;padding:0;cursor:default"><span class="avatar">G</span><span><span class="nom">Grâce EXPRESS <span class="badge fav">★ Favori</span></span><span class="sous">3 livreurs · Cotonou · repas, gâteaux, colis</span></span><span class="badge ok">Disponible</span></div></div>
-    <div class="carte"><div class="livreur" style="border:0;padding:0;cursor:default"><span class="avatar">A</span><span><span class="nom">Afi <span class="badge neutre">Indépendante</span></span><span class="sous">4.9 · 128 courses · Cotonou</span></span><span class="badge ok">Disponible</span></div></div>
-  </div>`;
-}
-function cAgence() {
-  const m = S.mission;
-  const l = m ? L(m.livreur) : L('kossi');
-  return `${entete('Grâce EXPRESS')}
-  <div class="corps">
-    <div class="carte"><h3>Grâce EXPRESS</h3><p class="sous" style="margin:0">Agence · 3 livreurs · Cotonou</p><span class="badge ok" style="margin-top:8px">Profil vérifié</span></div>
-    ${m ? `<p class="titre-section">Mission reçue</p><div class="carte"><h3>${m.colisType} · ${esc(m.colis)}</h3><div class="ligne"><span>Départ</span><span>${esc(m.depart.quartier)}</span></div><div class="ligne"><span>Arrivée</span><span>${esc(m.arrivee.quartier)}</span></div><div class="ligne"><span>Prix</span><span class="num">${fmt(m.prix)}</span></div>${m.statut === 'envoyee' ? `<p class="sous" style="margin:8px 0">Choisissez le livreur qui connaît le mieux cette zone.</p><button class="btn prim grand" data-act="agency-assign">Affecter Kossi</button>` : `<div class="contact" style="margin-top:8px"><span class="avatar">${l.init}</span><span><b>${m.qui}</b><br><span class="sous">${l.agence || 'Indépendant'}</span></span><span class="badge ok">Affecté</span></div>`}</div>` : `<div class="vide"><span class="ico">📋</span>Aucune mission reçue.<br><span class="sous">Les commerçants vous trouveront ici.</span></div>`}
-    <p class="titre-section">Mon équipe</p>
-    <div class="carte"><div class="ligne"><span>Kossi</span><span class="badge ok">Disponible</span></div><div class="ligne"><span>Sèna</span><span class="badge ok">Disponible</span></div><div class="ligne"><span>Rachidi</span><span class="badge att">En livraison</span></div></div>
-  </div>`;
-}
-function cLieux() {
-  const rec = S.type === 'recuperer';
-  const ok = lieuOk(S.depart) && lieuOk(S.arrivee) && S.colisType && S.colis.trim() && (!S.cod || Number(S.codMontant) > 0);
-  return `${entete(rec ? 'Récupérer un colis' : 'Envoyer un colis', 'accueil', '1 / 3')}
-  <div class="corps">
-    ${blocLieu('depart', rec ? 'Où récupérer le colis' : 'Chez moi (départ)', 'Ex. : marché Dantokpa, allée des tissus, boutique de Maman Rosine')}
-    ${blocLieu('arrivee', rec ? 'Chez moi (arrivée)' : 'Où livrer', 'Ex. : Fidjrossè, après la station, la maison au portail vert')}
-    <label class="champ">Nature du colis <select data-bind="colisType"><option value="">Choisir…</option>${PARCEL_TYPES.map(t => `<option ${S.colisType === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label class="champ">Description du colis <input type="text" data-bind="colis" value="${esc(S.colis)}" placeholder="Ex. : gâteau à la crème, boîte rectangulaire"></label>
-    <button class="btn ${S.photoColis ? 'fait' : ''}" data-act="photo" style="${S.photoColis ? 'background:var(--succes-fond);color:var(--succes);border-color:var(--succes)' : ''}">📷 ${S.photoColis ? 'Photo ajoutée' : 'Photo du colis (facultatif)'}</button>
-    <div class="champ" style="font-weight:600;font-size:.875rem">Le livreur doit-il encaisser l’argent du colis ?</div>
-    <div class="choix"><button data-act="cod" data-v="0" aria-pressed="${!S.cod}">Non</button><button data-act="cod" data-v="1" aria-pressed="${S.cod}">Oui</button></div>
-    ${S.cod ? `<label class="champ">Montant à encaisser <input type="number" inputmode="numeric" min="0" step="50" data-bind="codMontant" value="${esc(S.codMontant)}" placeholder="15000" class="num"></label>` : ''}
-  </div>
-  <div class="pied"><button class="btn prim grand" data-act="c" data-v="livreurs" ${ok ? '' : 'disabled'}>Choisir le livreur</button></div>`;
-}
-function cLivreurs() {
-  const tri = { proche: (a, b) => a.km - b.km, prix: (a, b) => prixGrille(a) - prixGrille(b), note: (a, b) => b.note - a.note };
-  const liste = LIVREURS.filter(l => l.id !== S.favori).sort(tri[S.filtre]);
-  const carte = l => {
-    const ko = S.indispo.includes(l.id);
-    return `<button class="livreur" data-act="choisir" data-v="${l.id}" aria-pressed="${S.livreurId === l.id}" ${ko ? 'disabled' : ''}>
-      <span class="avatar">${l.init}</span>
-      <span><span class="nom">${l.nom} ${l.agence ? `<span class="badge info">${l.agence}</span>` : '<span class="badge neutre">Indépendant</span>'} ${l.id === S.favori ? '<span class="badge fav">★ Favori</span>' : ''} ${ko ? '<span class="badge ko">Indisponible</span>' : ''}</span>
-      <span class="sous">★ ${l.note} · ${l.courses} courses · à ${String(l.km).replace('.', ',')} km${l.equipe ? ` · équipe de ${l.equipe.length}` : ''}</span></span>
-      <span class="prix">${fmt(prixGrille(l))}<small>${l.negocie ? 'à discuter' : 'prix fixe'}</small></span></button>`;
-  };
-  return `${entete('Qui y va ?', 'lieux', '2 / 3')}
-  <div class="corps">
-    <p class="sous" style="margin:0">${esc(S.depart.quartier)} → ${esc(S.arrivee.quartier)} · prix tirés de la grille de chaque livreur</p>
-    <p class="titre-section">Mon favori</p>
-    ${carte(L(S.favori))}
-    <p class="titre-section">Autres livreurs</p>
-    <div class="puces">${[['proche', 'Le plus proche'], ['prix', 'Le moins cher'], ['note', 'Le mieux noté']].map(([k, t]) => `<button data-act="filtre" data-v="${k}" aria-pressed="${S.filtre === k}">${t}</button>`).join('')}</div>
-    ${liste.map(carte).join('')}
-  </div>
-  <div class="pied"><button class="btn prim grand" data-act="c" data-v="recap" ${S.livreurId ? '' : 'disabled'}>Continuer</button></div>`;
-}
-function cRecap() {
-  const l = L(S.livreurId), p = prixGrille(l);
-  return `${entete('Vérifier et envoyer', 'livreurs', '3 / 3')}
-  <div class="corps">
-    <div class="carte">
-      <div class="ligne"><span>Mission</span><span>${typeLabel()}</span></div>
-      <div class="ligne"><span>Départ</span><span>${esc(S.depart.quartier)}</span></div>
-      <div class="ligne"><span>Arrivée</span><span>${esc(S.arrivee.quartier)}</span></div>
-      <div class="ligne"><span>Colis</span><span>${esc(S.colisType)} · ${esc(S.colis)}</span></div>
-      ${S.cod ? `<div class="ligne"><span>À encaisser</span><span class="num">${fmt(S.codMontant)}</span></div>` : ''}
-      <div class="ligne"><span>Livreur</span><span>${l.nom}</span></div>
-      <div class="ligne"><span>Prix de la course</span><span class="num">${fmt(p)}</span></div>
-    </div>
-    ${l.negocie ? `<label class="champ">Proposer un autre prix (facultatif) <input type="number" inputmode="numeric" step="50" class="num" data-bind="propose" value="${esc(S.propose)}" placeholder="${p}"></label>` : `<p class="sous" style="margin:0">${l.nom} ne discute pas ses prix.</p>`}
-    <div class="champ" style="font-weight:600;font-size:.875rem">Je paie la course</div>
-    <div class="choix"><button data-act="paiement" data-v="especes" aria-pressed="${S.paiement === 'especes'}">En espèces</button><button data-act="paiement" data-v="momo" aria-pressed="${S.paiement === 'momo'}">Mobile Money</button></div>
-    ${S.paiement === 'momo' ? `<div class="alerte info">À la livraison, vous envoyez l’argent directement sur le Mobile Money de ${l.nom}, comme d’habitude. Navette ne touche pas l’argent : elle l’inscrit.</div>` : ''}
-  </div>
-  <div class="pied"><button class="btn prim grand" data-act="envoyer">Envoyer à ${l.nom}</button></div>`;
-}
-function statutTexte(m) {
-  const n = L(m.livreur).nom;
-  return { envoyee: `En attente de la réponse de ${n}`, contre: `${n} propose ${fmt(m.contre)}`, acceptee: `${m.qui} va au point de départ`, recupere: `${m.qui} a le colis, en route`, livree: 'Livré' }[m.statut];
-}
-function cSuivi() {
-  const m = S.mission, l = L(m.livreur);
-  const rang = { envoyee: 0, contre: 0, acceptee: 1, recupere: 2, livree: 3 }[m.statut];
-  const etat = i => i < rang ? 'fait' : i === rang ? 'encours' : 'avenir';
-  const destinataireTiers = S.type === 'envoyer';
-  return `${entete('Suivi', 'accueil')}
-  <div class="corps">
-    ${m.statut === 'contre' ? `<div class="carte"><h3>${l.nom} propose ${fmt(m.contre)}</h3><p class="sous" style="margin:0 0 10px">Vous aviez proposé ${fmt(m.propose)}.</p><div class="rangee"><button class="btn" data-act="contre-non">Refuser</button><button class="btn prim" data-act="contre-oui">Accepter</button></div></div>` : ''}
-    ${m.statut === 'envoyee' ? `<div class="alerte att">${l.nom} a reçu la demande. Sans réponse dans 5 min, nous vous proposons d’autres livreurs.</div>` : ''}
-    <ol class="frise">
-      <li class="${etat(0)}"><span><b>Demande envoyée à ${l.nom}</b><small>${fmt(m.prix)}${m.propose && m.statut !== 'envoyee' ? '' : ''}</small></span></li>
-      <li class="${etat(1)}"><span><b>Acceptée${m.qui && m.qui !== l.nom ? ` · ${m.qui} y va` : ''}</b><small>En route vers ${esc(S.depart.quartier)}</small></span></li>
-      <li class="${etat(2)}"><span><b>Colis récupéré</b><small>En route vers ${esc(S.arrivee.quartier)}</small></span></li>
-      <li class="${etat(3)}"><span><b>Livré</b><small>Code de remise vérifié</small></span></li>
-    </ol>
-    ${rang >= 1 ? `<div class="carte"><h3>Code de remise</h3><div class="code">${m.code}</div><p class="sous" style="margin:0 0 10px">${destinataireTiers ? 'Le destinataire donne ce code au livreur. Sans lui, le colis n’est pas remis.' : 'Donnez ce code au livreur quand il vous remet le colis.'}</p>${destinataireTiers ? '<button class="btn" style="width:100%" data-act="noop">Envoyer le code par WhatsApp</button>' : ''}</div>` : ''}
-    ${rang >= 1 ? `<div class="contact"><span class="avatar">${l.init}</span><span style="flex:1"><b>${m.qui}</b><br><span class="sous">${l.nom}${m.qui !== l.nom ? ' · son équipe' : ''}</span></span><button class="btn" data-act="noop" aria-label="Appeler">📞</button><button class="btn" data-act="noop" aria-label="WhatsApp">💬</button></div>` : ''}
-    <button class="btn" data-act="noop">Partager le suivi par WhatsApp</button>
-  </div>`;
-}
-function cFin() {
-  const m = S.mission, l = L(m.livreur);
-  return `${entete('Livré', 'accueil')}
-  <div class="corps">
-    <div class="alerte ok"><b>${esc(S.colis)}</b> livré à ${esc(S.arrivee.quartier)} par ${m.qui}. Code vérifié.</div>
-    ${S.cod ? `<div class="carte"><div class="ligne"><span>Argent du colis</span><span class="num">${fmt(S.codMontant)}</span></div><div class="ligne"><span>Encaissé en</span><span>${m.encaisse === 'momo' ? 'Mobile Money' : 'Espèces'}</span></div><p class="sous" style="margin:6px 0 0">Déclaré par le livreur.</p></div>` : ''}
-    <div class="carte"><div class="ligne"><span>Course</span><span class="num">${fmt(m.prix)}</span></div>
-      ${!S.cPaie || S.cPaie === 'plus_tard' ? `
-        <p style="margin:8px 0 4px">Mobile Money de ${l.nom} :</p>
-        <div class="contact"><span class="num" style="flex:1;font-size:1.25rem">${l.momo}</span><span class="badge att">${l.operateur}</span><button class="btn" data-act="noop">Copier</button></div>
-        <p style="margin:12px 0 6px;font-weight:600">${S.cPaie ? 'Vous avez payé depuis ?' : 'Comment avez-vous payé la course ?'}</p>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <button class="btn" data-act="cpaie" data-v="especes">J’ai payé en espèces</button>
-          <button class="btn" data-act="cpaie" data-v="momo">J’ai envoyé par Mobile Money</button>
-          ${S.cPaie ? '' : '<button class="btn" data-act="cpaie" data-v="plus_tard">Je paierai plus tard</button>'}
-        </div>` : ''}
-      ${S.cPaie ? `<div class="alerte ${etatPaiement().cls}" style="margin-top:8px">${etatPaiement().texte}</div>` : ''}
-    </div>
-    <div class="carte" style="text-align:center"><h3>Comment s’est passée la course ?</h3>
-      <div class="etoiles">${[1, 2, 3, 4, 5].map(i => `<button data-act="note" data-v="${i}" class="${i <= S.note ? 'on' : ''}" aria-label="${i} étoile${i > 1 ? 's' : ''}">★</button>`).join('')}</div>
-      ${S.favori === l.id ? `<span class="badge fav">★ ${l.nom} est votre favori</span>` : `<button class="btn" data-act="favori" data-v="${l.id}">★ Garder ${l.nom} comme favori</button>`}
-    </div>
-  </div>
-  <div class="pied"><button class="btn prim grand" data-act="nouvelle">Nouvelle mission</button></div>`;
-}
-
-// Chaque côté déclare ; la course est « inscrite » sur la déclaration du livreur, qui a reçu l'argent.
-function etatPaiement() {
-  const lp = S.lPaie, cp = S.cPaie, n = S.mission.qui, p = fmt(S.mission.prix);
-  if (lp === 'momo_attente') return { cls: 'att', court: 'SMS attendu', texte: `${n} attend le SMS de Mobile Money pour confirmer ${p}.` };
-  if (!cp) return { cls: 'att', court: lp === 'plus_tard' ? 'À régler' : MODE[lp], texte: '' };
-  if (lp === 'plus_tard' && cp === 'plus_tard') return { cls: 'att', court: 'À régler', texte: `Course à régler : ${p}. ${n} le voit aussi.` };
-  if (lp === 'plus_tard') return { cls: 'att', court: 'À confirmer', texte: `Vous avez payé (${MODE[cp]}). En attente de la confirmation de ${n}.` };
-  if (lp === cp) return { cls: 'ok', court: MODE[lp], texte: `Payé en ${MODE[lp]}, déclaré des deux côtés. C’est inscrit.` };
-  return { cls: 'ko', court: 'À vérifier', texte: `À vérifier : ${n} déclare « ${MODE[lp]} », vous « ${MODE[cp]} ».` };
-}
-
-/* ---------- Livreur ---------- */
-function lEntete() {
-  const l = L(S.mission?.livreur || 'kossi');
-  return `<div class="entete"><span class="avatar" style="width:40px;height:40px">${l.init}</span><h2>${l.nom}</h2>
-    <span class="dispo"><span class="sous">${S.dispo ? 'Disponible' : 'Pas dispo'}</span><button class="interrupteur" role="switch" aria-checked="${S.dispo}" data-act="dispo" aria-label="Disponible"></button></span></div>`;
-}
-function lNav() {
-  const n = S.mission && ['envoyee'].includes(S.mission.statut);
-  return `<nav class="nav">${[['demandes', '📋', 'Missions'], ['journee', '📒', 'Ma journée'], ['grille', '🏷️', 'Mes prix'], ['equipe', '👥', 'Équipe']].map(([k, i, t]) =>
-    `<button data-act="l" data-v="${k}" aria-current="${S.l === k}"><span class="ico">${i}</span>${t}${k === 'demandes' && n ? '<span class="pastille"></span>' : ''}</button>`).join('')}</nav>`;
-}
-function lDemandes() {
-  const m = S.mission;
-  if (!m || m.statut === 'livree') {
-    const livree = m && m.statut === 'livree';
-    const smsAttendu = livree && S.lPaie === 'momo_attente';
-    const clientDitPaye = livree && S.lPaie === 'plus_tard' && (S.cPaie === 'especes' || S.cPaie === 'momo');
-    const aConfirmer = smsAttendu || clientDitPaye;
-    const viaMomo = smsAttendu || S.cPaie === 'momo';
-    const refOk = S.refSms.trim().length >= 6;
-    return `${lEntete()}<div class="corps">
-      ${aConfirmer ? `<div class="carte"><h3>${smsAttendu ? `SMS attendu : ${fmt(m.prix)} d’Awa` : `Awa dit avoir payé ${fmt(m.prix)} (${MODE[S.cPaie]})`}</h3>
-        ${viaMomo ? `<p class="sous" style="margin:0 0 10px">Vérifiez le SMS de ${L(m.livreur).operateur} Mobile Money, puis confirmez.</p>
-        <label class="champ">Référence de la transaction (dans le SMS)<input type="text" class="num" data-bind="refSms" value="${esc(S.refSms)}" placeholder="Ex. : 7712345678"></label>` : ''}
-        <div class="rangee" style="margin-top:10px"><button class="btn danger" data-act="noop">Pas reçu</button><button class="btn prim" data-act="lpaie" data-v="${viaMomo ? 'momo' : 'especes'}" ${!viaMomo || refOk ? '' : 'disabled'}>Reçu</button></div></div>` : ''}
-      ${livree && !aConfirmer ? `<div class="alerte ${etatPaiement().cls}">Course terminée : ${esc(S.depart.quartier)} → ${esc(S.arrivee.quartier)}, ${fmt(m.prix)} · ${etatPaiement().court}${etatPaiement().cls === 'ok' || (!S.cPaie && S.lPaie !== 'plus_tard') ? ', inscrit' : ''}.</div>` : ''}
-      ${aConfirmer ? '' : `<div class="vide"><span class="ico">🛵</span>${S.dispo ? 'Pas de demande pour l’instant.<br>Les clients vous trouvent tant que vous êtes disponible.' : 'Vous êtes invisible pour les nouveaux clients.'}</div>`}
-      </div>${lNav()}`;
-  }
-  const l = L(m.livreur), grille = prixGrille(l);
-  if (m.statut === 'envoyee' || m.statut === 'contre') {
-    return `${lEntete()}<div class="corps">
-      <p class="titre-section">Nouvelle demande · à l’instant</p>
-      <div class="carte">
-        <h3>${typeLabel()}</h3>
-        <div class="ligne"><span>Départ</span><span>${esc(S.depart.quartier)}</span></div>
-        <div class="ligne"><span>Arrivée</span><span>${esc(S.arrivee.quartier)}</span></div>
-        <div class="ligne"><span>Colis</span><span>${esc(S.colisType)} · ${esc(S.colis)}</span></div>
-        ${S.cod ? `<div class="ligne"><span>À encaisser</span><span class="num">${fmt(S.codMontant)}</span></div>` : ''}
-        <div class="ligne"><span>Course payée en</span><span>${S.paiement === 'momo' ? 'Mobile Money' : 'Espèces'}</span></div>
-        <div class="ligne"><span>Votre prix</span><span class="num">${fmt(grille)}</span></div>
-        ${m.propose ? `<div class="ligne"><span><b style="color:var(--attente)">Le client propose</b></span><span class="num"><b>${fmt(m.propose)}</b></span></div>` : ''}
-      </div>
-      ${m.statut === 'contre' ? `<div class="alerte att">Vous avez proposé ${fmt(m.contre)}. En attente du client.</div>` : `
-      ${l.equipe ? `<label class="champ">Qui y va ? <select data-bind="equipier">${l.equipe.map(e => `<option ${S.equipier === e ? 'selected' : ''}>${e}</option>`).join('')}</select></label>` : ''}
-      ${m.propose ? `<div class="rangee"><input type="number" inputmode="numeric" step="50" class="num" data-bind="contreSaisie" value="${esc(S.contreSaisie)}" placeholder="Votre prix"><button class="btn" data-act="contre" ${Number(S.contreSaisie) > 0 ? '' : 'disabled'}>Contre-proposer</button></div>` : ''}
-      <div class="rangee"><button class="btn danger" data-act="refuser">Refuser</button><button class="btn prim grand" data-act="accepter">Accepter${m.propose ? ' ' + fmt(m.propose) : ''}</button></div>`}
-    </div>${lNav()}`;
-  }
-  const dep = S.depart, arr = S.arrivee;
-  const cible = m.statut === 'acceptee' ? dep : arr;
-  const lieuCarte = (p, titre) => `<div class="carte"><h3>${titre} · ${esc(p.quartier)}</h3>
-    <p style="margin:0 0 8px">${esc(p.repere) || '<span class="sous">Pas de repère écrit</span>'}</p>
-    ${p.vocal ? `<div class="vocal" style="margin-bottom:8px"><b>▶</b><i></i><span class="num">0:08</span></div>` : ''}
-    <div class="contact">${p.pin ? '<button class="btn" style="flex:1" data-act="noop">📍 Ouvrir l’épingle</button>' : ''}<button class="btn" style="flex:1" data-act="noop">📞 ${esc(p.tel)}</button></div></div>`;
-  return `${lEntete()}<div class="corps">
-    <p class="titre-section">Mission en cours${m.qui !== l.nom ? ` · confiée à ${m.qui}` : ''}</p>
-    ${lieuCarte(cible, m.statut === 'acceptee' ? 'Récupérer' : 'Livrer')}
-    ${m.statut === 'acceptee' ? `<p class="sous" style="margin:0">Colis : ${esc(S.colis)}</p>
-      <button class="btn grand prim" data-act="recupere">J’ai récupéré le colis</button>` : `
-      ${S.cod ? `<div class="carte"><h3>Encaisser ${fmt(S.codMontant)}</h3><div class="choix"><button data-act="encaisse" data-v="especes" aria-pressed="${S.encaisseMode === 'especes'}">Espèces</button><button data-act="encaisse" data-v="momo" aria-pressed="${S.encaisseMode === 'momo'}">MoMo</button></div></div>` : ''}
-      <label class="champ">Code de remise donné par ${S.type === 'envoyer' ? 'le destinataire' : 'le client'}<input type="text" inputmode="numeric" maxlength="4" class="num" style="font-size:1.5rem;letter-spacing:.3em;text-align:center" data-bind="codeSaisi" value="${esc(S.codeSaisi)}" placeholder="····"></label>
-      ${S.codeSaisi.length === 4 && S.codeSaisi !== m.code ? '<div class="alerte ko">Ce n’est pas le bon code. Ne remettez pas le colis.</div>' : ''}
-      <div class="carte"><h3>Course : ${fmt(m.prix)}, payée comment ?</h3>
-        <p class="sous" style="margin:0 0 8px">Obligatoire pour terminer la course.</p>
-        <div class="choix" style="flex-direction:column">
-          <button data-act="lpaie" data-v="especes" aria-pressed="${S.lPaie === 'especes'}">Espèces</button>
-          <button data-act="lpaie" data-v="momo" aria-pressed="${S.lPaie === 'momo' || S.lPaie === 'momo_attente'}">Mobile Money</button>
-          <button data-act="lpaie" data-v="plus_tard" aria-pressed="${S.lPaie === 'plus_tard'}">Pas encore payé</button>
-        </div>
-        ${S.lPaie === 'momo' ? `<label class="champ" style="margin-top:10px">Référence de la transaction (dans le SMS)<input type="text" class="num" data-bind="refSms" value="${esc(S.refSms)}" placeholder="Ex. : 7712345678"></label>
-          <button class="lien" data-act="lpaie" data-v="momo_attente">Le SMS n’est pas encore arrivé</button>` : ''}
-        ${S.lPaie === 'momo_attente' ? `<p class="sous" style="margin:10px 0 0">Vous confirmerez quand le SMS arrive ; la course reste ouverte, vous pouvez en prendre une autre. <button class="lien" data-act="lpaie" data-v="momo">J’ai le SMS</button></p>` : ''}
-        ${S.lPaie === 'plus_tard' ? '<p class="sous" style="margin:10px 0 0">La course reste « à régler », chez vous et chez le client.</p>' : ''}
-      </div>
-      <button class="btn grand prim" data-act="livrer" ${S.codeSaisi === m.code && (!S.cod || S.encaisseMode) && S.lPaie && (S.lPaie !== 'momo' || S.refSms.trim().length >= 6) ? '' : 'disabled'}>Colis remis</button>
-      <p class="sous" style="margin:0;text-align:center">Pour la démo, le code est affiché chez le client : <b class="num">${m.code}</b></p>`}
-  </div>${lNav()}`;
-}
-function lJournee() {
-  const l = L(S.mission?.livreur || 'kossi');
-  const lignes = HISTORIQUE.map(c => ({ ...c, qui: l.equipe ? c.qui : l.nom }));
-  if (S.mission?.statut === 'livree') {
-    const e = etatPaiement();
-    lignes.push({ h: 'à l’instant', trajet: `${S.depart.quartier} → ${S.arrivee.quartier}`, prix: S.mission.prix, qui: S.mission.qui,
-      mode: { especes: 'Espèces', momo: 'MoMo', momo_attente: 'SMS attendu', plus_tard: 'À régler' }[S.lPaie], verifier: e.cls === 'ko' });
-  }
-  // Ces totaux viennent du relevé que Trame tient pour chaque livreur ; Navette n'additionne rien elle-même.
-  const somme = (mode, qui) => lignes.filter(c => c.mode === mode && (!qui || c.qui === qui)).reduce((t, c) => t + c.prix, 0);
-  const especes = somme('Espèces'), momo = somme('MoMo');
-  const ouvertes = lignes.filter(c => c.mode === 'À régler' || c.mode === 'SMS attendu').length;
-  const membres = l.equipe ? l.equipe.map(e => e === 'Moi' ? l.nom : e) : null;
-  const badge = c => c.verifier ? 'ko' : c.mode === 'Espèces' || c.mode === 'MoMo' ? 'neutre' : 'att';
-  return `${lEntete()}<div class="corps">
-    <div class="carte">
-      <div class="ligne"><span><b style="color:var(--encre)">Encaissé aujourd’hui</b></span><span class="num"><b>${fmt(especes + momo)}</b></span></div>
-      <div class="ligne"><span>dont espèces</span><span class="num">${fmt(especes)}</span></div>
-      <div class="ligne"><span>dont Mobile Money</span><span class="num">${fmt(momo)}</span></div>
-      <div class="ligne"><span>À régler ou en attente</span><span>${ouvertes} course${ouvertes > 1 ? 's' : ''}</span></div>
-      <p style="margin:6px 0 0"><span class="badge info">Total tenu par Trame</span></p></div>
-    ${membres ? `<p class="titre-section">Par livreur</p><div class="carte">${membres.map(n => `<div class="ligne"><span>${n}</span><span class="num">${fmt(somme('Espèces', n))} esp. · ${fmt(somme('MoMo', n))} MoMo</span></div>`).join('')}</div>` : ''}
-    <p class="titre-section">Courses</p>
-    ${lignes.map(c => `<div class="carte" style="padding:10px 14px"><div class="ligne"><span>${c.h}${membres ? ` · ${c.qui}` : ''}</span><span class="num">${fmt(c.prix)}</span></div><div class="ligne"><span>${esc(c.trajet)}</span><span class="badge ${badge(c)}">${c.verifier ? 'À vérifier' : c.mode}</span></div></div>`).join('')}
-    <p class="sous" style="margin:0">Remplace le carnet. Chaque course se termine en disant comment elle a été payée ; espèces et Mobile Money sont inscrits dans Trame, déclarés par celui qui a reçu l’argent.</p>
-  </div>${lNav()}`;
-}
-function lGrille() {
-  const l = L(S.mission?.livreur || 'kossi');
-  return `${lEntete()}<div class="corps">
-    <p class="titre-section">Mes prix par zone</p>
-    <div class="carte">${ZONES.map(z => `<div class="grille-zone"><span>${z.nom}</span><input type="number" inputmode="numeric" step="50" data-grille="${l.id}.${z.cle}" value="${l.grille[z.cle]}" aria-label="${z.nom}"></div>`).join('')}</div>
-    <div class="carte dispo"><span style="flex:1"><b>Accepter qu’on discute mes prix</b><br><span class="sous">Les clients peuvent proposer un autre prix</span></span><button class="interrupteur" role="switch" aria-checked="${l.negocie}" data-act="negocie" data-v="${l.id}" aria-label="Négociation"></button></div>
-  </div>${lNav()}`;
-}
-function lEquipe() {
-  const l = L(S.mission?.livreur || 'kossi');
-  if (!l.equipe) return `${lEntete()}<div class="corps"><div class="vide"><span class="ico">👥</span>Vous travaillez seul.<br><button class="btn" style="margin-top:12px" data-act="noop">Ajouter un livreur à mon équipe</button></div></div>${lNav()}`;
-  const occupe = S.mission && ['acceptee', 'recupere'].includes(S.mission.statut) ? S.mission.qui : null;
-  return `${lEntete()}<div class="corps">
-    <p class="titre-section">Mon équipe</p>
-    ${l.equipe.map(e => { const n = e === 'Moi' ? l.nom : e; return `<div class="carte contact"><span class="avatar">${n[0]}</span><span style="flex:1"><b>${n}</b><br><span class="sous">${e === 'Moi' ? 'Vous' : 'Livreur de l’équipe'}</span></span>${occupe === n ? '<span class="badge att">En course</span>' : '<span class="badge ok">Libre</span>'}</div>`; }).join('')}
-    <button class="btn" data-act="noop">Ajouter un livreur</button>
-    <p class="sous" style="margin:0">Les clients vous choisissent, vous ; vous confiez la course à qui vous voulez.</p>
-  </div>${lNav()}`;
-}
-
-/* ---------- Rendu et actions ---------- */
-function render() {
-  const cv = { accueil: cAccueil, commercant: cCommercant, agence: cAgence, lieux: cLieux, livreurs: cLivreurs, recap: cRecap, suivi: cSuivi, fin: cFin };
-  const lv = { demandes: lDemandes, journee: lJournee, grille: lGrille, equipe: lEquipe };
-  const ecranClient = S.vue === 'commercant' && S.c === 'accueil' ? cCommercant : S.vue === 'agence' && S.c === 'accueil' ? cAgence : cv[S.c];
-  document.getElementById('client').innerHTML = ecranClient();
-  document.getElementById('livreur').innerHTML = lv[S.l]();
-  const lnom = L(S.mission?.livreur || 'kossi').nom;
-  document.getElementById('etiq-livreur').textContent = `Livreur · ${lnom}${L(S.mission?.livreur || 'kossi').equipe ? ' et son équipe' : ''}`;
-  document.getElementById('etiq-client').textContent = S.vue === 'commercant' ? 'Commerçant · Grâce Couture' : S.vue === 'agence' ? 'Agence · Grâce EXPRESS' : 'Client · Awa';
-  document.querySelectorAll('.onglets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.vue));
-  document.getElementById('col-client').toggleAttribute('hidden-mobile', S.vue === 'livreur');
-  document.getElementById('col-livreur').toggleAttribute('hidden-mobile', S.vue !== 'livreur');
-  document.getElementById('pastille-l').hidden = !(S.mission?.statut === 'envoyee' && S.vue === 'client');
-}
-function set(chemin, val) { const k = chemin.split('.'); if (k.length === 2) S[k[0]][k[1]] = val; else S[k[0]] = val; }
-  const champsLiveRender = new Set(['colis', 'colisType', 'codMontant', 'depart.quartier', 'arrivee.quartier', 'depart.repere', 'arrivee.repere', 'depart.tel', 'arrivee.tel', 'contreSaisie', 'codeSaisi', 'equipier', 'propose', 'refSms']);
-
-document.addEventListener('input', e => {
-  const t = e.target;
-  if (t.dataset.grille) { const [id, z] = t.dataset.grille.split('.'); L(id).grille[z] = Number(t.value) || 0; return; }
-  if (!t.dataset.bind) return;
-  set(t.dataset.bind, t.value);
-  if (t.tagName === 'SELECT' || t.dataset.bind === 'codeSaisi') { render(); return; }
-  // Re-rendre pour réactiver les boutons, en rendant le focus au champ.
-  if (champsLiveRender.has(t.dataset.bind)) majBoutons();
-});
-function majBoutons() {
-  const pos = document.activeElement, id = pos?.dataset?.bind, sel = pos?.selectionStart;
-  render();
-  if (id) { const n = document.querySelector(`[data-bind="${id}"]`); if (n) { n.focus(); try { n.setSelectionRange(sel, sel); } catch (_) {} } }
-}
-
-const code4 = () => String(1000 + Math.floor(Math.random() * 9000));
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
-  const v = b.dataset.v, m = S.mission;
-  switch (b.dataset.act) {
-    case 'reset': reset(); return;
-    case 'vue': S.vue = v; if (v === 'commercant' || v === 'agence') S.c = 'accueil'; break;
-    case 'merchant-new': S.vue = 'commercant'; S.type = 'envoyer'; S.depart = { ...MAISON }; S.arrivee = vierge(); S.colisType = ''; S.colis = ''; S.livreurId = null; S.propose = ''; S.c = 'lieux'; break;
-    case 'agency-assign': m.qui = 'Kossi'; m.statut = 'acceptee'; S.l = 'demandes'; break;
-    case 'c': S.c = v; break;
-    case 'l': S.l = v; break;
-    case 'type':
-      S.type = v; S.depart = vierge(); S.arrivee = vierge(); S.colisType = ''; S.colis = ''; S.livreurId = null; S.propose = '';
-      if (v === 'recuperer') S.arrivee = { ...MAISON }; else S.depart = { ...MAISON };
-      S.c = 'lieux'; break;
-    case 'pin': S[v].pin = !S[v].pin; break;
-    case 'vocal': S[v].vocal = !S[v].vocal; break;
-    case 'photo': S.photoColis = !S.photoColis; break;
-    case 'cod': S.cod = v === '1'; break;
-    case 'filtre': S.filtre = v; break;
-    case 'choisir': S.livreurId = v; break;
-    case 'paiement': S.paiement = v; break;
-    case 'envoyer': {
-      const l = L(S.livreurId), p = prixGrille(l), prop = Number(S.propose);
-      S.mission = { livreur: l.id, agence: l.agence, depart: { ...S.depart }, arrivee: { ...S.arrivee }, colisType: S.colisType, colis: S.colis, statut: 'envoyee', prix: p, propose: l.negocie && prop > 0 && prop !== p ? prop : null, contre: null, qui: null, code: code4(), encaisse: null };
-      S.equipier = 'Moi'; S.contreSaisie = ''; S.codeSaisi = ''; S.encaisseMode = null; S.lPaie = null; S.cPaie = null; S.refSms = ''; S.note = 0;
-      S.c = 'suivi'; S.l = 'demandes'; break;
-    }
-    case 'accepter': {
-      const l = L(m.livreur);
-      if (m.propose) m.prix = m.propose;
-      m.qui = S.equipier === 'Moi' || !l.equipe ? l.nom : S.equipier; m.statut = 'acceptee'; break;
-    }
-    case 'refuser': S.indispo.push(m.livreur); S.mission = null; S.livreurId = null; S.c = 'livreurs'; break;
-    case 'contre': m.contre = Number(S.contreSaisie); m.statut = 'contre'; break;
-    case 'contre-oui': { const l = L(m.livreur); m.prix = m.contre; m.qui = S.equipier === 'Moi' || !l.equipe ? l.nom : S.equipier; m.statut = 'acceptee'; break; }
-    case 'contre-non': S.indispo.push(m.livreur); S.mission = null; S.livreurId = null; S.c = 'livreurs'; break;
-    case 'recupere': m.statut = 'recupere'; break;
-    case 'encaisse': S.encaisseMode = v; break;
-    case 'livrer': m.statut = 'livree'; m.encaisse = S.encaisseMode; S.c = 'fin'; break;
-    case 'lpaie': S.lPaie = v; break;
-    case 'cpaie': S.cPaie = v; break;
-    case 'note': S.note = Number(v); break;
-    case 'favori': S.favori = v; break;
-    case 'nouvelle': S.mission = null; S.c = 'accueil'; S.l = 'demandes'; S.indispo = []; break;
-    case 'dispo': S.dispo = !S.dispo; break;
-    case 'negocie': L(v).negocie = !L(v).negocie; break;
-    case 'noop': return;
-  }
-  render();
-});
-reset();
+function subscriptionView(){if(!['courier','lead'].includes(role))return '<div class="layout">'+panel('Abonnement','L’abonnement concerne les livreurs.','<div class="empty">Cette vue n’est pas accessible depuis le rôle '+labels[role]+'.</div>','')+sidePanel()+'</div>';var team=role==='lead';return '<div class="layout">'+panel('Abonnement Navette',team?'Formule mensuelle équipe · réglée par le chef pour tous les membres.':'Formule mensuelle livreur indépendant · réglée par le livreur.', '<div class="summary"><h3>Formule '+(team?'Équipe':'Indépendant')+'</h3><p>Prix et nombre de collaborateurs inclus : à définir.</p><div class="row"><span>État de l’abonnement</span><strong><span class="badge '+(app.subscription?'green':'gold')+'">'+(app.subscription?'Actif':'À régler')+'</span></strong></div><div class="row"><span>Paiement</span><strong>Prestataire externe · compte de Navette</strong></div></div><div class="spacer"></div><div class="notice">Le règlement de l’abonnement passe par un prestataire externe. Les paiements des missions se font directement entre les personnes.</div><div class="spacer"></div><button class="btn primary" data-act="pay-sub">'+(app.subscription?'Renouveler l’abonnement':'Payer l’abonnement')+'</button>','')+sidePanel()+'</div>';}
+function accountView(){if(!['courier','lead','collaborator'].includes(role))return '<div class="layout">'+panel('Compte livreur','Les demandeurs, commerçants et destinataires n’ont pas besoin de compte.','<div class="notice">Le parcours client reste accessible par un lien public. Aucun PIN ni SMS n’est demandé aux clients.</div>','')+sidePanel()+'</div>';var a=accountForRole(),body='';if(a.loggedIn){body='<div class="notice ok">Compte actif · '+labels[role]+'</div><div class="summary"><div class="row"><span>Téléphone vérifié</span><strong>'+esc(a.phone)+'</strong></div><div class="row"><span>Connexion</span><strong>PIN à six chiffres · sans SMS à chaque connexion</strong></div></div><div class="spacer"></div><button class="btn" data-act="logout">Se déconnecter</button><div class="form-section"><button class="link-btn" data-act="start-recovery">Récupérer mon compte</button></div>';}
+else if(a.stage==='signup'){body='<p>Le compte appartient au livreur. Vérifie son numéro par SMS une fois, puis configure un PIN à six chiffres.</p><label class="field">Numéro de téléphone<input id="account-phone" inputmode="tel" value="'+esc(a.phone)+'" placeholder="97 12 34 56"></label>'+(role==='collaborator'?'<div class="spacer"></div><label class="checkline"><input id="other-team" type="checkbox" '+(a.otherTeam?'checked':'')+'> Ce compte appartient déjà à une autre équipe</label>':'')+'<div class="spacer"></div><button class="btn primary" data-act="send-signup-otp">Envoyer un SMS de vérification</button>';}
+else if(a.stage==='verify'){body='<p>Dans cet espace, le code de vérification affiché est <strong class="mono">246810</strong>.</p><div class="notice">Un code a été envoyé au numéro indiqué.</div><div class="spacer"></div><label class="field">Code reçu par SMS<input id="otp-code" inputmode="numeric" maxlength="6"></label><div class="spacer"></div><button class="btn primary" data-act="verify-signup-otp">Vérifier le numéro</button>';}
+else if(a.stage==='pin'){body='<div class="notice ok">Numéro vérifié. Crée un PIN à six chiffres pour les prochaines connexions.</div><div class="spacer"></div><div class="grid2"><label class="field">PIN<input id="new-pin" type="password" inputmode="numeric" maxlength="6"></label><label class="field">Confirmer le PIN<input id="confirm-pin" type="password" inputmode="numeric" maxlength="6"></label></div><div class="spacer"></div><button class="btn primary" data-act="save-pin">Activer le compte</button>';}
+else if(a.stage==='login'){body='<p>Le numéro a déjà été vérifié. Connecte-toi avec ton PIN ; pas de SMS à chaque connexion.</p><label class="field">PIN à six chiffres<input id="login-pin" type="password" inputmode="numeric" maxlength="6"></label><div class="spacer"></div><button class="btn primary" data-act="login">Se connecter</button><div class="form-section"><button class="link-btn" data-act="start-recovery">PIN oublié ? Récupérer le compte par SMS</button></div>';}
+else if(a.stage==='recovery-phone'){body='<p>Le SMS est réservé à la récupération du compte.</p><label class="field">Numéro vérifié<input id="recover-phone" inputmode="tel" value="'+esc(a.phone)+'"></label><div class="spacer"></div><button class="btn primary" data-act="send-recovery-otp">Envoyer le code de récupération</button>';}
+else if(a.stage==='recovery-verify'){body='<div class="notice">Code de récupération : <strong class="mono">246810</strong></div><div class="spacer"></div><label class="field">Code reçu<input id="recovery-otp" inputmode="numeric" maxlength="6"></label><div class="spacer"></div><button class="btn primary" data-act="verify-recovery-otp">Vérifier et choisir un nouveau PIN</button>';}
+else if(a.stage==='recovery-pin'){body='<div class="grid2"><label class="field">Nouveau PIN<input id="new-pin" type="password" inputmode="numeric" maxlength="6"></label><label class="field">Confirmer le PIN<input id="confirm-pin" type="password" inputmode="numeric" maxlength="6"></label></div><div class="spacer"></div><button class="btn primary" data-act="save-pin">Enregistrer et se connecter</button>';}
+return '<div class="layout">'+panel('Compte livreur',labels[role]+' · numéro et PIN',body+(app.toast?'<div class="spacer"></div><div class="notice error">'+esc(app.toast)+'</div>':''),'<span class="muted">Inscription/récupération : SMS · Connexions suivantes : PIN</span>')+sidePanel()+'</div>';}
+function render(){var content=tab==='journey'?phaseView():tab==='profile'?profileView():tab==='team'?teamView():tab==='ledger'?ledgerView():tab==='account'?accountView():subscriptionView();if(tab!=='account'&&tab!=='profile'&&['courier','lead','collaborator'].includes(role)&&!accountForRole().loggedIn)content='<div class="layout">'+panel('Connexion requise',labels[role]+' · connecte-toi avec ton compte.', '<div class="notice">Le numéro est vérifié par SMS à l’inscription ou à la récupération. Les connexions suivantes se font avec le PIN à six chiffres.</div><div class="spacer"></div><button class="btn primary" data-act="tab" data-v="account">Ouvrir le compte livreur</button>','')+sidePanel()+'</div>';document.getElementById('app').innerHTML=shell(content);persist();}
+function preset(p){var old=app,hist=(old.history||[]).slice();if(old.mission&&!old.mission.archived){if(!archiveCurrent()){app.toast='Termine la mission en cours ou organise le retour du colis avant d’en créer une autre.';render();return;}hist=app.history.slice();}var accounts=old.accounts||{courier:blankAccount(),lead:blankAccount(),collaborator:blankAccount()},sub=old.subscription,activity=(old.activity||[]).slice();app=blank();app.history=hist;app.accounts=accounts;app.subscription=sub;app.activity=activity;app.preset=p;if(p==='direct'){role='requester';app.type='direct';app.creator='requester';app.team=false;app.cod=false;}if(p==='merchant'){app.type='merchant';app.creator='merchant';app.team=true;app.cod=true;app.joined=true;role='merchant';}if(p==='courier'){app.type='reverse';app.creator='courier';app.team=false;app.cod=false;role='courier';}app.phase='draft';app.draft={requesterName:p==='merchant'?'Grâce Couture':'Awa Mensah',requesterPhone:'97 00 00 00',pickupArea:p==='direct'?'Gbégamey':p==='merchant'?'Dantokpa':'Akpakpa',pickupLandmark:'Près de la pharmacie, portail bleu',pickupContact:p==='merchant'?'Sèna':'Awa Mensah',pickupPhone:'97 12 34 56',dropArea:p==='direct'?'Fidjrossè':p==='merchant'?'Cadjehoun':'Gbégamey',dropLandmark:'Après la station, portail vert',recipientName:p==='merchant'?'Client de Grâce':p==='courier'?'Awa Mensah':'Kossi Mensah',recipientPhone:p==='courier'?'97 00 00 00':'96 11 22 33',parcel:p==='merchant'?'Commande Grâce Couture':'Colis ordinaire',quantity:'1',timeType:'asap',timeDetail:'',size:'Petit',handling:'',fee:'1500',payer:p==='merchant'?'merchant':'requester',feeDue:'À la livraison',goods:p==='merchant'?'12000':'',goodsDue:'À la fin de la journée',returnTerms:'Retour au point de collecte, frais à convenir si nécessaire'};app.activity=app.activity.slice();log('Nouvelle demande : '+(p==='merchant'?'livraison commerçant':p==='courier'?'course préparée par le livreur':'livraison directe'));render();}
+function get(id){var e=document.getElementById(id);return e?e.value:'';}
+function getCheck(id){var e=document.getElementById(id);return !!(e&&e.checked);}
+function draftFromForm(){var d=app.draft;document.querySelectorAll('[data-field]').forEach(function(e){if(e.type==='file'){if(e.files&&e.files[0])d[e.dataset.field]=e.files[0].name;}else if(e.type==='checkbox'){if(e.dataset.field==='cod')app.cod=e.checked;else d[e.dataset.field]=e.checked;}else d[e.dataset.field]=e.value;});return d;}
+function submitDraft(){var d=draftFromForm();if(!d.requesterName||!d.requesterPhone||!d.pickupArea||!d.pickupContact||!d.pickupPhone||!d.dropArea||(app.type!=='reverse'&&(!d.recipientName||!d.recipientPhone))||!d.parcel||Number(d.quantity)<1||Number(d.fee)<0){app.toast='Complète le demandeur, les deux contacts, les lieux et le colis avant de continuer.';render();return;}if(d.timeType==='scheduled'&&!d.timeDetail){app.toast='Précise le jour ou l’heure souhaités.';render();return;}if(app.cod&&(!d.goods||!d.goodsDue)){app.toast='Le montant et l’échéance de la marchandise sont requis si le livreur doit l’encaisser.';render();return;}var names={direct:'Collecter chez le demandeur et livrer à une autre personne',reverse:'Collecter chez un tiers et livrer au demandeur',merchant:'Livrer la commande d’un commerçant'};var payer=d.payer||'requester';if(app.type==='merchant'&&payer==='requester')payer='merchant';app.mission={id:'NV-'+String(Math.floor(1000+Math.random()*8999)),type:app.type,typeName:names[app.type],creator:app.creator,team:app.team,requesterName:d.requesterName,requesterPhone:d.requesterPhone,pickupArea:d.pickupArea,pickupLandmark:d.pickupLandmark,pickupContact:d.pickupContact,pickupPhone:d.pickupPhone,dropArea:d.dropArea,dropLandmark:d.dropLandmark,recipientName:app.type==='reverse'?d.requesterName:d.recipientName,recipientPhone:app.type==='reverse'?d.requesterPhone:d.recipientPhone,parcel:d.parcel,quantity:d.quantity,size:d.size,handling:d.handling,photo:d.photo,timeType:d.timeType,timeDetail:d.timeDetail,fee:Number(d.fee),payer:payer,feeDue:d.feeDue,cod:app.cod,goods:Number(d.goods||0),goodsDue:d.goodsDue,returnTerms:d.returnTerms,assigned:app.team?'':app.creator==='courier'?'Kossi':'Kossi',status:'pending'};app.toast='';log('Conditions de mission saisies par '+(app.creator==='courier'?'le livreur':app.creator==='merchant'?'le commerçant':'le demandeur'));if(app.team){app.phase='assignment';role='lead';}else if(app.creator==='courier'){app.phase='requester_confirmation';role='courier';}else{app.phase='courier_acceptance';role='courier';}render();}
+function click(act,v){app.toast='';if(act==='role'){role=v;showProfiles=false;}else if(act==='toggle-profiles'){showProfiles=!showProfiles;}else if(act==='home'){tab='journey';showProfiles=false;}else if(act==='preset'){preset(v);return;}else if(act==='start-custom'){var ty=get('setup-type'),cr=get('setup-creator'),tm=get('setup-team')==='team',cd=getCheck('setup-cod');preset(ty==='merchant'?'merchant':cr==='courier'?'courier':'direct');app.type=ty;app.creator=ty==='merchant'&&cr==='requester'?'merchant':cr;app.team=tm;app.joined=tm;app.cod=ty==='merchant'&&cd;role=app.creator==='merchant'?'merchant':app.creator==='courier'?(tm?'lead':'courier'):'requester';app.phase='draft';render();return;}else if(act==='reset-all'){app=blank();tab='journey';role='requester';render();return;}else if(act==='submit-draft'){submitDraft();return;}else if(act==='create-team'){app.team=true;app.teamCreated=true;app.teamName=get('team-name')||'Mon équipe';log('Le livreur crée l’équipe '+app.teamName);}else if(act==='assign'){app.mission.assigned=get('assign-name')||'Sèna';app.collabName=app.mission.assigned;app.phase='requester_confirmation';role=app.creator==='courier'?'lead':requesterRole();log('Le chef assigne la mission à '+app.mission.assigned);}
+else if(act==='confirm-terms'){if(!getCheck('confirm-terms')){app.toast='Coche la confirmation après avoir vérifié les conditions.';render();return;}app.confirmed=true;app.phase='courier_acceptance';role=app.team?'lead':'courier';log('Le demandeur confirme les conditions et le livreur assigné');}
+else if(act==='accept'){app.code=String(1000+Math.floor(Math.random()*9000));app.phase='pickup';app.mission.status='accepted';role=executorRole();log('Le livreur accepte la mission ; Navette génère le code de remise');}
+else if(act==='pickup'){app.phase='handoff';app.mission.status='picked-up';role=executorRole();log('Le livreur déclare avoir récupéré le colis');}
+else if(act==='share-code'){app.codeShared=true;log('Le demandeur partage manuellement le code au destinataire');role='recipient';}
+else if(act==='verify-code'){app.codeEntry=get('recipient-code');if(app.codeEntry!==app.code){app.toast='Code incorrect. Le colis ne doit pas être remis.';render();return;}app.recipientOk=true;app.phase='payment';role=executorRole();log('Le destinataire confirme la réception avec le code');}
+else if(act==='ask-partial'){var offered=Number(get('partial-goods')||0);if(!app.mission.cod||offered<0||offered>=app.mission.goods){app.toast='Saisis un montant inférieur au prix convenu pour demander une modification.';}else{app.partialCollected=offered;app.phase='merchant_partial_approval';role='merchant';log('Le livreur demande au commerçant d’accepter une somme partielle');}}
+else if(act==='approve-partial'){if(!getCheck('accept-partial')){app.toast='Le commerçant doit confirmer les nouvelles conditions.';render();return;}app.partialAccepted=true;app.phase='handoff';role='recipient';log('Le commerçant accepte les nouvelles conditions de remise');}
+else if(act==='decline-partial'){app.returnRequired=true;app.returnRecorded=false;app.failure='Le commerçant refuse le montant partiel proposé';app.phase='return';role='merchant';log('Le commerçant refuse la remise partielle ; un retour doit être convenu');}
+else if(act==='close-mission'){var fee=Number(get('fee-received')||0),goods=Number(get('goods-received')||0);if(fee>app.mission.fee){app.toast='Le montant des frais reçus ne peut pas dépasser le montant convenu.';render();return;}if(app.mission.cod&&goods<app.mission.goods&&(!app.partialAccepted||goods!==app.partialCollected)){app.toast='Une somme inférieure au montant convenu doit être acceptée par le commerçant avant la remise.';render();return;}if(app.mission.cod&&app.partialAccepted&&goods!==app.partialCollected){app.toast='Déclare le montant accepté par le commerçant.';render();return;}app.mission.feePaid=fee;app.mission.feeOwed=app.mission.fee-fee;app.mission.feeMode=get('fee-mode');app.mission.feeRef=get('fee-ref');app.mission.goodsPaid=app.mission.cod?goods:0;app.mission.buyerOwesMerchant=app.mission.cod?Math.max(0,app.mission.goods-goods):0;app.mission.goodsExcess=app.mission.cod?Math.max(0,goods-app.mission.goods):0;app.mission.goodsMode=get('goods-mode');app.mission.goodsRef=get('goods-ref');app.mission.phaseDone=true;app.mission.status='complete';app.phase='complete';log('Le livreur déclare les frais réellement reçus et termine la mission');}
+else if(act==='fail-before'||act==='fail-after'){app.failure=act==='fail-before'?'Échec de collecte · '+(get('failure-reason')||'point de collecte inaccessible'):'Échec de remise · '+(get('failure-reason')||'destinataire absent');app.returnRequired=act==='fail-after';app.returnRecorded=false;app.phase='failed';app.mission.status='failed';log('Le livreur enregistre un échec sans déclarer la mission livrée');}
+else if(act==='return'){app.phase='return';role=requesterRole();}
+else if(act==='confirm-return'){if(!getCheck('return-confirm')){app.toast='Le demandeur doit confirmer la destination et les frais convenus.';render();return;}app.returnFee=Number(get('return-fee')||0);app.returnRecorded=true;app.phase='failed';app.failure='Échec de remise · retour convenu au point de collecte · frais '+cash(app.returnFee);app.mission.status='returned';role=executorRole();log('Le demandeur et le livreur conviennent du retour et de ses frais');}
+else if(act==='send-signup-otp'){var a=accountForRole();a.phone=get('account-phone').trim();if(a.phone.replace(/\D/g,'').length<8){app.toast='Saisis un numéro de téléphone valide.';}else{a.stage='verify';log('Code de vérification envoyé à '+a.phone);}}
+else if(act==='verify-signup-otp'){var a=accountForRole();if(get('otp-code')!=='246810'){app.toast='Code incorrect. Vérifie le message reçu puis réessaie.';}else{a.verified=true;a.stage='pin';log('Numéro de téléphone vérifié');}}
+else if(act==='save-pin'){var a=accountForRole(),pin=get('new-pin'),confirmPin=get('confirm-pin');if(!/^\d{6}$/.test(pin)||pin!==confirmPin){app.toast='Le PIN doit contenir six chiffres identiques dans les deux champs.';}else{a.pin=pin;a.loggedIn=true;a.stage='ready';app.toast='';log('Compte livreur activé avec un PIN à six chiffres');}}
+else if(act==='login'){var a=accountForRole();if(get('login-pin')!==a.pin){app.toast='PIN incorrect.';}else{a.loggedIn=true;a.stage='ready';app.toast='';log('Connexion par PIN, sans SMS');}}
+else if(act==='logout'){var a=accountForRole();a.loggedIn=false;a.stage='login';log('Déconnexion du compte '+labels[role]);}
+else if(act==='start-recovery'){var a=accountForRole();a.stage='recovery-phone';}
+else if(act==='send-recovery-otp'){var a=accountForRole();if(get('recover-phone').trim()!==a.phone){app.toast='Le numéro doit correspondre au compte.';}else{a.stage='recovery-verify';log('Code de récupération envoyé par SMS');}}
+else if(act==='verify-recovery-otp'){var a=accountForRole();if(get('recovery-otp')!=='246810'){app.toast='Code de récupération incorrect.';}else{a.stage='recovery-pin';log('Numéro vérifié pour récupérer le compte');}}
+else if(act==='open-requester-link'){role=requesterRole();}
+else if(act==='cancel-draft'){app=blank();role='requester';tab='journey';}
+else if(act==='cancel-mission'){app.cancelReason=get('cancel-reason');app.phase='cancelled';if(app.mission)app.mission.status='cancelled';log('Mission annulée avant la collecte · '+app.cancelReason);}
+else if(act==='new-mission'){if(!archiveCurrent()){app.toast='Termine la mission en cours ou organise le retour du colis avant d’en créer une autre.';render();return;}var oldTeam=app.team,oldName=app.teamName,oldAccounts=app.accounts,oldSub=app.subscription,oldInvite=app.invite,oldJoined=app.joined,oldHistory=app.history.slice(),oldActivity=app.activity.slice();app=blank();app.team=oldTeam;app.teamName=oldName;app.accounts=oldAccounts;app.subscription=oldSub;app.invite=oldInvite;app.joined=oldJoined;app.history=oldHistory;app.activity=oldActivity;role=oldTeam?'lead':'courier';tab='journey';app.phase='setup';log('Nouvelle mission prête à être configurée');}
+else if(act==='invite'){app.invite=true;log('Le chef crée un lien d’invitation à usage unique');}
+else if(act==='revoke-invite'){app.invite=false;log('Le chef révoque le lien d’invitation');}
+else if(act==='join-team'){if(!accountForRole().loggedIn){app.toast='Connecte-toi ou crée ton compte livreur avant d’accepter.';tab='account';}else if(accountForRole().otherTeam){app.toast='Ce compte appartient déjà à une autre équipe. Il doit la quitter avant de rejoindre celle-ci.';}else if(app.invite){app.joined=true;app.invite=false;role='collaborator';log('Le collaborateur accepte le lien à usage unique et rejoint l’équipe');}}
+else if(act==='pay-sub'){app.subscription=true;log('Simulation : l’agrégateur confirme le paiement de l’abonnement à Navette');}
+else if(act==='remit'){var amount=Number(get('remit-amount')||0),debt=goodsDebt();if(amount<=0||amount>debt){app.toast='Saisis un montant positif qui ne dépasse pas le solde dû au commerçant.';render();return;}app.remittances.push({amount:amount,mode:get('remit-mode')==='momo'?'Mobile Money':'Espèces',ref:get('remit-ref')});log('Le livreur déclare une remise de '+cash(amount)+' au commerçant');}
+else if(act==='prepare-reminder'){app.toast='Message prêt : « Un solde de '+cash(app.mission.feeOwed)+' reste à régler avant le '+app.mission.feeDue+' ». Partage-le toi-même via ton canal habituel.';}
+else if(act==='public-request'){tab='journey';preset(app.team?'merchant':'direct');return;}
+render();}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(b)click(b.dataset.act,b.dataset.v);});
+document.addEventListener('input',function(e){if(e.target.id==='recipient-code')app.codeEntry=e.target.value;if(e.target.dataset&&e.target.dataset.field){if(e.target.type==='file'){if(e.target.files&&e.target.files[0])app.draft[e.target.dataset.field]=e.target.files[0].name;}else app.draft[e.target.dataset.field]=e.target.value;persist();}});
+document.addEventListener('change',function(e){if(e.target.id==='collaborator-person'){app.collabName=e.target.value;render();return;}if(e.target.id==='other-team'){accountForRole().otherTeam=e.target.checked;return;}if(e.target.id==='setup-type'||e.target.id==='setup-creator'||e.target.id==='setup-team'||e.target.id==='setup-cod')return;if(e.target.dataset&&e.target.dataset.field){if(e.target.type==='checkbox'){if(e.target.dataset.field==='cod')app.cod=e.target.checked;else app.draft[e.target.dataset.field]=e.target.checked;}else if(e.target.type==='file'){if(e.target.files&&e.target.files[0])app.draft[e.target.dataset.field]=e.target.files[0].name;}else app.draft[e.target.dataset.field]=e.target.value;persist();}});
+render();
+})();
 </script>
 </body>
 </html>
