@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Navette — Demander une livraison</title>
+<style>
+:root{--ink:#17221f;--muted:#56655d;--paper:#f7f6f1;--line:#dce1d9;--green:#24634c;--soft:#e5eee8;--gold:#c89e4e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{background:var(--ink);color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.3rem;font-weight:750;color:white;text-decoration:none}.mark{display:inline-grid;place-items:center;background:var(--gold);color:var(--ink);border-radius:9px;width:34px;height:34px;margin-right:8px}.back{color:#e5eee8;font-size:.9rem}main{width:min(850px,calc(100% - 32px));margin:32px auto 56px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 12px}h2{font-size:1.35rem;margin:24px 0 10px}p{color:var(--muted);margin:8px 0 16px}button,.btn{font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 17px;border-radius:10px;text-decoration:none;border:1px solid var(--line);background:white;color:var(--ink)}.primary{background:var(--green);color:white;border-color:var(--green)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.detail{padding:15px;background:var(--soft);border-radius:10px;margin:16px 0;color:var(--green)}.choice{display:block;border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;cursor:pointer}.choice:has(input:checked){border-color:var(--green);background:var(--soft)}.choice input{margin-right:8px;accent-color:var(--green)}.choice small{display:block;margin:4px 0 0 25px;color:var(--muted)}.field{display:grid;gap:6px;margin:15px 0;font-weight:650;font-size:.94rem}input:not([type=radio]),select,textarea{font:inherit;width:100%;min-height:46px;border:1px solid #aab8ad;border-radius:9px;padding:10px 12px;background:white;color:var(--ink)}textarea{resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.progress{color:var(--muted);font-size:.9rem;margin:0 0 14px}.summary{display:grid;grid-template-columns:minmax(105px,1fr) 2fr;gap:9px 14px;overflow-wrap:anywhere}.summary dt{font-weight:650}.summary dd{margin:0;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}@media(max-width:560px){main{margin-top:18px}.pair{grid-template-columns:1fr;gap:0}.summary{grid-template-columns:1fr;gap:3px}.summary dd{margin-bottom:10px}header{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><span class="mark">N</span>Navette</a><a class="back" href="index.html">Accueil Navette</a></header>
+<main id="content"></main>
+<footer>Navette · Environnement de démonstration</footer>
+<script>
+const root=document.getElementById('content');
+const params=new URLSearchParams(location.search);
+const profile={name:params.get('nom')||'Kossi Livraison',zones:params.get('zones')||'Cotonou',rates:params.get('tarifs')||'À convenir pour chaque mission',org:params.get('organisation')==='team'?'team':'solo'};
+const types=[
+ ['from','Faire livrer un colis depuis chez moi','Le livreur récupère votre colis et le remet à une autre personne.'],
+ ['to','Faire récupérer un colis chez quelqu’un','Le livreur récupère le colis chez un tiers et vous le remet.'],
+ ['shop','Faire livrer une commande à mon client','Le livreur récupère la commande chez vous et la remet à votre client.']
+];
+let step=0;
+const draft={type:'',requester:'',phone:'',pickup:'',pickupPhone:'',pickupAddress:'',recipient:'',recipientPhone:'',deliveryAddress:'',description:'',count:'1',notes:'',fee:'',payer:'',due:'',collect:'no',goods:'',goodsDue:''};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const field=(label,key,placeholder='',type='text',required=true)=>`<label class="field">${label}<input name="${key}" type="${type}" value="${esc(draft[key])}" placeholder="${esc(placeholder)}" ${required?'required':''} ${type==='number'?'min="1" step="1"':''}></label>`;
+const select=(label,key,options)=>`<label class="field">${label}<select name="${key}" required><option value="">Choisir</option>${options.map(([v,t])=>`<option value="${v}" ${draft[key]===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
+const next=label=>`<button class="primary" type="submit">${label}</button>`;
+const back=()=>'<button type="button" data-back>Retour</button>';
+const typeLabel=()=>types.find(t=>t[0]===draft.type)?.[1]||'';
+function show(){
+ let html='';
+ if(step===0)html=`<section class="panel"><h1>${esc(profile.name)}</h1><p>${profile.org==='team'?'Équipe de livraison':'Livreur indépendant'} · ${esc(profile.zones)}</p><div class="detail"><strong>Tarifs indicatifs</strong><br>${esc(profile.rates)}</div><p>Le prix et les conditions sont convenus pour chaque mission avant son acceptation.</p><div class="actions"><button class="primary" data-next>Demander une livraison</button></div></section>`;
+ if(step===1)html=`<section class="panel"><p class="progress">Demande · Étape 1 sur 3</p><h1>Que souhaitez-vous faire livrer ?</h1><p>Choisissez le trajet qui correspond à votre besoin. Aucun compte n’est nécessaire.</p><form>${types.map(([v,t,d])=>`<label class="choice"><input type="radio" name="type" value="${v}" required ${draft.type===v?'checked':''}><strong>${t}</strong><small>${d}</small></label>`).join('')}<div class="actions">${back()}${next('Continuer')}</div></form></section>`;
+ if(step===2)html=`<section class="panel"><p class="progress">Demande · Étape 2 sur 3</p><h1>Trajet et colis</h1><p>${esc(typeLabel())}</p><form>
+ <h2>Vos coordonnées</h2><div class="pair">${field('Votre nom','requester')}${field('Votre téléphone','phone','Ex. 97 00 00 00','tel')}</div>
+ <h2>Point de collecte</h2>
+ ${draft.type==='to'?field('Nom de la personne qui remet le colis','pickup')+field('Téléphone pour la collecte','pickupPhone','','tel'):''}
+ ${field('Adresse de collecte','pickupAddress','Quartier, rue, repère')}
+ <h2>Destination</h2>
+ ${draft.type!=='to'?field('Nom du destinataire','recipient')+field('Téléphone du destinataire','recipientPhone','','tel'):''}
+ ${field('Adresse de livraison','deliveryAddress','Quartier, rue, repère')}
+ <h2>Le colis</h2>
+ <label class="field">Description du colis<textarea name="description" required rows="2" placeholder="Ex. Vêtements dans un sac">${esc(draft.description)}</textarea></label>
+ ${field('Nombre de colis','count','', 'number')}
+ <label class="field">Consignes ou dimensions utiles (facultatif)<textarea name="notes" rows="2" placeholder="Ex. Fragile, garder à plat">${esc(draft.notes)}</textarea></label>
+ <div class="actions">${back()}${next('Continuer')}</div></form></section>`;
+ if(step===3)html=`<section class="panel"><p class="progress">Demande · Étape 3 sur 3</p><h1>Conditions de la mission</h1><p>Précisez qui règle les frais et à quelle échéance. Le livreur devra accepter les conditions avant le départ.</p><form>
+ ${field('Frais de livraison proposés (F CFA)','fee','Ex. 1500','number')}
+ ${select('Qui paie les frais de livraison ?','payer',[['requester','Le demandeur'],['recipient','Le destinataire'],['merchant','Le commerçant']])}
+ ${field('Échéance des frais','due','Ex. À la livraison ou le 20 décembre')}
+ ${draft.type==='shop'?select('Le livreur doit-il encaisser la marchandise ?','collect',[['no','Non'],['yes','Oui']]):''}
+ <div id="goods-fields" ${draft.type==='shop'&&draft.collect==='yes'?'':'hidden'}>${field('Montant de la marchandise (F CFA)','goods','Ex. 8000','number',draft.type==='shop'&&draft.collect==='yes')}${field('Échéance de remise au commerçant','goodsDue','Ex. Le soir même','text',draft.type==='shop'&&draft.collect==='yes')}</div>
+ <div class="actions">${back()}${next('Vérifier ma demande')}</div></form></section>`;
+ if(step===4){const rows=[['Type',typeLabel()],['Demandeur',draft.requester+' · '+draft.phone],['Collecte',(draft.type==='to'?draft.pickup+' · '+draft.pickupPhone+' · ':draft.requester+' · ')+draft.pickupAddress],['Destination',(draft.type==='to'?draft.requester+' · '+draft.phone:draft.recipient+' · '+draft.recipientPhone)+' · '+draft.deliveryAddress],['Colis',draft.count+' · '+draft.description],['Consignes',draft.notes||'Aucune'],['Frais',draft.fee+' F CFA · '+({requester:'Demandeur',recipient:'Destinataire',merchant:'Commerçant'}[draft.payer]||'')],['Échéance',draft.due]];if(draft.type==='shop'&&draft.collect==='yes')rows.push(['Marchandise',draft.goods+' F CFA'],['Remise au commerçant',draft.goodsDue]);
+ html=`<section class="panel"><h1>Vérifiez votre demande</h1><p>Vérifiez les informations avant de les proposer à ${esc(profile.name)}.</p><dl class="summary">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><form><div class="actions">${back()}${next('Confirmer ma demande')}</div></form></section>`;}
+ if(step===5)html=`<section class="panel"><h1>Demande enregistrée</h1><p>Votre demande de livraison pour ${esc(profile.name)} est en attente d’acceptation.</p><div class="detail">Dans cette démonstration, la demande reste dans cet onglet. Aucun envoi réel n’a lieu.</div><div class="actions"><button data-restart>Faire une autre demande</button>${hasWorkspace()?'<a class="btn primary" href="espace-livreur.html#missions">Voir dans l’espace livreur</a>':''}</div></section>`;
+ root.innerHTML=html;window.scrollTo(0,0);
+}
+function hasWorkspace(){try{const p=JSON.parse(sessionStorage.getItem('navette-demo-profile')||'null');return p&&p.business===profile.name;}catch{return false;}}
+root.addEventListener('change',e=>{if(e.target.name in draft)draft[e.target.name]=e.target.value;if(e.target.name==='collect'){const box=document.getElementById('goods-fields');box.hidden=draft.collect!=='yes';box.querySelectorAll('input').forEach(i=>{i.required=!box.hidden;i.disabled=box.hidden;});}});
+root.addEventListener('input',e=>{if(e.target.name in draft)draft[e.target.name]=e.target.value;});
+root.addEventListener('click',e=>{if(e.target.closest('[data-next]')){step=1;show();}else if(e.target.closest('[data-back]')){step=Math.max(0,step-1);show();}else if(e.target.closest('[data-restart]')){Object.keys(draft).forEach(k=>draft[k]=k==='count'?'1':k==='collect'?'no':'');step=1;show();}});
+root.addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.target);for(const k of Object.keys(draft))if(form.has(k))draft[k]=form.get(k);
+ if(step===3&&draft.type!=='shop'){draft.collect='no';draft.goods='';draft.goodsDue='';}
+ if(step===4){try{const list=JSON.parse(sessionStorage.getItem('navette-demo-requests')||'[]');list.push({...draft,profile:profile.name,created:new Date().toISOString()});sessionStorage.setItem('navette-demo-requests',JSON.stringify(list));}catch{}}
+ step++;show();
+});
+show();
+</script>
+</body>
+</html>
