@@ -8,12 +8,12 @@ const CycleUI=(()=>{
  const form=(id,kind,body,label)=>`<form data-cycle="${kind}" data-id="${esc(id)}">${body}<button class="primary" type="submit">${label}</button></form>`;
  const more=(label,body)=>`<details class="empty"><summary>${label}</summary>${body}</details>`;
  const action=(id,kind,label,primary=false)=>`<button ${primary?'class="primary"':''} data-cycle-action="${kind}" data-id="${esc(id)}">${label}</button>`;
- function controls(r,blocked){
+ function controls(r,blocked,teamMember=false){
   let html='';
   if(r.status==='accepted'){
    html+=blocked?'<p>Complétez d’abord le compte rendu de la mission précédente.</p>':action(r.id,'collect','Colis récupéré',true);
    html+=more('Signaler un problème à la collecte',form(r.id,'issue','<label class="field">État ou différence constatée<input name="note" required placeholder="Ex. emballage déchiré"></label>','Soumettre au demandeur'));
-   html+=more('Annuler avant la collecte',form(r.id,'cancel','<label class="field">Motif<input name="note" required></label>','Annuler la mission'));
+   if(!teamMember)html+=more('Annuler avant la collecte',form(r.id,'cancel','<label class="field">Motif<input name="note" required></label>','Annuler la mission'));
   }
   if(r.status==='collectionIssue')html+='<div class="notice">Collecte en attente de la réponse du demandeur.</div>';
   if(r.status==='inTransit')html+=more('Préparer la remise',form(r.id,'handoff',

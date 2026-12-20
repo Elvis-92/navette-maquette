@@ -17,7 +17,7 @@
 <script>
 const root=document.getElementById('content');
 const params=new URLSearchParams(location.search);
-const profile={name:params.get('nom')||'Kossi Livraison',zones:params.get('zones')||'Cotonou',rates:params.get('tarifs')||'À convenir pour chaque mission',org:params.get('organisation')==='team'?'team':'solo'};
+const profile={name:params.get('nom')||'Kossi Livraison',zones:params.get('zones')||'Cotonou',rates:params.get('tarifs')||'À convenir pour chaque mission',livreurId:params.get('livreur')||'',teamId:params.get('equipe')||'',org:params.get('organisation')==='team'?'team':'solo'};
 const types=[
  ['from','Faire livrer un colis depuis chez moi','Le livreur récupère votre colis et le remet à une autre personne.'],
  ['to','Faire récupérer un colis chez quelqu’un','Le livreur récupère le colis chez un tiers et vous le remet.'],
@@ -60,13 +60,13 @@ function show(){
  if(step===5)html=`<section class="panel"><h1>Demande enregistrée</h1><p>Votre demande de livraison pour ${esc(profile.name)} est en attente d’acceptation.</p><div class="detail">Dans cette démonstration, la demande reste dans cet onglet. Aucun envoi réel n’a lieu.</div><div class="actions"><button data-restart>Faire une autre demande</button>${requestId?'<a class="btn primary" href="suivi-demande.html?id='+encodeURIComponent(requestId)+'">Suivre ma demande</a>':''}${hasWorkspace()?'<a class="btn" href="espace-livreur.html#missions">Voir dans l’espace livreur</a>':''}</div></section>`;
  root.innerHTML=html;window.scrollTo(0,0);
 }
-function hasWorkspace(){try{const p=JSON.parse(sessionStorage.getItem('navette-demo-profile')||'null');return p&&p.business===profile.name;}catch{return false;}}
+function hasWorkspace(){try{const p=JSON.parse(sessionStorage.getItem('navette-demo-profile')||'null');return !!p&&(p.business===profile.name||!!profile.livreurId&&JSON.parse(sessionStorage.getItem('navette-demo-teams')||'{}').actor===profile.livreurId);}catch{return false;}}
 root.addEventListener('change',e=>{if(e.target.name in draft)draft[e.target.name]=e.target.value;if(e.target.name==='collect'){const box=document.getElementById('goods-fields');box.hidden=draft.collect!=='yes';box.querySelectorAll('input').forEach(i=>{i.required=!box.hidden;i.disabled=box.hidden;});}});
 root.addEventListener('input',e=>{if(e.target.name in draft)draft[e.target.name]=e.target.value;});
 root.addEventListener('click',e=>{if(e.target.closest('[data-next]')){step=1;show();}else if(e.target.closest('[data-back]')){step=Math.max(0,step-1);show();}else if(e.target.closest('[data-restart]')){requestId='';Object.keys(draft).forEach(k=>draft[k]=k==='count'?'1':k==='collect'?'no':'');step=1;show();}});
 root.addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.target);for(const k of Object.keys(draft))if(form.has(k))draft[k]=form.get(k);
  if(step===3&&draft.type!=='shop'){draft.collect='no';draft.goods='';draft.goodsDue='';}
- if(step===4){try{requestId=DemoMissions.add({...draft,profile:profile.name,org:profile.org}).id;}catch{alert('Impossible de conserver la demande dans cet onglet. Vérifiez que le stockage du navigateur est disponible.');return;}}
+ if(step===4){try{requestId=DemoMissions.add({...draft,profile:profile.name,org:profile.org,teamId:profile.teamId,livreurId:profile.livreurId}).id;}catch{alert('Impossible de conserver la demande dans cet onglet. Vérifiez que le stockage du navigateur est disponible.');return;}}
  step++;show();
 });
 show();

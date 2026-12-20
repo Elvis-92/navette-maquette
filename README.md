@@ -23,3 +23,9 @@ Dans « Missions », ouvrez une demande pour l’accepter, la refuser ou propose
 Une mission acceptée permet de confirmer la collecte ou de signaler un problème au demandeur. Le livreur prépare la remise avec le code communiqué par le destinataire. Un encaissement partiel de marchandise demande l’accord du commerçant. En cas d’échec, les conditions de retour sont confirmées avant le retour. Le compte rendu indique les frais reçus et leur mode, ou les frais encore dus.
 
 Le registre calcule le chiffre d’affaires à la fin de la mission et distingue les frais, les fonds à remettre et les excédents à rendre. Les paiements et remises ultérieurs peuvent être enregistrés partiellement. Les données restent dans le même onglet de démonstration.
+
+## Équipes
+
+Depuis l’espace chef, ouvrez « Équipe » pour créer une invitation valable sept jours, gérer les disponibilités et les départs. Ouvrez l’invitation dans le même onglet pour rejoindre l’équipe avec un compte de démonstration. Le bouton de changement de point de vue au bas de la page permet de retrouver le chef pendant la simulation.
+
+Les missions sont assignées aux collaborateurs disponibles. Avant collecte, le chef peut réassigner. Après collecte, le motif est indiqué par le livreur actuel et le nouveau confirme le transfert. Un retrait immédiat laisse les missions à traiter par le chef. Les comptes, invitations et données restent dans l’onglet de démonstration.

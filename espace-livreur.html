@@ -8,15 +8,17 @@
 <style>
 :root{--ink:#17221f;--muted:#56655d;--paper:#f7f6f1;--line:#dce1d9;--green:#24634c;--gold:#c89e4e;--soft:#e5eee8;--display:'Archivo',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}a{color:var(--green)}header{background:var(--ink);color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{color:white;text-decoration:none;font:700 1.3rem var(--display)}.mark{display:inline-grid;place-items:center;background:var(--gold);color:var(--ink);border-radius:9px;width:34px;height:34px;margin-right:8px}.back{color:#dce5df;font-size:.9rem}main{width:min(960px,calc(100% - 32px));margin:36px auto 60px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}.rail{padding:16px 0}.rail h2{font:700 1.2rem var(--display);margin:0 0 18px}.rail ol{padding:0;margin:0;list-style:none}.rail li{display:flex;align-items:center;gap:10px;padding:11px 0;color:var(--muted);font-size:.9rem}.rail li b{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;font-size:.8rem}.rail li[aria-current=step]{color:var(--green);font-weight:700}.rail li[aria-current=step] b,.rail li.done b{background:var(--green);color:white;border-color:var(--green)}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}h1,h2,h3{font-family:var(--display);line-height:1.16;letter-spacing:-.025em}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 10px}h2{font-size:1.3rem}.muted,p{color:var(--muted)}label.field{display:grid;gap:6px;margin:18px 0;font-weight:650;font-size:.93rem}input,select,button{font:inherit}input,select{width:100%;min-height:46px;border:1px solid #b9c5bb;border-radius:9px;padding:10px 12px;background:white;color:var(--ink)}button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 17px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:white;color:var(--ink)}.primary{background:var(--green);color:white;border-color:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.choice{display:block;padding:16px;border:1px solid var(--line);border-radius:12px;margin:12px 0;cursor:pointer}.choice input{width:auto;min-height:0;margin-right:8px}.choice span{display:block;margin:5px 0 0 24px;color:var(--muted);font-size:.9rem}.notice{padding:14px;background:var(--soft);border-radius:10px;color:var(--green);margin:16px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{padding:14px;border:1px solid var(--line);border-radius:10px}.stat strong{display:block;font-size:1.3rem}.stat small{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.error{color:#943326}.pin-preview{font-size:1.6rem;letter-spacing:.45em;color:var(--green)}@media(max-width:650px){.layout{grid-template-columns:1fr;gap:8px}.rail{padding:0}.rail h2{font-size:1rem;margin:0 0 8px}.rail ol{display:flex;gap:7px;flex-wrap:wrap}.rail li{padding:0;font-size:.78rem}.rail li b{width:23px;height:23px}.stats{grid-template-columns:1fr}main{margin-top:20px}}
 .app-shell{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:start}.app-nav{display:grid;gap:6px}.app-nav button{justify-content:flex-start;background:transparent;border-color:transparent}.app-nav button[aria-current=page]{background:var(--soft);color:var(--green);border-color:var(--line)}.app-content h2{margin-top:26px}.empty{border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}.empty h2{margin-top:0}.empty p:first-child{margin-top:0}.empty button{margin:4px 4px 0 0}.app-content .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{overflow-wrap:anywhere}.app-content{min-width:0}@media(max-width:750px){.app-shell{grid-template-columns:1fr;gap:12px}.app-nav{display:flex;overflow-x:auto;gap:3px}.app-nav button{white-space:nowrap;padding:8px 12px;min-height:42px}.app-content .stats{grid-template-columns:1fr}}
-</style>
+[hidden]{display:none!important}#demo-switch{min-height:32px;padding:4px 10px;font-size:.8rem;margin:8px}</style>
 </head>
 <body>
 <header><a class="brand" href="index.html"><span class="mark">N</span>Navette</a><a class="back" href="index.html">Retour à l’accueil</a></header>
 <main id="main"></main>
-<footer>Environnement de démonstration · aucune opération réelle n’est effectuée.</footer>
+<footer>Environnement de démonstration · aucune opération réelle n’est effectuée. <button id="demo-switch" hidden>Revenir au point de vue du chef</button></footer>
 <script src="missions-demo.js"></script>
 <script src="cycle-mission.js"></script>
 <script src="interface-cycle.js"></script>
+<script src="team-demo.js"></script>
+<script src="interface-equipe.js"></script>
 <script>
 const main=document.getElementById('main');
 const storageKey='navette-demo-profile';
@@ -40,20 +42,26 @@ function render(){
  const rail=editing?'':`<aside class="rail"><h2>Votre espace</h2><ol>${steps.map((s,i)=>`<li ${i===step?'aria-current="step"':i<step?'class="done"':''}><b>${i+1}</b>${s}</li>`).join('')}</ol></aside>`;
  main.innerHTML=`<div class="layout">${rail}<section class="card"><h1>${title}</h1><p>${intro}</p><form>${body}<div class="actions">${step>0?'<button type="button" data-go="back">Retour</button>':''}${button}</div></form></section></div>`;
  main.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.currentTarget);
- if(step===0&&mode==='login'){const saved=readProfile();if(!saved||String(saved.phone).replace(/\D/g,'')!==String(form.get('phone')).replace(/\D/g,'')){let error=main.querySelector('.login-error');if(!error){error=document.createElement('p');error.className='error login-error';error.setAttribute('role','alert');e.currentTarget.append(error);}error.textContent='Aucun espace de démonstration enregistré pour ce numéro dans cette session. Créez un espace pour continuer.';return;}Object.assign(data,saved);}for(const k of Object.keys(data))if(form.has(k))data[k]=form.get(k);if(step===1&&mode==='login'){step=6;}else if(step===1&&!pinIntro){pinIntro=true;}else if(editing){editing=false;step=6;}else if(step===4){step=6;}else{step++;}if(step===6)saveProfile();render();window.scrollTo(0,0);});
+ if(step===2&&editing&&form.get('org')==='solo'&&ownerTeam()?.members.some(m=>m.active)){alert('Faites partir les collaborateurs avant de fermer l’équipe.');return;}
+ if(step===0&&mode==='login'){const member=TeamDemo.accountByPhone(form.get('phone'));if(member&&readProfile()){Object.assign(data,readProfile());TeamDemo.switchTo(member.id);step=6;render();return;}const saved=readProfile();if(!saved||String(saved.phone).replace(/\D/g,'')!==String(form.get('phone')).replace(/\D/g,'')){let error=main.querySelector('.login-error');if(!error){error=document.createElement('p');error.className='error login-error';error.setAttribute('role','alert');e.currentTarget.append(error);}error.textContent='Aucun espace de démonstration enregistré pour ce numéro dans cette session. Créez un espace pour continuer.';return;}Object.assign(data,saved);TeamDemo.switchTo();}for(const k of Object.keys(data))if(form.has(k))data[k]=form.get(k);if(step===1&&mode==='login'){step=6;}else if(step===1&&!pinIntro){pinIntro=true;}else if(editing){editing=false;step=6;}else if(step===4){step=6;}else{step++;}if(step===6)saveProfile();render();window.scrollTo(0,0);});
 }
-const navItems=[['home','Accueil'],['missions','Missions'],['ledger','Registre'],['profileView','Profil public'],['account','Compte']];
-function goView(next){view=next;step=6;editing=false;dashboard();if(location.hash!=='#'+next)location.hash=next;window.scrollTo(0,0);}
-function publicLink(){const q=new URLSearchParams({nom:data.business||data.name,zones:data.zones,tarifs:data.rates,organisation:data.org});return 'profil-public.html?'+q.toString();}
+const navItems=[['home','Accueil'],['missions','Missions'],['ledger','Registre'],['profileView','Profil public'],['account','Compte'],['teamView','Équipe']];
+function goView(next){teamNotice='';view=next;step=6;editing=false;dashboard();if(location.hash!=='#'+next)location.hash=next;window.scrollTo(0,0);}
+function publicLink(){const q=new URLSearchParams({nom:data.business||data.name,zones:data.zones,tarifs:data.rates,organisation:data.org,equipe:data.org==='team'?data.teamId||'':''});return 'profil-public.html?'+q.toString();}
 let openedRequest='';
-function pendingRequests(){return DemoMissions.read().filter(r=>r.profile===(data.business||data.name));}
+function personalLink(a){return 'profil-public.html?'+new URLSearchParams({nom:a.business||a.name,zones:a.zones||'',tarifs:a.rates||'',organisation:'solo',livreur:a.id}).toString();}
+function pendingRequests(){const a=currentActor();return DemoMissions.read().filter(r=>{
+ if(a&&!a.teamId)return r.livreurId===a.id;
+ const same=r.teamId&&data.teamId&&data.org==='team'?r.teamId===data.teamId:r.profile===(data.business||data.name)&&(!r.org||r.org===data.org);
+ return same&&(!a||a.teamId===data.teamId&&r.collaboratorId===a.id);
+ });}
 function requestList(){
  const requests=pendingRequests();
  if(!requests.length)return '<div class="empty"><p>Aucune demande pour le moment. Les demandes envoyées depuis votre profil professionnel apparaîtront ici.</p></div>';
  const labels={from:'Colis depuis le demandeur',to:'Récupération chez un tiers',shop:'Commande commerçant'};
  return requests.map(r=>{
   const status=r.status||'pending',team=(r.org||data.org)==='team';
-  const editable=status==='pending'||status==='ready';
+  const editable=(!currentActor()||!currentActor().teamId)&&(status==='pending'||status==='ready');
   const accept=editable&&(!team||status==='ready');
   return `<details class="empty" ${openedRequest===r.id?'open':''}><summary><strong>${esc(labels[r.type]||'Demande')}</strong> · ${esc(CycleMission.labels[status]||DemoMissions.status[status]||status)}</summary>
   <p>Demandeur · ${esc(r.requester)} · ${esc(r.phone)}</p>
@@ -68,45 +76,127 @@ function requestList(){
   <details class="empty"><summary>${team?'Assigner et proposer les conditions':'Proposer un autre prix'}</summary>
   <form data-proposal="${esc(r.id)}"><label class="field">Frais proposés (F CFA)<input name="fee" type="number" min="1" required value="${esc(r.fee)}"></label>
   <label class="field">Échéance des frais<input name="due" required value="${esc(r.due)}"></label>
-  ${team?`<label class="field">Nom du collaborateur assigné<input name="collaborator" required value="${esc(r.collaborator||'')}"></label>`:''}
+  ${team?`<label class="field">Collaborateur disponible<select name="collaborator" required><option value="">Choisir</option>${(ownerTeam()?TeamUI.options(ownerTeam()):'')}</select></label>`:''}
   <button class="primary" type="submit">Demander confirmation</button></form></details>`:''}
-  ${CycleUI.controls(r,pendingRequests().some(x=>x.id!==r.id&&x.status==='report'))}
+  ${(!team||currentActor())&&!r.transfer&&!r.needsAssignment?CycleUI.controls(r,pendingRequests().some(x=>x.id!==r.id&&x.status==='report'),!!currentActor()?.teamId):''}
+  ${TeamUI.missionControls(r,ownerTeam(),currentActor())}${TeamUI.memberMission(r,currentActor())}
+  ${(r.teamHistory||[]).map(h=>`<p>${h.kind==='transfer'?'Transfert':'Réassignation'} · ${esc(h.from)} → ${esc(h.to)} · ${esc(new Date(h.date).toLocaleString('fr-FR',{timeZone:'Africa/Porto-Novo'}))}</p>`).join('')}
   <div class="actions"><a class="btn" href="suivi-demande.html?id=${encodeURIComponent(r.id)}">Ouvrir le suivi du demandeur</a></div></details>`;
  }).join('');
 }
 function refreshMission(id){openedRequest=id;dashboard();}
 main.addEventListener('change',e=>{if(e.target.id==='ledger-period'){ledgerPeriod=e.target.value;dashboard();}});
 main.addEventListener('submit',e=>{
+ const tf=e.target.closest('[data-team-form]');if(tf){e.preventDefault();updateTeamAction(tf.dataset.teamForm,tf.dataset.id,new FormData(tf));return;}
  const cycle=e.target.closest('[data-cycle]');if(cycle){e.preventDefault();const id=cycle.dataset.id;
  const error=CycleUI.apply(id,cycle.dataset.cycle,new FormData(cycle));
  if(error){let msg=cycle.querySelector('[role=alert]');if(!msg){msg=document.createElement('p');msg.className='error';msg.setAttribute('role','alert');cycle.append(msg);}msg.textContent=error;return;}
  if(view==='ledger')dashboard();else refreshMission(id);return;}
  const form=e.target.closest('[data-proposal]');if(!form)return;
  e.preventDefault();const values=new FormData(form),id=form.dataset.proposal;
- DemoMissions.update(id,r=>{if(!['pending','ready'].includes(r.status))return;r.proposal={fee:values.get('fee'),due:values.get('due'),collaborator:values.get('collaborator')||''};r.status='awaiting';});
+ DemoMissions.update(id,r=>{if(!['pending','ready'].includes(r.status))return;const t=ownerTeam(),m=t?.members.find(x=>x.id===values.get('collaborator')&&x.active&&x.available);
+ if((r.org||data.org)==='team'&&!m)return;
+ r.proposal={fee:values.get('fee'),due:values.get('due'),collaborator:m?.name||'',collaboratorId:m?.id||''};r.status='awaiting';});
  refreshMission(id);
 });
+let teamNotice='';
+function currentActor(){return TeamDemo.actor();}
+function currentTeam(){const a=currentActor();return TeamDemo.team(a?a.teamId:data.org==='team'?data.teamId:null);}
+function ownerTeam(){return !currentActor()&&data.org==='team'?currentTeam():null;}
+function updateTeamAction(action,id,form=new FormData()){
+ const actor=currentActor(),t=currentTeam(),list=DemoMissions.read().filter(r=>r.teamId&&data.teamId?r.teamId===data.teamId:r.profile===(data.business||data.name));
+ const member=t?.members.find(m=>m.id===id&&m.active);
+ const val=k=>String(form.get(k)||'').trim();
+ teamNotice='';
+ if(action==='personalAvailability'&&actor&&!actor.teamId){TeamDemo.personal(actor.id,{available:!actor.available});dashboard();return;}
+ if(action==='personalProfile'&&actor&&!actor.teamId){TeamDemo.personal(actor.id,{business:val('business'),zones:val('zones'),rates:val('rates')});teamNotice='Profil enregistré.';dashboard();return;}
+ if(action==='ownerView'){TeamDemo.switchTo();goView('home');return;}
+ if(action==='viewMember'&&!actor&&member){TeamDemo.switchTo(id);goView('home');return;}
+ if(action==='invite'&&!actor&&t){TeamDemo.invite(t.id);teamNotice='Lien créé. Il est valable sept jours.';}
+ else if(action==='revoke'&&!actor&&t)TeamDemo.revoke(t.id,id);
+ else if(action==='availability'&&member&&(!actor||actor.id===id))TeamDemo.availability(t.id,id,!member.available);
+ else if(action==='leave'&&actor?.id===id&&t)TeamDemo.leaveRequest(t.id,id);
+ else if(['remove','removeNow'].includes(action)&&!actor&&member){
+  const active=list.filter(r=>r.collaboratorId===id&&!TeamUI.terminal(r));
+  if(action==='remove'&&(active.length||list.some(r=>r.transfer?.to===id))){teamNotice='Réassignez ou terminez les missions en cours avant de valider ce départ.';}
+  else if(action==='removeNow'&&!confirm('Retirer immédiatement ce collaborateur ? Les missions resteront à traiter.'))return;
+  else {TeamDemo.remove(t.id,id);active.forEach(r=>DemoMissions.update(r.id,x=>{x.needsAssignment=true;}));
+   list.filter(r=>r.transfer?.to===id).forEach(r=>DemoMissions.update(r.id,x=>{delete x.transfer;}));teamNotice='Départ enregistré.';}
+ }
+ else if(action==='confirmTransfer'&&actor){
+  DemoMissions.update(id,r=>{if(r.transfer?.to!==actor.id||actor.teamId!==t?.id||!t?.members.some(m=>m.id===actor.id&&m.active))return;
+   const tr=r.transfer;r.collaboratorId=actor.id;r.collaborator=actor.name;r.needsAssignment=false;
+   (r.teamHistory||=[]).push({kind:'transfer',from:tr.fromName,to:actor.name,reason:tr.reason,date:new Date().toISOString()});
+   delete r.transfer;delete r.transferReason;
+  });teamNotice='Transfert confirmé.';
+ }
+ else if(action==='reassign'&&!actor&&t){
+  const target=t.members.find(m=>m.id===val('member')&&m.active&&m.available);
+  if(!target){teamNotice='Choisissez un collaborateur disponible.';return;}
+  DemoMissions.update(id,r=>{if(TeamUI.terminal(r)||TeamUI.collected(r))return;
+   (r.teamHistory||=[]).push({kind:'reassign',from:r.collaborator,to:target.name,date:new Date().toISOString()});
+   if(r.status==='ready'){r.proposal={fee:r.fee,due:r.due,collaborator:target.name,collaboratorId:target.id};r.status='awaiting';}
+   else {r.collaboratorId=target.id;r.collaborator=target.name;}
+   r.needsAssignment=false;delete r.transferReason;delete r.blockedReason;
+  });teamNotice='Mission réassignée. Le nouveau nom est visible dans le suivi du demandeur.';
+ }
+ else if(action==='impediment'&&actor?.teamId){
+  DemoMissions.update(id,r=>{if(r.collaboratorId===actor.id&&r.status==='accepted'){r.needsAssignment=true;r.blockedReason=val('reason');}});teamNotice='Empêchement transmis au chef.';
+ }
+ else if(action==='cancelTeam'&&!actor&&t){
+  DemoMissions.update(id,r=>{if(['accepted','ready'].includes(r.status)){r.status='cancelled';r.reason=val('reason');}});teamNotice='Mission annulée.';
+ }
+ else if(action==='transferReason'&&actor){
+  DemoMissions.update(id,r=>{if(r.collaboratorId===actor.id&&TeamUI.collected(r)){r.transferReason=val('reason');}});teamNotice='Motif transmis au chef.';
+ }
+ else if(action==='transfer'&&!actor&&t){
+  const target=t.members.find(m=>m.id===val('member')&&m.active&&m.available);
+  if(!target){teamNotice='Choisissez un collaborateur disponible.';return;}
+  DemoMissions.update(id,r=>{if(!TeamUI.collected(r)||r.transfer||TeamUI.terminal(r))return;
+   const current=t.members.find(m=>m.id===r.collaboratorId),reason=r.transferReason||(!current?.active?val('reason'):'');
+   if(!reason)return;
+   r.transfer={from:r.collaboratorId,fromName:r.collaborator,to:target.id,toName:target.name,reason};
+  });teamNotice='Transfert proposé au nouveau livreur.';
+ }
+ if(view==='teamView'||view==='account'||view==='home'||view==='missions'){dashboard();if(teamNotice)window.scrollTo(0,0);}
+}
+
 let ledgerPeriod='day';
 function dashboard(){
  const totals=CycleMission.totals(pendingRequests(),'day');
- const nav=navItems.map(([id,label])=>`<button type="button" data-view="${id}" ${view===id?'aria-current="page"':''}>${label}</button>`).join('');
+ if(data.org==='team'&&!currentActor()&&!data.teamId){TeamDemo.ensure(data);saveProfile();}
+ const actor=currentActor(),team=currentTeam();
+ const items=navItems.filter(([id])=>id!=='teamView');if(data.org==='team'&&!actor)items.splice(3,0,['teamView','Équipe']);
+ if(actor)items.splice(3,1);
+ const nav=items.map(([id,label])=>`<button type="button" data-view="${id}" ${view===id?'aria-current="page"':''}>${label}</button>`).join('');
  let content='';
- if(view==='home')content=`<h1>Bonjour${data.name?', '+esc(data.name):''}</h1><p>Voici votre activité ${data.org==='team'?'d’équipe':'de livraison'}.</p>
+ if(view==='home')content=`<h1>Bonjour${(actor?.name||data.name)?', '+esc(actor?.name||data.name):''}</h1><p>Voici votre activité ${actor?'de livraison':data.org==='team'?'d’équipe':'de livraison'}.</p>
  <div class="stats"><div class="stat"><small>CA livraison du jour</small><strong>${CycleUI.money(totals.revenue)}</strong></div><div class="stat"><small>Frais à recevoir</small><strong>${CycleUI.money(totals.due)}</strong></div><div class="stat"><small>À remettre aux commerçants</small><strong>${CycleUI.money(totals.merchant)}</strong></div></div>
- <h2>Mes missions</h2>${requestList()}<div class="actions"><button data-view="profileView" class="primary">Voir mon profil public</button> <button data-view="missions">Voir les missions</button></div>
- <h2>Votre organisation</h2><p>${data.org==='team'?'Équipe':'Indépendant'} · ${esc(data.business||'Profil à compléter')}</p>`;
- if(view==='missions')content=`<h1>Mes missions</h1><p>Retrouvez les demandes et les missions de votre espace.</p>${requestList()}<div class="actions"><button class="primary" data-view="profileView">Voir mon profil public</button></div>`;
+ <h2>Mes missions</h2>${requestList()}<div class="actions">${actor?'':'<button data-view="profileView" class="primary">Voir mon profil public</button>'} <button data-view="missions">Voir les missions</button></div>
+ <h2>Votre organisation</h2><p>${actor?(team?'Collaborateur · '+esc(team.name):'Indépendant'):data.org==='team'?'Chef d’équipe · '+esc(data.business):'Indépendant'}</p>
+ ${actor?TeamUI.incomingView(actor,DemoMissions.read()):data.org==='team'?'<div class="actions"><button class="primary" data-view="teamView">Gérer mon équipe</button></div>':''}`;
+ if(view==='missions')content=`<h1>Mes missions</h1><p>Retrouvez les demandes et les missions de votre espace.</p>${requestList()}<div class="actions">${actor?'':'<button class="primary" data-view="profileView">Voir mon profil public</button>'}</div>`;
  if(view==='ledger')content=CycleUI.ledger(pendingRequests(),ledgerPeriod);
- if(view==='profileView')content=`<h1>Mon profil public</h1><p>Voici les informations professionnelles présentées à vos clients.</p><div class="empty"><h2>${esc(data.business||data.name||'Profil professionnel')}</h2><p>Zones desservies · ${esc(data.zones||'À compléter')}</p><p>Tarifs indicatifs · ${esc(data.rates||'À convenir pour chaque mission')}</p></div><div class="actions"><a class="btn primary" href="${esc(publicLink())}">Ouvrir mon profil public</a><button data-edit="3">Modifier mon profil</button></div><label class="field">Lien public à partager<input readonly value="${esc(new URL(publicLink(),location.href).href)}" aria-label="Lien public à partager"></label><p>Copiez ce lien pour partager votre profil.</p>`;
- if(view==='account')content=`<h1>Mon compte</h1><p>Gérez votre organisation et votre formule.</p><div class="empty"><h2>Organisation</h2><p>${data.org==='team'?'Chef d’équipe':'Livreur indépendant'}</p><button data-edit="2">Voir l’organisation</button></div><div class="empty"><h2>Abonnement</h2><p>Formule mensuelle ${data.org==='team'?'équipe':'indépendant'}</p><button data-edit="4">Voir la formule</button></div>`;
- main.innerHTML=`<div class="app-shell"><nav class="app-nav" aria-label="Navigation de mon espace">${nav}</nav><section class="card app-content">${content}</section></div>`;
+ if(actor&&['teamView','profileView'].includes(view)){view='home';content='<h1>Mon espace</h1><p>Retrouvez vos missions dans la navigation.</p>';}
+ if(view==='teamView')content=TeamUI.teamView(ownerTeam(),pendingRequests(),actor);
+ if(view==='profileView'&&!actor)content=`<h1>Mon profil public</h1><p>Voici les informations professionnelles présentées à vos clients.</p><div class="empty"><h2>${esc(data.business||data.name||'Profil professionnel')}</h2><p>Zones desservies · ${esc(data.zones||'À compléter')}</p><p>Tarifs indicatifs · ${esc(data.rates||'À convenir pour chaque mission')}</p></div><div class="actions"><a class="btn primary" href="${esc(publicLink())}">Ouvrir mon profil public</a><button data-edit="3">Modifier mon profil</button></div><label class="field">Lien public à partager<input readonly value="${esc(new URL(publicLink(),location.href).href)}" aria-label="Lien public à partager"></label><p>Copiez ce lien pour partager votre profil.</p>`;
+ if(view==='account'&&actor)content=TeamUI.memberView(actor,team,pendingRequests());
+ if(view==='account'&&!actor)content=`<h1>Mon compte</h1><p>Gérez votre organisation et votre formule.</p><div class="empty"><h2>Organisation</h2><p>${data.org==='team'?'Chef d’équipe':'Livreur indépendant'}</p><button data-edit="2">Voir l’organisation</button></div><div class="empty"><h2>Abonnement</h2><p>Formule mensuelle ${data.org==='team'?'équipe':'indépendant'}</p><button data-edit="4">Voir la formule</button></div>`;
+ document.getElementById('demo-switch').hidden=!actor;
+ main.innerHTML=`<div class="app-shell"><nav class="app-nav" aria-label="Navigation de mon espace">${nav}</nav><section class="card app-content">${teamNotice?'<div class="notice" role="status">'+esc(teamNotice)+'</div>':''}${content}</section></div>`;
 }
 main.addEventListener('input',e=>{if(e.target.name in data&&e.target.type!=='radio')data[e.target.name]=e.target.value;});
 main.addEventListener('click',e=>{
+ const ta=e.target.closest('[data-team-action]');if(ta){updateTeamAction(ta.dataset.teamAction,ta.dataset.id);return;}
  const cycle=e.target.closest('[data-cycle-action]');if(cycle){const id=cycle.dataset.id;
+ if(cycle.dataset.cycleAction==='collect'&&DemoMissions.get(id)?.needsAssignment)return;
  if(cycle.dataset.cycleAction==='collect'&&pendingRequests().some(x=>x.id!==id&&x.status==='report'))return;
  CycleUI.apply(id,cycle.dataset.cycleAction,new FormData());refreshMission(id);return;}
  const mission=e.target.closest('[data-mission]');if(mission){const id=mission.dataset.id;
+ if(mission.dataset.mission==='accept'&&ownerTeam()){
+  const r=DemoMissions.get(id),m=ownerTeam().members.find(x=>x.id===r?.collaboratorId&&x.active&&x.available);
+  if(!m){alert('Le collaborateur n’est plus disponible. Réassignez la mission.');return;}
+ }
  if(mission.dataset.mission==='accept'&&pendingRequests().some(x=>x.status==='report')){alert('Complétez d’abord le compte rendu de la mission précédente.');return;}
  DemoMissions.update(id,r=>{if(!['pending','ready'].includes(r.status))return;
  if(mission.dataset.mission==='decline'){r.status='declined';r.reason='Refus du livreur';}
@@ -115,11 +205,12 @@ main.addEventListener('click',e=>{
  const v=e.target.closest('[data-view]');if(v){goView(v.dataset.view);return;}
  const edit=e.target.closest('[data-edit]');if(edit){editing=true;step=Number(edit.dataset.edit);render();window.scrollTo(0,0);return;}
  const b=e.target.closest('[data-go]');if(!b)return;const value=b.dataset.go;
- if(value==='login'||value==='signup'){mode=value;step=0;pinIntro=false;}
+ if(value==='login'||value==='signup'){mode=value;step=0;pinIntro=false;if(value==='signup'){TeamDemo.switchTo();data={name:'',phone:'',org:'solo',business:'',zones:'',rates:''};}}
  else if(value==='back'){if(editing){editing=false;step=6;}else if(step===1&&pinIntro){pinIntro=false;}else{step=Math.max(0,step-1);if(step<2)pinIntro=false;}}
  render();window.scrollTo(0,0);
 });
 window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(step===6&&view!==next&&navItems.some(([id])=>id===next)){view=next;dashboard();window.scrollTo(0,0);}});
+document.getElementById('demo-switch').addEventListener('click',()=>updateTeamAction('ownerView',''));
 const params=new URLSearchParams(location.search);
 if(params.get('mode')==='login')mode='login';
 else if(navItems.some(([id])=>location.hash==='#'+id)&&readProfile()){Object.assign(data,readProfile());step=6;view=location.hash.slice(1);}

@@ -43,7 +43,7 @@ function show(){
  if(r.status==='declined')content=`<div class="detail">${esc(r.reason||'Demande refusée')}</div>`;
  root.innerHTML=`<section class="panel"><h1>Suivi de ma demande</h1><p>${esc(r.profile)} · ${esc(CycleMission.labels[r.status]||DemoMissions.status[r.status]||r.status)}</p>
  <h2>Conditions de la mission</h2><dl class="summary"><dt>Collecte</dt><dd>${esc(r.pickupAddress)}</dd><dt>Destination</dt><dd>${esc(r.deliveryAddress)}</dd><dt>Colis</dt><dd>${esc(r.count)} · ${esc(r.description)}</dd><dt>Frais</dt><dd>${esc(r.fee)} F CFA</dd><dt>Payeur</dt><dd>${esc({requester:'Demandeur',recipient:'Destinataire',merchant:'Commerçant'}[r.payer])}</dd><dt>Échéance</dt><dd>${esc(r.due)}</dd>${r.collaborator?'<dt>Collaborateur</dt><dd>'+esc(r.collaborator)+'</dd>':''}${r.collect==='yes'?'<dt>Marchandise</dt><dd>'+esc(r.goods)+' F CFA · '+esc(r.goodsDue)+'</dd>':''}</dl>
- ${content}<div class="actions">${workspace(r)?'<a class="btn" href="espace-livreur.html#missions">Revenir aux missions du livreur</a>':''}</div></section>`;
+ ${(r.teamHistory||[]).length?'<div class="detail">Livreur mis à jour · '+esc(r.collaborator)+'</div>':''}${content}<div class="actions">${workspace(r)?'<a class="btn" href="espace-livreur.html#missions">Revenir aux missions du livreur</a>':''}</div></section>`;
 }
 root.addEventListener('click',e=>{const choice=e.target.closest('[data-choice]');if(!choice)return;
  DemoMissions.update(id,r=>{
@@ -53,7 +53,7 @@ root.addEventListener('click',e=>{const choice=e.target.closest('[data-choice]')
  if(choice.dataset.choice==='goodsNo'&&r.status==='goodsApproval'){r.status='returnPending';r.failure='Montant partiel refusé par le commerçant';return;}
  if(choice.dataset.choice==='returnYes'&&r.status==='returnApproval'){r.status='returnAuthorized';return;}
  if(r.status!=='awaiting'||!r.proposal)return;
- if(choice.dataset.choice==='confirm'){Object.assign(r,{fee:r.proposal.fee,due:r.proposal.due,collaborator:r.proposal.collaborator,status:'ready'});}
+ if(choice.dataset.choice==='confirm'){Object.assign(r,{fee:r.proposal.fee,due:r.proposal.due,collaborator:r.proposal.collaborator,collaboratorId:r.proposal.collaboratorId,status:'ready'});}
  else {r.status='declined';r.reason='Proposition refusée par le demandeur';}
  delete r.proposal;
  });show();

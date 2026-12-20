@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Navette — Invitation d’équipe</title>
+<style>
+:root{--ink:#17221f;--muted:#56655d;--paper:#f7f6f1;--line:#dce1d9;--green:#24634c;--soft:#e5eee8;--gold:#c89e4e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{background:var(--ink);padding:16px 24px;color:white}.brand{font-size:1.3rem;font-weight:750;color:white;text-decoration:none}.mark{display:inline-grid;place-items:center;background:var(--gold);color:var(--ink);border-radius:9px;width:34px;height:34px;margin-right:8px}main{width:min(680px,calc(100% - 32px));margin:32px auto}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}h1{font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.2;margin:0 0 12px}p{color:var(--muted)}label{display:grid;gap:6px;margin:16px 0;font-weight:650}input{font:inherit;width:100%;min-height:46px;border:1px solid #aab8ad;border-radius:9px;padding:10px 12px}button,.btn{font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 17px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:white}.primary{background:var(--green);color:white;border-color:var(--green)}.notice{padding:14px;background:var(--soft);border-radius:10px}.error{color:#943326}footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><span class="mark">N</span>Navette</a></header>
+<main id="content"></main>
+<footer>Navette · Environnement de démonstration</footer>
+<script src="team-demo.js"></script>
+<script>
+const root=document.getElementById('content'),id=new URLSearchParams(location.search).get('id');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(){
+ const result=TeamDemo.invitation(id);
+ if(!result?.valid){root.innerHTML='<section class="panel"><h1>Invitation indisponible</h1><p>Ce lien a expiré, a été révoqué ou a déjà été utilisé. Demandez un nouveau lien au chef.</p><a class="btn" href="espace-livreur.html#teamView">Retour à l’espace équipe</a></section>';return;}
+ root.innerHTML=`<section class="panel"><h1>Rejoindre ${esc(result.team.name)}</h1><p>Indiquez les coordonnées de votre compte personnel. Un livreur ne peut appartenir qu’à une équipe à la fois.</p>
+ <form><label>Nom complet<input name="name" required autocomplete="name"></label><label>Numéro de téléphone<input name="phone" type="tel" required autocomplete="tel"></label>
+ <button class="primary">Accepter l’invitation</button><p class="error" role="alert"></p></form></section>`;
+ root.querySelector('form').addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.currentTarget),error=TeamDemo.join(id,String(f.get('name')),String(f.get('phone')));
+  if(error){root.querySelector('[role=alert]').textContent=error;return;}
+  root.innerHTML='<section class="panel"><h1>Invitation acceptée</h1><p>Votre compte est associé à l’équipe.</p><a class="btn primary" href="espace-livreur.html#home">Ouvrir mon espace</a></section>';
+ });
+}
+show();
+</script>
+</body>
+</html>
