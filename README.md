@@ -13,3 +13,7 @@ La landing ouvre `espace-livreur.html` dans le dépôt public. La source privée
 ## Profil public et demandes
 
 Depuis « Profil public », ouvrez le profil ou copiez son lien. Les trois types de demande adaptent les coordonnées et les conditions de livraison. Après vérification, la demande apparaît dans « Missions » dans le même onglet de démonstration. Les données sont conservées uniquement pendant la session du navigateur. Aucun envoi réel ni paiement n’est effectué. La source privée correspond à `docs/maquettes/profil-public.html` et `docs/maquettes/espace-livreur.html`.
+
+## Examen et acceptation
+
+Dans « Missions », ouvrez une demande pour l’accepter, la refuser ou proposer des conditions. Une modification de prix ou une affectation d’équipe passe par le suivi du demandeur. Après confirmation et acceptation par le livreur, le code de remise apparaît dans ce suivi. Les liens de suivi et les demandes fonctionnent dans le même onglet de démonstration. La transmission entre appareils et l’affectation à de vrais comptes nécessitent un backend.

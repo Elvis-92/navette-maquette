@@ -14,6 +14,7 @@
 <header><a class="brand" href="index.html"><span class="mark">N</span>Navette</a><a class="back" href="index.html">Retour à l’accueil</a></header>
 <main id="main"></main>
 <footer>Environnement de démonstration · aucune opération réelle n’est effectuée.</footer>
+<script src="missions-demo.js"></script>
 <script>
 const main=document.getElementById('main');
 const storageKey='navette-demo-profile';
@@ -42,11 +43,41 @@ function render(){
 const navItems=[['home','Accueil'],['missions','Missions'],['ledger','Registre'],['profileView','Profil public'],['account','Compte']];
 function goView(next){view=next;step=6;editing=false;if(location.hash!=='#'+next)location.hash=next;else dashboard();window.scrollTo(0,0);}
 function publicLink(){const q=new URLSearchParams({nom:data.business||data.name,zones:data.zones,tarifs:data.rates,organisation:data.org});return 'profil-public.html?'+q.toString();}
-function pendingRequests(){try{return JSON.parse(sessionStorage.getItem('navette-demo-requests')||'[]').filter(r=>r.profile===(data.business||data.name));}catch{return [];}}
-function requestList(){const requests=pendingRequests();if(!requests.length)return '<div class="empty"><p>Aucune demande pour le moment. Les demandes envoyées depuis votre profil professionnel apparaîtront ici.</p></div>';
+let openedRequest='';
+function pendingRequests(){return DemoMissions.read().filter(r=>r.profile===(data.business||data.name));}
+function requestList(){
+ const requests=pendingRequests();
+ if(!requests.length)return '<div class="empty"><p>Aucune demande pour le moment. Les demandes envoyées depuis votre profil professionnel apparaîtront ici.</p></div>';
  const labels={from:'Colis depuis le demandeur',to:'Récupération chez un tiers',shop:'Commande commerçant'};
- return requests.map(r=>`<details class="empty"><summary><strong>${esc(labels[r.type]||'Demande')}</strong> · À examiner</summary><p>Demandeur · ${esc(r.requester)} · ${esc(r.phone)}</p><p>Collecte · ${esc(r.pickupAddress)}</p><p>Destination · ${esc(r.deliveryAddress)}</p><p>Colis · ${esc(r.count)} · ${esc(r.description)}</p><p>Frais proposés · ${esc(r.fee)} F CFA · ${esc(r.due)}</p>${r.collect==='yes'?`<p>Marchandise à encaisser · ${esc(r.goods)} F CFA · ${esc(r.goodsDue)}</p>`:''}</details>`).join('');
+ return requests.map(r=>{
+  const status=r.status||'pending',team=(r.org||data.org)==='team';
+  const editable=status==='pending'||status==='ready';
+  const accept=editable&&(!team||status==='ready');
+  return `<details class="empty" ${openedRequest===r.id?'open':''}><summary><strong>${esc(labels[r.type]||'Demande')}</strong> · ${esc(DemoMissions.status[status]||status)}</summary>
+  <p>Demandeur · ${esc(r.requester)} · ${esc(r.phone)}</p>
+  <p>Collecte · ${esc(r.pickupAddress)}${r.type==='to'?' · '+esc(r.pickup)+' · '+esc(r.pickupPhone):''}</p>
+  <p>Destination · ${esc(r.deliveryAddress)}${r.type!=='to'?' · '+esc(r.recipient)+' · '+esc(r.recipientPhone):''}</p>
+  <p>Colis · ${esc(r.count)} · ${esc(r.description)}</p>${r.notes?`<p>Consignes · ${esc(r.notes)}</p>`:''}
+  <p>Frais convenus · ${esc(r.fee)} F CFA · ${esc({requester:'Demandeur',recipient:'Destinataire',merchant:'Commerçant'}[r.payer])} · ${esc(r.due)}</p>
+  ${r.collect==='yes'?`<p>Marchandise à encaisser · ${esc(r.goods)} F CFA · ${esc(r.goodsDue)}</p>`:''}
+  ${r.collaborator?`<p>Collaborateur · ${esc(r.collaborator)}</p>`:''}
+  ${status==='awaiting'&&r.proposal?`<div class="notice">Proposition envoyée au demandeur · ${esc(r.proposal.fee)} F CFA · ${esc(r.proposal.due)}${r.proposal.collaborator?' · '+esc(r.proposal.collaborator):''}</div>`:''}
+  ${editable?`<div class="actions">${accept?`<button class="primary" data-mission="accept" data-id="${esc(r.id)}">Accepter la mission</button>`:''}<button data-mission="decline" data-id="${esc(r.id)}">Refuser</button></div>
+  <details class="empty"><summary>${team?'Assigner et proposer les conditions':'Proposer un autre prix'}</summary>
+  <form data-proposal="${esc(r.id)}"><label class="field">Frais proposés (F CFA)<input name="fee" type="number" min="1" required value="${esc(r.fee)}"></label>
+  <label class="field">Échéance des frais<input name="due" required value="${esc(r.due)}"></label>
+  ${team?`<label class="field">Nom du collaborateur assigné<input name="collaborator" required value="${esc(r.collaborator||'')}"></label>`:''}
+  <button class="primary" type="submit">Demander confirmation</button></form></details>`:''}
+  <div class="actions"><a class="btn" href="suivi-demande.html?id=${encodeURIComponent(r.id)}">Ouvrir le suivi du demandeur</a></div></details>`;
+ }).join('');
 }
+function refreshMission(id){openedRequest=id;dashboard();}
+main.addEventListener('submit',e=>{
+ const form=e.target.closest('[data-proposal]');if(!form)return;
+ e.preventDefault();const values=new FormData(form),id=form.dataset.proposal;
+ DemoMissions.update(id,r=>{if(!['pending','ready'].includes(r.status))return;r.proposal={fee:values.get('fee'),due:values.get('due'),collaborator:values.get('collaborator')||''};r.status='awaiting';});
+ refreshMission(id);
+});
 function dashboard(){
  const nav=navItems.map(([id,label])=>`<button type="button" data-view="${id}" ${view===id?'aria-current="page"':''}>${label}</button>`).join('');
  let content='';
@@ -62,6 +93,11 @@ function dashboard(){
 }
 main.addEventListener('input',e=>{if(e.target.name in data&&e.target.type!=='radio')data[e.target.name]=e.target.value;});
 main.addEventListener('click',e=>{
+ const mission=e.target.closest('[data-mission]');if(mission){const id=mission.dataset.id;
+ DemoMissions.update(id,r=>{if(!['pending','ready'].includes(r.status))return;
+ if(mission.dataset.mission==='decline'){r.status='declined';r.reason='Refus du livreur';}
+ else if(mission.dataset.mission==='accept'&&((r.org||data.org)!=='team'||r.status==='ready')){r.status='accepted';r.code=String(Math.floor(100000+Math.random()*900000));r.acceptedAt=new Date().toISOString();}});
+ refreshMission(id);return;}
  const v=e.target.closest('[data-view]');if(v){goView(v.dataset.view);return;}
  const edit=e.target.closest('[data-edit]');if(edit){editing=true;step=Number(edit.dataset.edit);render();window.scrollTo(0,0);return;}
  const b=e.target.closest('[data-go]');if(!b)return;const value=b.dataset.go;
