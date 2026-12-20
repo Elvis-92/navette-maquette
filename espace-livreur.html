@@ -43,7 +43,7 @@ function render(){
  if(step===0&&mode==='login'){const saved=readProfile();if(!saved||String(saved.phone).replace(/\D/g,'')!==String(form.get('phone')).replace(/\D/g,'')){let error=main.querySelector('.login-error');if(!error){error=document.createElement('p');error.className='error login-error';error.setAttribute('role','alert');e.currentTarget.append(error);}error.textContent='Aucun espace de démonstration enregistré pour ce numéro dans cette session. Créez un espace pour continuer.';return;}Object.assign(data,saved);}for(const k of Object.keys(data))if(form.has(k))data[k]=form.get(k);if(step===1&&mode==='login'){step=6;}else if(step===1&&!pinIntro){pinIntro=true;}else if(editing){editing=false;step=6;}else if(step===4){step=6;}else{step++;}if(step===6)saveProfile();render();window.scrollTo(0,0);});
 }
 const navItems=[['home','Accueil'],['missions','Missions'],['ledger','Registre'],['profileView','Profil public'],['account','Compte']];
-function goView(next){view=next;step=6;editing=false;if(location.hash!=='#'+next)location.hash=next;else dashboard();window.scrollTo(0,0);}
+function goView(next){view=next;step=6;editing=false;dashboard();if(location.hash!=='#'+next)location.hash=next;window.scrollTo(0,0);}
 function publicLink(){const q=new URLSearchParams({nom:data.business||data.name,zones:data.zones,tarifs:data.rates,organisation:data.org});return 'profil-public.html?'+q.toString();}
 let openedRequest='';
 function pendingRequests(){return DemoMissions.read().filter(r=>r.profile===(data.business||data.name));}
@@ -119,7 +119,7 @@ main.addEventListener('click',e=>{
  else if(value==='back'){if(editing){editing=false;step=6;}else if(step===1&&pinIntro){pinIntro=false;}else{step=Math.max(0,step-1);if(step<2)pinIntro=false;}}
  render();window.scrollTo(0,0);
 });
-window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(step===6&&navItems.some(([id])=>id===next)){view=next;dashboard();window.scrollTo(0,0);}});
+window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(step===6&&view!==next&&navItems.some(([id])=>id===next)){view=next;dashboard();window.scrollTo(0,0);}});
 const params=new URLSearchParams(location.search);
 if(params.get('mode')==='login')mode='login';
 else if(navItems.some(([id])=>location.hash==='#'+id)&&readProfile()){Object.assign(data,readProfile());step=6;view=location.hash.slice(1);}
