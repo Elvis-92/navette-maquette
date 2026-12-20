@@ -14,6 +14,7 @@
 <main id="content"></main>
 <footer>Navette · Environnement de démonstration</footer>
 <script src="missions-demo.js"></script>
+<script src="cycle-mission.js"></script>
 <script>
 const root=document.getElementById('content');
 const id=new URLSearchParams(location.search).get('id');
@@ -28,14 +29,30 @@ function show(){
  if(r.status==='awaiting'&&proposal)content=`<div class="detail"><strong>Nouvelle proposition</strong><br>Frais · ${esc(proposal.fee)} F CFA<br>Échéance · ${esc(proposal.due)}${proposal.collaborator?'<br>Collaborateur · '+esc(proposal.collaborator):''}</div>
  <p>Confirmez ces conditions pour permettre au livreur d’accepter la mission.</p><div class="actions"><button class="primary" data-choice="confirm">Confirmer les conditions</button><button data-choice="decline">Refuser la proposition</button></div>`;
  if(r.status==='ready')content='<div class="detail">Conditions confirmées. Le livreur peut maintenant accepter la mission.</div>';
- if(r.status==='accepted')content=`<div class="detail"><strong>Code de remise</strong><p style="font-size:1.7rem;font-weight:750;color:var(--green);letter-spacing:.15em">${esc(r.code)}</p>Communiquez ce code au destinataire par votre canal habituel. Il le donnera au livreur lors de la remise.</div>`;
+ if(['accepted','inTransit','collectionIssue','goodsApproval','handoffReady','report','returnPending','returnApproval','returnAuthorized','completed','failed'].includes(r.status)&&r.code&&r.status!=='completed'&&r.status!=='failed')content=`<div class="detail"><strong>Code de remise</strong><p style="font-size:1.7rem;font-weight:750;color:var(--green);letter-spacing:.15em">${esc(r.code)}</p>Communiquez ce code au destinataire par votre canal habituel. Il le donnera au livreur lors de la remise.</div>`;
+ if(r.status==='inTransit')content+='<p>Le colis est en cours de livraison.</p>';
+ if(r.status==='collectionIssue')content=`<div class="detail">Problème à la collecte · ${esc(r.issue)}</div><p>Autorisez-vous la collecte dans cet état ?</p><div class="actions"><button class="primary" data-choice="issueYes">Autoriser la collecte</button><button data-choice="issueNo">Annuler la mission</button></div>`;
+ if(r.status==='goodsApproval')content=`<div class="detail">Le livreur indique un encaissement de ${esc(r.collected)} F CFA au lieu de ${esc(r.goods)} F CFA.</div><p>Le commerçant doit accepter ce montant avant la remise. Le reste demeure dû par le client.</p><div class="actions"><button class="primary" data-choice="goodsYes">Accepter le montant partiel</button><button data-choice="goodsNo">Refuser la remise</button></div>`;
+ if(r.status==='handoffReady')content='<div class="detail">Montant partiel accepté. Le livreur peut remettre le colis.</div>';
+ if(r.status==='report')content+='<p>Colis remis. Le livreur complète son compte rendu.</p>';
+ if(r.status==='returnPending')content+='<p>La remise a échoué. Les conditions de retour doivent être convenues.</p>';
+ if(r.status==='returnApproval')content=`<div class="detail">Retour proposé · ${esc(r.returnTerms)}</div><div class="actions"><button class="primary" data-choice="returnYes">Confirmer le retour</button></div>`;
+ if(r.status==='returnAuthorized')content='<div class="detail">Retour autorisé · '+esc(r.returnTerms)+'</div>';
+ if(r.status==='completed')content='<div class="detail">Mission terminée. Le compte rendu a été enregistré.</div>';
+ if(r.status==='failed'||r.status==='cancelled')content='<div class="detail">'+esc(r.failure||r.reason||'Mission interrompue')+'</div>';
  if(r.status==='declined')content=`<div class="detail">${esc(r.reason||'Demande refusée')}</div>`;
- root.innerHTML=`<section class="panel"><h1>Suivi de ma demande</h1><p>${esc(r.profile)} · ${esc(DemoMissions.status[r.status])}</p>
+ root.innerHTML=`<section class="panel"><h1>Suivi de ma demande</h1><p>${esc(r.profile)} · ${esc(CycleMission.labels[r.status]||DemoMissions.status[r.status]||r.status)}</p>
  <h2>Conditions de la mission</h2><dl class="summary"><dt>Collecte</dt><dd>${esc(r.pickupAddress)}</dd><dt>Destination</dt><dd>${esc(r.deliveryAddress)}</dd><dt>Colis</dt><dd>${esc(r.count)} · ${esc(r.description)}</dd><dt>Frais</dt><dd>${esc(r.fee)} F CFA</dd><dt>Payeur</dt><dd>${esc({requester:'Demandeur',recipient:'Destinataire',merchant:'Commerçant'}[r.payer])}</dd><dt>Échéance</dt><dd>${esc(r.due)}</dd>${r.collaborator?'<dt>Collaborateur</dt><dd>'+esc(r.collaborator)+'</dd>':''}${r.collect==='yes'?'<dt>Marchandise</dt><dd>'+esc(r.goods)+' F CFA · '+esc(r.goodsDue)+'</dd>':''}</dl>
  ${content}<div class="actions">${workspace(r)?'<a class="btn" href="espace-livreur.html#missions">Revenir aux missions du livreur</a>':''}</div></section>`;
 }
 root.addEventListener('click',e=>{const choice=e.target.closest('[data-choice]');if(!choice)return;
- DemoMissions.update(id,r=>{if(r.status!=='awaiting'||!r.proposal)return;
+ DemoMissions.update(id,r=>{
+ if(choice.dataset.choice==='issueYes'&&r.status==='collectionIssue'){r.status='accepted';r.issueResolved=true;return;}
+ if(choice.dataset.choice==='issueNo'&&r.status==='collectionIssue'){r.status='cancelled';r.reason='Collecte refusée après signalement';return;}
+ if(choice.dataset.choice==='goodsYes'&&r.status==='goodsApproval'){r.status='handoffReady';return;}
+ if(choice.dataset.choice==='goodsNo'&&r.status==='goodsApproval'){r.status='returnPending';r.failure='Montant partiel refusé par le commerçant';return;}
+ if(choice.dataset.choice==='returnYes'&&r.status==='returnApproval'){r.status='returnAuthorized';return;}
+ if(r.status!=='awaiting'||!r.proposal)return;
  if(choice.dataset.choice==='confirm'){Object.assign(r,{fee:r.proposal.fee,due:r.proposal.due,collaborator:r.proposal.collaborator,status:'ready'});}
  else {r.status='declined';r.reason='Proposition refusée par le demandeur';}
  delete r.proposal;

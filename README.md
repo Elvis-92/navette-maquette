@@ -17,3 +17,9 @@ Depuis « Profil public », ouvrez le profil ou copiez son lien. Les trois types
 ## Examen et acceptation
 
 Dans « Missions », ouvrez une demande pour l’accepter, la refuser ou proposer des conditions. Une modification de prix ou une affectation d’équipe passe par le suivi du demandeur. Après confirmation et acceptation par le livreur, le code de remise apparaît dans ce suivi. Les liens de suivi et les demandes fonctionnent dans le même onglet de démonstration. La transmission entre appareils et l’affectation à de vrais comptes nécessitent un backend.
+
+## Collecte, remise et registre
+
+Une mission acceptée permet de confirmer la collecte ou de signaler un problème au demandeur. Le livreur prépare la remise avec le code communiqué par le destinataire. Un encaissement partiel de marchandise demande l’accord du commerçant. En cas d’échec, les conditions de retour sont confirmées avant le retour. Le compte rendu indique les frais reçus et leur mode, ou les frais encore dus.
+
+Le registre calcule le chiffre d’affaires à la fin de la mission et distingue les frais, les fonds à remettre et les excédents à rendre. Les paiements et remises ultérieurs peuvent être enregistrés partiellement. Les données restent dans le même onglet de démonstration.

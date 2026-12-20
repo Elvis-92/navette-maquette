@@ -15,6 +15,8 @@
 <main id="main"></main>
 <footer>Environnement de démonstration · aucune opération réelle n’est effectuée.</footer>
 <script src="missions-demo.js"></script>
+<script src="cycle-mission.js"></script>
+<script src="interface-cycle.js"></script>
 <script>
 const main=document.getElementById('main');
 const storageKey='navette-demo-profile';
@@ -53,7 +55,7 @@ function requestList(){
   const status=r.status||'pending',team=(r.org||data.org)==='team';
   const editable=status==='pending'||status==='ready';
   const accept=editable&&(!team||status==='ready');
-  return `<details class="empty" ${openedRequest===r.id?'open':''}><summary><strong>${esc(labels[r.type]||'Demande')}</strong> · ${esc(DemoMissions.status[status]||status)}</summary>
+  return `<details class="empty" ${openedRequest===r.id?'open':''}><summary><strong>${esc(labels[r.type]||'Demande')}</strong> · ${esc(CycleMission.labels[status]||DemoMissions.status[status]||status)}</summary>
   <p>Demandeur · ${esc(r.requester)} · ${esc(r.phone)}</p>
   <p>Collecte · ${esc(r.pickupAddress)}${r.type==='to'?' · '+esc(r.pickup)+' · '+esc(r.pickupPhone):''}</p>
   <p>Destination · ${esc(r.deliveryAddress)}${r.type!=='to'?' · '+esc(r.recipient)+' · '+esc(r.recipientPhone):''}</p>
@@ -68,32 +70,44 @@ function requestList(){
   <label class="field">Échéance des frais<input name="due" required value="${esc(r.due)}"></label>
   ${team?`<label class="field">Nom du collaborateur assigné<input name="collaborator" required value="${esc(r.collaborator||'')}"></label>`:''}
   <button class="primary" type="submit">Demander confirmation</button></form></details>`:''}
+  ${CycleUI.controls(r,pendingRequests().some(x=>x.id!==r.id&&x.status==='report'))}
   <div class="actions"><a class="btn" href="suivi-demande.html?id=${encodeURIComponent(r.id)}">Ouvrir le suivi du demandeur</a></div></details>`;
  }).join('');
 }
 function refreshMission(id){openedRequest=id;dashboard();}
+main.addEventListener('change',e=>{if(e.target.id==='ledger-period'){ledgerPeriod=e.target.value;dashboard();}});
 main.addEventListener('submit',e=>{
+ const cycle=e.target.closest('[data-cycle]');if(cycle){e.preventDefault();const id=cycle.dataset.id;
+ const error=CycleUI.apply(id,cycle.dataset.cycle,new FormData(cycle));
+ if(error){let msg=cycle.querySelector('[role=alert]');if(!msg){msg=document.createElement('p');msg.className='error';msg.setAttribute('role','alert');cycle.append(msg);}msg.textContent=error;return;}
+ if(view==='ledger')dashboard();else refreshMission(id);return;}
  const form=e.target.closest('[data-proposal]');if(!form)return;
  e.preventDefault();const values=new FormData(form),id=form.dataset.proposal;
  DemoMissions.update(id,r=>{if(!['pending','ready'].includes(r.status))return;r.proposal={fee:values.get('fee'),due:values.get('due'),collaborator:values.get('collaborator')||''};r.status='awaiting';});
  refreshMission(id);
 });
+let ledgerPeriod='day';
 function dashboard(){
+ const totals=CycleMission.totals(pendingRequests(),'day');
  const nav=navItems.map(([id,label])=>`<button type="button" data-view="${id}" ${view===id?'aria-current="page"':''}>${label}</button>`).join('');
  let content='';
  if(view==='home')content=`<h1>Bonjour${data.name?', '+esc(data.name):''}</h1><p>Voici votre activité ${data.org==='team'?'d’équipe':'de livraison'}.</p>
- <div class="stats"><div class="stat"><small>CA livraison du jour</small><strong>0 F CFA</strong></div><div class="stat"><small>Frais à recevoir</small><strong>0 F CFA</strong></div><div class="stat"><small>À remettre aux commerçants</small><strong>0 F CFA</strong></div></div>
+ <div class="stats"><div class="stat"><small>CA livraison du jour</small><strong>${CycleUI.money(totals.revenue)}</strong></div><div class="stat"><small>Frais à recevoir</small><strong>${CycleUI.money(totals.due)}</strong></div><div class="stat"><small>À remettre aux commerçants</small><strong>${CycleUI.money(totals.merchant)}</strong></div></div>
  <h2>Mes missions</h2>${requestList()}<div class="actions"><button data-view="profileView" class="primary">Voir mon profil public</button> <button data-view="missions">Voir les missions</button></div>
  <h2>Votre organisation</h2><p>${data.org==='team'?'Équipe':'Indépendant'} · ${esc(data.business||'Profil à compléter')}</p>`;
  if(view==='missions')content=`<h1>Mes missions</h1><p>Retrouvez les demandes et les missions de votre espace.</p>${requestList()}<div class="actions"><button class="primary" data-view="profileView">Voir mon profil public</button></div>`;
- if(view==='ledger')content=`<h1>Mon registre</h1><p>Suivez vos frais de livraison et les fonds à remettre aux commerçants.</p><div class="stats"><div class="stat"><small>CA livraison</small><strong>0 F CFA</strong></div><div class="stat"><small>Frais à recevoir</small><strong>0 F CFA</strong></div><div class="stat"><small>À remettre</small><strong>0 F CFA</strong></div></div><div class="empty"><p>Aucune écriture pour le moment.</p></div>`;
+ if(view==='ledger')content=CycleUI.ledger(pendingRequests(),ledgerPeriod);
  if(view==='profileView')content=`<h1>Mon profil public</h1><p>Voici les informations professionnelles présentées à vos clients.</p><div class="empty"><h2>${esc(data.business||data.name||'Profil professionnel')}</h2><p>Zones desservies · ${esc(data.zones||'À compléter')}</p><p>Tarifs indicatifs · ${esc(data.rates||'À convenir pour chaque mission')}</p></div><div class="actions"><a class="btn primary" href="${esc(publicLink())}">Ouvrir mon profil public</a><button data-edit="3">Modifier mon profil</button></div><label class="field">Lien public à partager<input readonly value="${esc(new URL(publicLink(),location.href).href)}" aria-label="Lien public à partager"></label><p>Copiez ce lien pour partager votre profil.</p>`;
  if(view==='account')content=`<h1>Mon compte</h1><p>Gérez votre organisation et votre formule.</p><div class="empty"><h2>Organisation</h2><p>${data.org==='team'?'Chef d’équipe':'Livreur indépendant'}</p><button data-edit="2">Voir l’organisation</button></div><div class="empty"><h2>Abonnement</h2><p>Formule mensuelle ${data.org==='team'?'équipe':'indépendant'}</p><button data-edit="4">Voir la formule</button></div>`;
  main.innerHTML=`<div class="app-shell"><nav class="app-nav" aria-label="Navigation de mon espace">${nav}</nav><section class="card app-content">${content}</section></div>`;
 }
 main.addEventListener('input',e=>{if(e.target.name in data&&e.target.type!=='radio')data[e.target.name]=e.target.value;});
 main.addEventListener('click',e=>{
+ const cycle=e.target.closest('[data-cycle-action]');if(cycle){const id=cycle.dataset.id;
+ if(cycle.dataset.cycleAction==='collect'&&pendingRequests().some(x=>x.id!==id&&x.status==='report'))return;
+ CycleUI.apply(id,cycle.dataset.cycleAction,new FormData());refreshMission(id);return;}
  const mission=e.target.closest('[data-mission]');if(mission){const id=mission.dataset.id;
+ if(mission.dataset.mission==='accept'&&pendingRequests().some(x=>x.status==='report')){alert('Complétez d’abord le compte rendu de la mission précédente.');return;}
  DemoMissions.update(id,r=>{if(!['pending','ready'].includes(r.status))return;
  if(mission.dataset.mission==='decline'){r.status='declined';r.reason='Refus du livreur';}
  else if(mission.dataset.mission==='accept'&&((r.org||data.org)!=='team'||r.status==='ready')){r.status='accepted';r.code=String(Math.floor(100000+Math.random()*900000));r.acceptedAt=new Date().toISOString();}});
