@@ -29,3 +29,9 @@ Le registre calcule le chiffre d’affaires à la fin de la mission et distingue
 Depuis l’espace chef, ouvrez « Équipe » pour créer une invitation valable sept jours, gérer les disponibilités et les départs. Ouvrez l’invitation dans le même onglet pour rejoindre l’équipe avec un compte de démonstration. Le bouton de changement de point de vue au bas de la page permet de retrouver le chef pendant la simulation.
 
 Les missions sont assignées aux collaborateurs disponibles. Avant collecte, le chef peut réassigner. Après collecte, le motif est indiqué par le livreur actuel et le nouveau confirme le transfert. Un retrait immédiat laisse les missions à traiter par le chef. Les comptes, invitations et données restent dans l’onglet de démonstration.
+
+## Abonnements
+
+La maquette simule les paiements des abonnements de 30 jours. La formule indépendante coûte 5 000 F CFA et la formule équipe 10 000 F CFA pour cinq personnes, chef compris. Chaque place supplémentaire coûte 1 000 F CFA pour 30 jours et est calculée au prorata en cours de période.
+
+Les frais du prestataire affichés au paiement sont illustratifs. Aucun paiement réel n’est effectué. Le compte présente les échéances, crédits, renouvellements et références de démonstration. Une expiration bloque l’acceptation de nouvelles missions et permet de terminer celles déjà engagées.

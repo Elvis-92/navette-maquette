@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Navette — Abonnement</title>
+<style>
+:root{--ink:#17221f;--muted:#56655d;--paper:#f7f6f1;--line:#dce1d9;--green:#24634c;--soft:#e5eee8;--gold:#c89e4e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{background:var(--ink);color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.3rem;font-weight:750;color:white;text-decoration:none}.mark{display:inline-grid;place-items:center;background:var(--gold);color:var(--ink);border-radius:9px;width:34px;height:34px;margin-right:8px}.back{color:#e5eee8;font-size:.9rem}main{width:min(850px,calc(100% - 32px));margin:32px auto 56px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 12px}h2{font-size:1.35rem;margin:24px 0 10px}p{color:var(--muted);margin:8px 0 16px}button,.btn{font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 17px;border-radius:10px;text-decoration:none;border:1px solid var(--line);background:white;color:var(--ink)}.primary{background:var(--green);color:white;border-color:var(--green)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.detail{padding:15px;background:var(--soft);border-radius:10px;margin:16px 0;color:var(--green)}.choice{display:block;border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;cursor:pointer}.choice:has(input:checked){border-color:var(--green);background:var(--soft)}.choice input{margin-right:8px;accent-color:var(--green)}.choice small{display:block;margin:4px 0 0 25px;color:var(--muted)}.field{display:grid;gap:6px;margin:15px 0;font-weight:650;font-size:.94rem}input:not([type=radio]),select,textarea{font:inherit;width:100%;min-height:46px;border:1px solid #aab8ad;border-radius:9px;padding:10px 12px;background:white;color:var(--ink)}textarea{resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.progress{color:var(--muted);font-size:.9rem;margin:0 0 14px}.summary{display:grid;grid-template-columns:minmax(105px,1fr) 2fr;gap:9px 14px;overflow-wrap:anywhere}.summary dt{font-weight:650}.summary dd{margin:0;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}@media(max-width:560px){main{margin-top:18px}.pair{grid-template-columns:1fr;gap:0}.summary{grid-template-columns:1fr;gap:3px}.summary dd{margin-bottom:10px}header{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><span class="mark">N</span>Navette</a><a class="back" href="espace-livreur.html#account">Mon compte</a></header>
+<main id="content"></main>
+<footer>Navette · Environnement de démonstration · aucun paiement réel</footer>
+<script src="team-demo.js"></script><script src="missions-demo.js"></script><script src="abonnements-demo.js"></script><script src="contexte-abonnement.js"></script>
+<script>
+const root=document.getElementById('content'),params=new URLSearchParams(location.search);
+const c=BillingContext.current(),mode=params.get('mode')||'renew';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('fr-FR').format(n)+' F CFA';
+const date=n=>new Date(n).toLocaleString('fr-FR',{timeZone:'Africa/Porto-Novo',dateStyle:'medium',timeStyle:'short'});
+let seats=5,method='Mobile Money',plan=params.get('plan')==='team'?'team':'solo',outcome='confirmed',message='';
+const b=()=>BillingDemo.get(c.phone);
+const team=()=>TeamDemo.team(c.profile?.teamId);
+const minimum=()=>Math.max(5,1+(team()?.members.filter(m=>m.active).length||0));
+const unresolved=()=>DemoMissions.read().some(r=>r.teamId===c.profile?.teamId&&['ready','accepted','inTransit','collectionIssue','goodsApproval','handoffReady','report','returnPending','returnApproval','returnAuthorized'].includes(r.status));
+const canDowngrade=()=>!team()?.members.some(m=>m.active)&&!unresolved();
+function getQuote(){
+ const sub=b();
+ return mode==='initial'?BillingDemo.initialQuote(sub,plan,seats,method):BillingDemo.quote(sub,mode,seats,method);
+}
+function summary(q){return `<div class="detail"><strong>Récapitulatif avant paiement</strong><p>Prix ${mode==='add'?'des places au prorata':'de la formule'} · ${money(q.base)}</p>
+ ${q.applied?'<p>Crédit utilisé · − '+money(q.applied)+'</p>':''}${q.credit>q.applied?'<p>Crédit restant · '+money(q.credit-q.applied)+'</p>':''}
+ <p>Frais du prestataire · ${money(q.fees)}</p><strong>Total à payer · ${money(q.total)}</strong><p>Frais illustratifs pour cette démonstration.</p></div>`;}
+function validMode(){
+ const sub=b();
+ if(mode==='initial')return !sub.plan;
+ if(mode==='renew')return !!sub.plan;
+ if(mode==='upgrade')return BillingDemo.active(sub)&&sub.plan==='solo';
+ if(mode==='add')return BillingDemo.active(sub)&&sub.plan==='team'&&!sub.nextPlan;
+ if(mode==='downgrade')return BillingDemo.active(sub)&&sub.plan==='team';
+ return false;
+}
+function show(){
+ if(!c.phone||!c.manage){root.innerHTML='<section class="panel"><h1>Abonnement</h1><p>Le chef gère l’abonnement de l’équipe.</p><a class="btn" href="espace-livreur.html#account">Retour au compte</a></section>';return;}
+ const sub=b(),pending=sub.payments.find(p=>p.status==='pending');
+ if(pending){root.innerHTML=`<section class="panel"><h1>Confirmation en cours</h1><p>Référence · ${esc(pending.reference)} · ${money(pending.quote.total)}</p>
+ <p>Vérifiez le statut avant de lancer un nouveau paiement.</p><div class="actions"><button class="primary" data-resolve="confirmed">Simuler la confirmation</button><button data-resolve="failed">Simuler l’échec</button></div></section>`;return;}
+ if(message){root.innerHTML=`<section class="panel"><h1>${esc(message)}</h1><p>Consultez votre compte pour retrouver le statut et l’échéance.</p><a class="btn primary" href="espace-livreur.html#account">Accéder à mon espace</a></section>`;return;}
+ if(!validMode()){root.innerHTML=`<section class="panel"><h1>Opération indisponible</h1><p>Consultez votre abonnement pour connaître les actions disponibles.</p><a class="btn" href="espace-livreur.html#account">Retour au compte</a></section>`;return;}
+ if(mode==='downgrade'){
+  if(sub.nextPlan){root.innerHTML=`<section class="panel"><h1>Changement prévu</h1><p>Passage en indépendant le ${date(sub.nextPlan.at)}.</p><div class="actions"><button data-cancel-schedule>Annuler le changement prévu</button><a class="btn" href="espace-livreur.html#account">Retour au compte</a></div></section>`;return;}
+  root.innerHTML=`<section class="panel"><h1>Redevenir indépendant</h1><p>La formule indépendante commencera à l’échéance actuelle, le ${date(sub.expires)}. Un renouvellement sera nécessaire.</p>
+  ${!canDowngrade()?'<div class="detail">Réglez les départs et les missions en cours avant le changement.</div>':'<button class="primary" data-schedule>Prévoir le changement</button>'}<div class="actions"><a class="btn" href="espace-livreur.html#account">Retour au compte</a></div></section>`;return;
+ }
+
+ const q=getQuote(),isTeam=(mode==='initial'?plan:mode==='upgrade'?'team':mode==='add'?'team':sub.nextPlan?.plan||sub.plan)==='team';
+ const min=mode==='add'?Math.max(minimum(),BillingDemo.seatsAt(sub)+1):minimum();
+ root.innerHTML=`<section class="panel"><h1>${{initial:'Souscrire à un abonnement',renew:'Renouveler mon abonnement',upgrade:'Passer en formule équipe',add:'Ajouter des places'}[mode]}</h1>
+ <p>Une période dure 30 jours. Le paiement est simulé dans cette maquette.</p>
+ <form><label class="field">Formule${mode==='initial'?`<select name="plan"><option value="solo" ${plan==='solo'?'selected':''}>Indépendant</option><option value="team" ${plan==='team'?'selected':''}>Équipe</option></select>`:`<span>${isTeam?'Équipe':'Indépendant'}</span>`}</label>
+ ${isTeam?`<label class="field">Nombre total de personnes, chef compris<input name="seats" type="number" min="${min}" step="1" required value="${seats}"></label>`:''}
+ <label class="field">Moyen de paiement<select name="method"><option ${method==='Mobile Money'?'selected':''}>Mobile Money</option><option ${method==='Autre moyen'?'selected':''}>Autre moyen</option></select></label>
+ <div id="quote-summary">${summary(q)}</div>
+ <details><summary>Résultat de paiement simulé</summary><label class="field">Résultat<select name="outcome">
+ ${[['confirmed','Confirmé'],['pending','En attente'],['failed','Échoué']].map(([v,l])=>`<option value="${v}" ${outcome===v?'selected':''}>${l}</option>`).join('')}</select></label></details>
+ <div class="actions"><a class="btn" href="espace-livreur.html#account">Retour</a><button class="primary" type="submit">${q.total?'Confirmer le paiement de démonstration':'Activer avec le crédit'}</button></div></form></section>`;
+ const form=root.querySelector('form');
+ function refreshQuote(){root.querySelector('#quote-summary').innerHTML=summary(getQuote());}
+ form.addEventListener('input',e=>{
+  if(e.target.name==='seats'&&e.target.validity.valid){seats=Number(e.target.value);refreshQuote();}
+ });
+ form.addEventListener('change',e=>{
+  if(e.target.name==='plan'){plan=e.target.value;seats=5;show();return;}
+  if(e.target.name==='seats'){seats=Math.max(min,Math.floor(Number(e.target.value)||min));e.target.value=seats;}
+  else if(e.target.name==='method')method=e.target.value;
+  else if(e.target.name==='outcome')outcome=e.target.value;
+  refreshQuote();
+ });
+ form.addEventListener('submit',e=>{e.preventDefault();
+  if(isTeam&&seats<min)return;
+  const quote=getQuote(),result=BillingDemo.start(c.phone,quote,quote.total?outcome:'confirmed');
+  if(result){message=result;show();return;}
+  if(quote.total===0||outcome==='confirmed'){if(quote.plan==='team'&&c.actor&&!c.actor.teamId)BillingContext.promoteActor();message='Abonnement confirmé';}
+  else if(outcome==='failed')message='Paiement échoué';
+  show();
+ });
+}
+root.addEventListener('click',e=>{
+ const resolve=e.target.closest('[data-resolve]');if(resolve){const pending=b().payments.find(p=>p.status==='pending');if(!pending)return;
+ BillingDemo.resolve(c.phone,pending.reference,resolve.dataset.resolve);
+ if(resolve.dataset.resolve==='confirmed'&&pending.quote.plan==='team'&&c.actor&&!c.actor.teamId)BillingContext.promoteActor();
+ message=resolve.dataset.resolve==='confirmed'?'Abonnement confirmé':'Paiement échoué';show();}
+ if(e.target.closest('[data-schedule]')){if(canDowngrade()){BillingDemo.scheduleSolo(c.phone);message='Changement prévu';show();}}
+ if(e.target.closest('[data-cancel-schedule]')){BillingDemo.cancelSchedule(c.phone);message='Changement annulé';show();}
+});
+if(mode==='add')seats=BillingDemo.seatsAt(b())+1;
+else if(mode==='renew'&&b().plan==='team')seats=Math.max(minimum(),BillingDemo.seatsAt(b()));
+else seats=minimum();
+show();
+</script>
+</body>
+</html>

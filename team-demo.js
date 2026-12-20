@@ -24,6 +24,12 @@ const TeamDemo=(()=>{
  function join(id,name,p){
   const s=read(),t=s.teams.find(x=>x.invites.some(i=>i.id===id)),i=t?.invites.find(x=>x.id===id);
   if(!i||i.state!=='open'||i.expires<=Date.now())return 'Ce lien a expiré ou a déjà été utilisé.';
+  if(typeof BillingDemo!=='undefined'){
+   const sub=BillingDemo.get(t.ownerPhone),limit=BillingDemo.seatsAt(sub);
+   if(sub.plan!=='team')return 'Le chef doit activer la formule équipe avant une invitation.';
+   if(sub.nextPlan)return 'Le passage en indépendant est prévu. Le chef doit annuler ce changement avant une nouvelle invitation.';
+   if(1+t.members.filter(m=>m.active).length>=limit)return 'Toutes les places sont occupées. Le chef doit ajouter une place.';
+  }
   const number=phone(p);if(!number||!name.trim())return 'Renseignez votre nom et votre téléphone.';
   let a=s.accounts.find(x=>x.phone===number);
   if(s.teams.some(x=>x.ownerPhone===number)||a?.teamId)return 'Ce livreur appartient déjà à une équipe. Il doit la quitter avant de rejoindre celle-ci.';

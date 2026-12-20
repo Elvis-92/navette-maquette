@@ -8,7 +8,7 @@
 <style>
 :root{--ink:#17221f;--muted:#56655d;--paper:#f7f6f1;--line:#dce1d9;--green:#24634c;--gold:#c89e4e;--soft:#e5eee8;--display:'Archivo',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}a{color:var(--green)}header{background:var(--ink);color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{color:white;text-decoration:none;font:700 1.3rem var(--display)}.mark{display:inline-grid;place-items:center;background:var(--gold);color:var(--ink);border-radius:9px;width:34px;height:34px;margin-right:8px}.back{color:#dce5df;font-size:.9rem}main{width:min(960px,calc(100% - 32px));margin:36px auto 60px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}.rail{padding:16px 0}.rail h2{font:700 1.2rem var(--display);margin:0 0 18px}.rail ol{padding:0;margin:0;list-style:none}.rail li{display:flex;align-items:center;gap:10px;padding:11px 0;color:var(--muted);font-size:.9rem}.rail li b{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;font-size:.8rem}.rail li[aria-current=step]{color:var(--green);font-weight:700}.rail li[aria-current=step] b,.rail li.done b{background:var(--green);color:white;border-color:var(--green)}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}h1,h2,h3{font-family:var(--display);line-height:1.16;letter-spacing:-.025em}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 10px}h2{font-size:1.3rem}.muted,p{color:var(--muted)}label.field{display:grid;gap:6px;margin:18px 0;font-weight:650;font-size:.93rem}input,select,button{font:inherit}input,select{width:100%;min-height:46px;border:1px solid #b9c5bb;border-radius:9px;padding:10px 12px;background:white;color:var(--ink)}button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 17px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:white;color:var(--ink)}.primary{background:var(--green);color:white;border-color:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.choice{display:block;padding:16px;border:1px solid var(--line);border-radius:12px;margin:12px 0;cursor:pointer}.choice input{width:auto;min-height:0;margin-right:8px}.choice span{display:block;margin:5px 0 0 24px;color:var(--muted);font-size:.9rem}.notice{padding:14px;background:var(--soft);border-radius:10px;color:var(--green);margin:16px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{padding:14px;border:1px solid var(--line);border-radius:10px}.stat strong{display:block;font-size:1.3rem}.stat small{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.75rem;padding:20px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.error{color:#943326}.pin-preview{font-size:1.6rem;letter-spacing:.45em;color:var(--green)}@media(max-width:650px){.layout{grid-template-columns:1fr;gap:8px}.rail{padding:0}.rail h2{font-size:1rem;margin:0 0 8px}.rail ol{display:flex;gap:7px;flex-wrap:wrap}.rail li{padding:0;font-size:.78rem}.rail li b{width:23px;height:23px}.stats{grid-template-columns:1fr}main{margin-top:20px}}
 .app-shell{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:start}.app-nav{display:grid;gap:6px}.app-nav button{justify-content:flex-start;background:transparent;border-color:transparent}.app-nav button[aria-current=page]{background:var(--soft);color:var(--green);border-color:var(--line)}.app-content h2{margin-top:26px}.empty{border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}.empty h2{margin-top:0}.empty p:first-child{margin-top:0}.empty button{margin:4px 4px 0 0}.app-content .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{overflow-wrap:anywhere}.app-content{min-width:0}@media(max-width:750px){.app-shell{grid-template-columns:1fr;gap:12px}.app-nav{display:flex;overflow-x:auto;gap:3px}.app-nav button{white-space:nowrap;padding:8px 12px;min-height:42px}.app-content .stats{grid-template-columns:1fr}}
-[hidden]{display:none!important}#demo-switch{min-height:32px;padding:4px 10px;font-size:.8rem;margin:8px}</style>
+.notice.urgent{background:#fff0d6;color:#714500}[hidden]{display:none!important}#demo-switch{min-height:32px;padding:4px 10px;font-size:.8rem;margin:8px}</style>
 </head>
 <body>
 <header><a class="brand" href="index.html"><span class="mark">N</span>Navette</a><a class="back" href="index.html">Retour à l’accueil</a></header>
@@ -19,6 +19,9 @@
 <script src="interface-cycle.js"></script>
 <script src="team-demo.js"></script>
 <script src="interface-equipe.js"></script>
+<script src="abonnements-demo.js"></script>
+<script src="contexte-abonnement.js"></script>
+<script src="interface-abonnement.js"></script>
 <script>
 const main=document.getElementById('main');
 const storageKey='navette-demo-profile';
@@ -37,13 +40,13 @@ function render(){
  if(step===1){title=pinIntro?'Votre PIN à six chiffres':'Vérifiez votre téléphone';intro=pinIntro?'Le PIN permet de retrouver votre espace lors des prochaines visites.':'Le numéro sert à retrouver votre espace livreur.';body=pinIntro?`<div class="notice"><div class="pin-preview" aria-hidden="true">● ● ● ● ● ●</div>Le parcours réel prévoit la création d’un PIN personnel. Aucun PIN n’est demandé ou enregistré dans cette maquette.</div>`:`<div class="notice">Numéro indiqué · ${esc(data.phone)}</div><p>Le parcours réel prévoit un code reçu par SMS pour vérifier le numéro. Aucun SMS n’est envoyé dans cette maquette.</p>`;button=action('Continuer la démonstration');}
  if(step===2){title='Comment travaillez-vous ?';intro='Ce choix détermine votre espace et votre formule mensuelle.';body=`<label class="choice"><input type="radio" name="org" value="solo" ${data.org==='solo'?'checked':''}> Je travaille seul<span>Un espace personnel pour vos missions et votre registre.</span></label><label class="choice"><input type="radio" name="org" value="team" ${data.org==='team'?'checked':''}> Je travaille en équipe<span>Créez une équipe et assignez les missions à vos collaborateurs.</span></label>`;button=action('Continuer');}
  if(step===3){title='Configurez votre profil';intro='Ces informations seront visibles sur votre page professionnelle.';body=field('Nom professionnel','business','Ex. Kossi Livraison')+field('Zones desservies','zones','Ex. Cotonou, Calavi')+field('Tarifs indicatifs (facultatif)','rates','Ex. Même quartier : 500 F CFA','text',false);button=action('Continuer');}
- if(step===4){title='Votre formule mensuelle';intro='Vérifiez la formule correspondant à votre organisation.';body=`<div class="notice"><strong>Formule ${data.org==='team'?'équipe':'indépendant'}</strong><br>${data.org==='team'?'Un abonnement pour toute l’équipe, réglé par le chef.':'Un abonnement mensuel pour votre espace.'}</div><p>Le tarif reste à définir. Aucun paiement réel ne sera effectué dans cette maquette.</p>`;button=action('Accéder à mon espace');}
+ if(step===4){title='Votre formule de 30 jours';intro='Vérifiez la formule correspondant à votre organisation.';body=`<div class="notice"><strong>Formule ${data.org==='team'?'équipe':'indépendant'}</strong><br>${data.org==='team'?'Un abonnement pour toute l’équipe, réglé par le chef.':'Un abonnement de 30 jours pour votre espace.'}</div><p>La formule indépendante coûte 5 000 F CFA. La formule équipe coûte 10 000 F CFA pour cinq personnes, chef compris. Le paiement sera simulé à l’étape suivante.</p>`;button=action('Choisir cette formule');}
  if(editing){title=step===2?'Mon organisation':step===3?'Modifier mon profil':'Mon abonnement';button=action('Enregistrer et revenir');}
  const rail=editing?'':`<aside class="rail"><h2>Votre espace</h2><ol>${steps.map((s,i)=>`<li ${i===step?'aria-current="step"':i<step?'class="done"':''}><b>${i+1}</b>${s}</li>`).join('')}</ol></aside>`;
  main.innerHTML=`<div class="layout">${rail}<section class="card"><h1>${title}</h1><p>${intro}</p><form>${body}<div class="actions">${step>0?'<button type="button" data-go="back">Retour</button>':''}${button}</div></form></section></div>`;
  main.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.currentTarget);
  if(step===2&&editing&&form.get('org')==='solo'&&ownerTeam()?.members.some(m=>m.active)){alert('Faites partir les collaborateurs avant de fermer l’équipe.');return;}
- if(step===0&&mode==='login'){const member=TeamDemo.accountByPhone(form.get('phone'));if(member&&readProfile()){Object.assign(data,readProfile());TeamDemo.switchTo(member.id);step=6;render();return;}const saved=readProfile();if(!saved||String(saved.phone).replace(/\D/g,'')!==String(form.get('phone')).replace(/\D/g,'')){let error=main.querySelector('.login-error');if(!error){error=document.createElement('p');error.className='error login-error';error.setAttribute('role','alert');e.currentTarget.append(error);}error.textContent='Aucun espace de démonstration enregistré pour ce numéro dans cette session. Créez un espace pour continuer.';return;}Object.assign(data,saved);TeamDemo.switchTo();}for(const k of Object.keys(data))if(form.has(k))data[k]=form.get(k);if(step===1&&mode==='login'){step=6;}else if(step===1&&!pinIntro){pinIntro=true;}else if(editing){editing=false;step=6;}else if(step===4){step=6;}else{step++;}if(step===6)saveProfile();render();window.scrollTo(0,0);});
+ if(step===0&&mode==='login'){const member=TeamDemo.accountByPhone(form.get('phone'));if(member&&readProfile()){Object.assign(data,readProfile());TeamDemo.switchTo(member.id);step=6;render();return;}const saved=readProfile();if(!saved||String(saved.phone).replace(/\D/g,'')!==String(form.get('phone')).replace(/\D/g,'')){let error=main.querySelector('.login-error');if(!error){error=document.createElement('p');error.className='error login-error';error.setAttribute('role','alert');e.currentTarget.append(error);}error.textContent='Aucun espace de démonstration enregistré pour ce numéro dans cette session. Créez un espace pour continuer.';return;}Object.assign(data,saved);TeamDemo.switchTo();}for(const k of Object.keys(data))if(form.has(k))data[k]=form.get(k);if(step===1&&mode==='login'){step=6;}else if(step===1&&!pinIntro){pinIntro=true;}else if(editing){editing=false;step=6;}else if(step===4){saveProfile();location.href='abonnement.html?mode=initial&plan='+data.org;return;}else{step++;}if(step===6)saveProfile();render();window.scrollTo(0,0);});
 }
 const navItems=[['home','Accueil'],['missions','Missions'],['ledger','Registre'],['profileView','Profil public'],['account','Compte'],['teamView','Équipe']];
 function goView(next){teamNotice='';view=next;step=6;editing=false;dashboard();if(location.hash!=='#'+next)location.hash=next;window.scrollTo(0,0);}
@@ -52,7 +55,9 @@ let openedRequest='';
 function personalLink(a){return 'profil-public.html?'+new URLSearchParams({nom:a.business||a.name,zones:a.zones||'',tarifs:a.rates||'',organisation:'solo',livreur:a.id}).toString();}
 function pendingRequests(){const a=currentActor();return DemoMissions.read().filter(r=>{
  if(a&&!a.teamId)return r.livreurId===a.id;
- const same=r.teamId&&data.teamId&&data.org==='team'?r.teamId===data.teamId:r.profile===(data.business||data.name)&&(!r.org||r.org===data.org);
+ const oldTeam=r.teamId&&r.teamId===data.historyTeamId&&['completed','failed','cancelled','declined'].includes(r.status);
+ const oldSolo=!a&&r.org==='solo'&&!r.livreurId&&r.profile===(data.business||data.name)&&!['pending','awaiting','ready','declined'].includes(r.status);
+ const same=oldTeam||oldSolo||(r.teamId&&data.teamId&&data.org==='team'?r.teamId===data.teamId:r.profile===(data.business||data.name)&&(!r.org||r.org===data.org));
  return same&&(!a||a.teamId===data.teamId&&r.collaboratorId===a.id);
  });}
 function requestList(){
@@ -72,7 +77,7 @@ function requestList(){
   ${r.collect==='yes'?`<p>Marchandise à encaisser · ${esc(r.goods)} F CFA · ${esc(r.goodsDue)}</p>`:''}
   ${r.collaborator?`<p>Collaborateur · ${esc(r.collaborator)}</p>`:''}
   ${status==='awaiting'&&r.proposal?`<div class="notice">Proposition envoyée au demandeur · ${esc(r.proposal.fee)} F CFA · ${esc(r.proposal.due)}${r.proposal.collaborator?' · '+esc(r.proposal.collaborator):''}</div>`:''}
-  ${editable?`<div class="actions">${accept?`<button class="primary" data-mission="accept" data-id="${esc(r.id)}">Accepter la mission</button>`:''}<button data-mission="decline" data-id="${esc(r.id)}">Refuser</button></div>
+  ${editable?`<div class="actions">${accept&&BillingDemo.active(BillingDemo.get(BillingContext.current().phone))?`<button class="primary" data-mission="accept" data-id="${esc(r.id)}">Accepter la mission</button>`:''}<button data-mission="decline" data-id="${esc(r.id)}">Refuser</button></div>
   <details class="empty"><summary>${team?'Assigner et proposer les conditions':'Proposer un autre prix'}</summary>
   <form data-proposal="${esc(r.id)}"><label class="field">Frais proposés (F CFA)<input name="fee" type="number" min="1" required value="${esc(r.fee)}"></label>
   <label class="field">Échéance des frais<input name="due" required value="${esc(r.due)}"></label>
@@ -163,6 +168,7 @@ function updateTeamAction(action,id,form=new FormData()){
 
 let ledgerPeriod='day';
 function dashboard(){
+ const previous=JSON.stringify(data);BillingContext.syncOwner(data);if(JSON.stringify(data)!==previous)saveProfile();
  const totals=CycleMission.totals(pendingRequests(),'day');
  if(data.org==='team'&&!currentActor()&&!data.teamId){TeamDemo.ensure(data);saveProfile();}
  const actor=currentActor(),team=currentTeam();
@@ -180,10 +186,10 @@ function dashboard(){
  if(actor&&['teamView','profileView'].includes(view)){view='home';content='<h1>Mon espace</h1><p>Retrouvez vos missions dans la navigation.</p>';}
  if(view==='teamView')content=TeamUI.teamView(ownerTeam(),pendingRequests(),actor);
  if(view==='profileView'&&!actor)content=`<h1>Mon profil public</h1><p>Voici les informations professionnelles présentées à vos clients.</p><div class="empty"><h2>${esc(data.business||data.name||'Profil professionnel')}</h2><p>Zones desservies · ${esc(data.zones||'À compléter')}</p><p>Tarifs indicatifs · ${esc(data.rates||'À convenir pour chaque mission')}</p></div><div class="actions"><a class="btn primary" href="${esc(publicLink())}">Ouvrir mon profil public</a><button data-edit="3">Modifier mon profil</button></div><label class="field">Lien public à partager<input readonly value="${esc(new URL(publicLink(),location.href).href)}" aria-label="Lien public à partager"></label><p>Copiez ce lien pour partager votre profil.</p>`;
- if(view==='account'&&actor)content=TeamUI.memberView(actor,team,pendingRequests());
- if(view==='account'&&!actor)content=`<h1>Mon compte</h1><p>Gérez votre organisation et votre formule.</p><div class="empty"><h2>Organisation</h2><p>${data.org==='team'?'Chef d’équipe':'Livreur indépendant'}</p><button data-edit="2">Voir l’organisation</button></div><div class="empty"><h2>Abonnement</h2><p>Formule mensuelle ${data.org==='team'?'équipe':'indépendant'}</p><button data-edit="4">Voir la formule</button></div>`;
+ if(view==='account'&&actor)content=TeamUI.memberView(actor,team,pendingRequests())+BillingUI.account();
+ if(view==='account'&&!actor)content=`<h1>Mon compte</h1><p>Gérez votre organisation et votre abonnement.</p><div class="empty"><h2>Organisation</h2><p>${data.org==='team'?'Chef d’équipe':'Livreur indépendant'}</p></div>${BillingUI.account()}`;
  document.getElementById('demo-switch').hidden=!actor;
- main.innerHTML=`<div class="app-shell"><nav class="app-nav" aria-label="Navigation de mon espace">${nav}</nav><section class="card app-content">${teamNotice?'<div class="notice" role="status">'+esc(teamNotice)+'</div>':''}${content}</section></div>`;
+ main.innerHTML=`<div class="app-shell"><nav class="app-nav" aria-label="Navigation de mon espace">${nav}</nav><section class="card app-content">${BillingUI.banner()}${teamNotice?'<div class="notice" role="status">'+esc(teamNotice)+'</div>':''}${content}</section></div>`;
 }
 main.addEventListener('input',e=>{if(e.target.name in data&&e.target.type!=='radio')data[e.target.name]=e.target.value;});
 main.addEventListener('click',e=>{
@@ -193,6 +199,9 @@ main.addEventListener('click',e=>{
  if(cycle.dataset.cycleAction==='collect'&&pendingRequests().some(x=>x.id!==id&&x.status==='report'))return;
  CycleUI.apply(id,cycle.dataset.cycleAction,new FormData());refreshMission(id);return;}
  const mission=e.target.closest('[data-mission]');if(mission){const id=mission.dataset.id;
+ if(mission.dataset.mission==='accept'&&!BillingDemo.active(BillingDemo.get(BillingContext.current().phone))){
+  alert('Renouvelez votre abonnement avant d’accepter une nouvelle mission.');return;
+ }
  if(mission.dataset.mission==='accept'&&ownerTeam()){
   const r=DemoMissions.get(id),m=ownerTeam().members.find(x=>x.id===r?.collaboratorId&&x.active&&x.available);
   if(!m){alert('Le collaborateur n’est plus disponible. Réassignez la mission.');return;}

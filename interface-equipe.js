@@ -23,7 +23,9 @@ const TeamUI=(()=>{
    return `<div class="empty"><p>${valid?'Invitation active':i.state==='used'?'Utilisée':i.state==='revoked'?'Révoquée':'Expirée'} · échéance ${esc(new Date(i.expires).toLocaleDateString('fr-FR',{timeZone:'Africa/Porto-Novo'}))}</p>
    ${valid?`<label class="field">Lien d’invitation<input readonly value="${esc(new URL('invitation-equipe.html?id='+encodeURIComponent(i.id),location.href).href)}"></label><div class="actions"><a class="btn" href="invitation-equipe.html?id=${encodeURIComponent(i.id)}">Ouvrir l’invitation</a>${btn('Révoquer','revoke',i.id)}</div>`:''}</div>`;
   }).join('');
-  return `<h1>Mon équipe</h1><p>${esc(t.name)} · Espace du chef d’équipe</p><div class="actions">${btn('Créer un lien d’invitation','invite')}</div>
+  return `<h1>Mon équipe</h1><p>${esc(t.name)} · Espace du chef d’équipe</p>
+  <p>Places occupées · ${1+current.length} sur ${BillingDemo.seatsAt(BillingDemo.get(t.ownerPhone))}</p>
+  <div class="actions">${!BillingDemo.get(t.ownerPhone).nextPlan?'<a class="btn" href="abonnement.html?mode=add">Ajouter des places</a>':''}${btn('Créer un lien d’invitation','invite')}</div>
   <h2>Collaborateurs</h2>${rows||'<div class="empty">Aucun collaborateur pour le moment.</div>'}
   <h2>Invitations</h2>${invites||'<p>Aucune invitation créée.</p>'}
   <div class="notice">Les liens et les espaces de cette maquette fonctionnent dans le même onglet.</div>`;
